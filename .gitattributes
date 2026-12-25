@@ -34,3 +34,7 @@ yarn.lock         -diff linguist-generated=true
 *.zip binary
 *.jar binary
 *.keystore binary
+
+# Encrypted with git-crypt: keep this rule last so nothing above overrides it.
+# -text is required, or line-ending changes would damage the encrypted files.
+config/** filter=git-crypt diff=git-crypt -text

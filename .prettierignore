@@ -11,3 +11,9 @@ skills-lock.json
 
 # Serena-owned formatting.
 .serena/
+
+# The approved mockup, kept as it was shown.
+docs/design/
+
+# Encrypted by git-crypt: not text on a computer without the key.
+config/

@@ -21,6 +21,16 @@ expo-env.d.ts
 .kotlin/
 *.pem
 
+# Firebase app settings and admin keys belong in config/, which git-crypt encrypts (see .gitattributes)
+google-services.json
+GoogleService-Info.plist
+*firebase-adminsdk*.json
+service-account*.json
+!/config/**
+
+# Exported git-crypt key: never commit it; anyone holding it can decrypt config/
+/sandersonhub
+
 # Metro
 .metro-health-check*
 
