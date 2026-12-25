@@ -1,0 +1,84 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(git push*)"
+    ],
+    "deny": [
+      "Bash(git branch --delete --force*)",
+      "Bash(git branch -D*)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git reset --hard*)",
+      "Bash(rm -rf*)"
+    ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PROJECT_DIR:-.}/.claude/claude-hooks/dev-flow-reminder.sh\"",
+            "statusMessage": "Loading development flow"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PROJECT_DIR:-.}/.claude/claude-hooks/prefer-serena.sh\""
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PROJECT_DIR:-.}/.claude/claude-hooks/prefer-serena.sh\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_input.file_path // .tool_response.filePath // empty' 2>/dev/null); case \"$f\" in *.ts|*.tsx|*.js|*.jsx|*.scss|*.css) [ -f \"$f\" ] && cd \"${CLAUDE_PROJECT_DIR:-.}\" && ./node_modules/.bin/prettier --ignore-unknown --write \"$f\" >/dev/null 2>&1 ;; esac; exit 0",
+            "statusMessage": "Formatting with prettier…"
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": true,
+    "serena@claude-plugins-official": true,
+    "code-simplifier@claude-plugins-official": true,
+    "feature-dev@claude-plugins-official": true,
+    "claude-md-management@claude-plugins-official": true,
+    "security-guidance@claude-plugins-official": true,
+    "csharp-lsp@claude-plugins-official": false,
+    "dotnet-aspnet@dotnet-agent-skills": false,
+    "dotnet-data@dotnet-agent-skills": false,
+    "dotnet-maui@dotnet-agent-skills": false,
+    "microsoft-docs@claude-plugins-official": false,
+    "qdrant-skills@claude-plugins-official": false,
+    "chrome-devtools-mcp@claude-plugins-official": false,
+    "code-review@claude-plugins-official": false,
+    "mcp-server-dev@claude-plugins-official": false,
+    "huggingface-skills@claude-plugins-official": false,
+    "remember@claude-plugins-official": false,
+    "claude-code-setup@claude-plugins-official": false,
+    "commit-commands@claude-plugins-official": false,
+    "cloudflare@claude-plugins-official": false,
+    "expo@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true
+  }
+}

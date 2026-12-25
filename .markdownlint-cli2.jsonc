@@ -1,0 +1,26 @@
+{
+  // Lints this repo's own docs. Installed skills are not authored here, and openspec/ has its own validator.
+  "globs": ["**/*.md"],
+  "ignores": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/.nx/**",
+    ".git",
+    ".claude/skills/**",
+    ".agents/**",
+    ".serena/**",
+    "openspec/**",
+  ],
+  "config": {
+    "default": true,
+    "MD013": false,
+    "MD024": { "siblings_only": true },
+    "MD029": false,
+    "MD033": false,
+    "MD036": false,
+    "MD040": false,
+    "MD041": false,
+    "MD060": false,
+  },
+}
