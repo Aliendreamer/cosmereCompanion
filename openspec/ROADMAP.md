@@ -34,8 +34,9 @@ More complex than phase 1. Discussed with the owner before it is designed.
 
 ### Phase 3: Cosmere wiki
 
-The owner wants to show the Coppermind's content in the app. This needs the Coppermind's permission first (see
-Findings). Without it, the app opens their pages and copies nothing.
+The owner wants to show the Coppermind's content in the app, unchanged. Its licence allows that for text in a free
+app, with credit and a link to the article. Images are left out. Open: how to handle spoilers, since the text cannot
+be edited.
 
 ## Decisions
 
@@ -44,6 +45,9 @@ Findings). Without it, the app opens their pages and copies nothing.
   both platforms.
 - **Serena for all code search and edits** (2026-12-25).
 - **Start with books and news, then grow phase by phase** (2026-12-25).
+- **The app is free and is not sold** (2026-12-25).
+- **News is saved as links** (2026-12-25): a scheduled GitHub job finds new videos and saves their links in Firebase.
+  Tapping one opens the original. The YouTube key stays in the job, never in the app.
 - **Firebase holds the app's data** (2026-12-25): books, release dates and progress are read from it, not from a file
   shipped with the app.
 
