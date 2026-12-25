@@ -8,8 +8,8 @@ A mobile companion app for Brandon Sanderson's Cosmere. It is built in phases, o
 with the books and news. What is built, next and agreed lives in `openspec/ROADMAP.md`: read it first,
 and update it whenever a phase is agreed, changed or finished.
 
-It is an Nx + pnpm monorepo and ships on Android and iOS. It has no apps yet: the owner describes them
-first. Record what is agreed here and in `openspec/config.yaml`. The owner's `chess` (the monorepo,
+It is an Nx + pnpm monorepo. One React Native app ships on both Android and iOS. Nothing is built yet: the
+owner describes it first. Record what is agreed here and in `openspec/config.yaml`. The owner's `chess` (the monorepo,
 `apps/mobile`) and `SpanishGameApp` are the reference setups.
 
 ## Workspace

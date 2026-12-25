@@ -18,7 +18,7 @@ Later phases are added here as they are agreed.
 
 ## Decisions
 
-- **Mobile app for Android and iOS** (2026-12-25). `SpanishGameApp` and `chess` are the reference setups.
+- **One React Native app for both Android and iOS** (2026-12-25), not one per platform. `SpanishGameApp` and `chess` are the reference setups.
 - **Monorepo** (2026-12-25): Nx + pnpm, as `chess` is, with `apps/` and `libs/`.
 - **Serena for all code search and edits** (2026-12-25).
 - **Start with books and news, then grow phase by phase** (2026-12-25).
@@ -26,7 +26,7 @@ Later phases are added here as they are agreed.
 ## Open for phase 1
 
 - The apps and what they do: the owner has a clear vision and describes it next.
-- App stack. Proposed: Expo, one app for both platforms.
+- App stack around React Native. Proposed: Expo, in `apps/mobile`.
 - How iOS builds are made and installed (no Mac here).
 
 ## Ideas for later
