@@ -15,6 +15,7 @@ Status: **done**, **in progress**, **designing**, **planned**.
 | 0     | Repo setup: skills, OpenSpec, hooks, this roadmap | done (2026-12-25) |
 | 1     | Books and news                                    | designing         |
 | 2     | Cosmere RPG                                       | planned           |
+| 3     | Cosmere wiki                                      | planned           |
 
 Later phases are added here as they are agreed.
 
@@ -29,7 +30,12 @@ Asked for by the owner:
 
 ### Phase 2: Cosmere RPG
 
-The owner describes it when phase 1 is done.
+More complex than phase 1. Discussed with the owner before it is designed.
+
+### Phase 3: Cosmere wiki
+
+The owner wants to show the Coppermind's content in the app. This needs the Coppermind's permission first (see
+Findings). Without it, the app opens their pages and copies nothing.
 
 ## Decisions
 
@@ -38,11 +44,13 @@ The owner describes it when phase 1 is done.
   both platforms.
 - **Serena for all code search and edits** (2026-12-25).
 - **Start with books and news, then grow phase by phase** (2026-12-25).
+- **Firebase holds the app's data** (2026-12-25): books, release dates and progress are read from it, not from a file
+  shipped with the app.
 
 ## Open for phase 1
 
-- Where the content comes from. Proposed: our own checked list of books, dates and progress, editions from Open
-  Library, and news from Sanderson's YouTube channel.
+- Where the content comes from. Proposed: our own checked list of books, dates and progress in Firebase, editions
+  from Open Library, and news from Sanderson's YouTube channel.
 - Permission from Dragonsteel for names, covers and site content.
 - The app name: a fan app called "Cosmere Companion" is already in both stores.
 - App stack around React Native. Proposed: Expo.
@@ -54,7 +62,9 @@ Checked on 2026-12-25:
 
 - brandonsanderson.com, dragonsteelbooks.com and 17thshard.com block automated requests. We do not work around that.
 - Goodreads stopped issuing API keys in December 2020.
-- The Coppermind's licence bars derivative and commercial use, and it has a no-AI policy: link to it only.
+- The Coppermind's text is CC BY-NC-ND 4.0: credited, unchanged, non-commercial copies only. Images belong to their
+  artists. Its policy also forbids AI training and generated content that replaces visiting the wiki. Other uses need
+  permission.
 - Cosmere RPG fan content must be non-commercial, free, carry a disclaimer and use no official art or logos.
 - Demiplane's Cosmere RPG Nexus is the official digital tool for the RPG.
 
