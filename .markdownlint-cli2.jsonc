@@ -5,7 +5,6 @@
     "**/node_modules/**",
     "**/dist/**",
     "**/build/**",
-    "**/.nx/**",
     ".git",
     ".claude/skills/**",
     ".agents/**",

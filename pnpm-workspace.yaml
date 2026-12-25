@@ -1,7 +1,3 @@
-packages:
-  - apps/*
-  - libs/*
-
 # pnpm reads its settings from here, not from package.json or .npmrc.
 saveExact: true
 savePrefix: ""
@@ -11,7 +7,5 @@ fetchRetries: 5
 fetchRetryMaxtimeout: 120000
 fetchTimeout: 600000
 verifyDepsBeforeRun: true
-# An install script runs only if its package is listed here; an unlisted one fails the install.
+# An install script runs only if its package is listed under allowBuilds; an unlisted one fails the install.
 strictDepBuilds: true
-allowBuilds:
-  nx: true

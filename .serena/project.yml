@@ -119,7 +119,6 @@ ls_additional_workspace_folders: []
 #     - "**/obj/**"
 # Note: global ignored_paths from serena_config.yml are also applied additively.
 ignored_paths:
-- "**/.nx/**"
 - ".claude/skills/**"
 - ".agents/skills/**"
 

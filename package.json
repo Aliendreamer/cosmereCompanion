@@ -9,22 +9,18 @@
   },
   "scripts": {
     "prepare": "husky",
-    "check": "pnpm format:check && pnpm lint:md && nx run-many -t lint typecheck test build",
+    "check": "pnpm format:check && pnpm lint:md",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint:md": "markdownlint-cli2",
-    "lint:md:fix": "markdownlint-cli2 --fix",
-    "release:dry": "nx release --skip-publish --dry-run",
-    "release": "nx release --skip-publish"
+    "lint:md:fix": "markdownlint-cli2 --fix"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
-    "@nx/js": "24.1.1",
     "husky": "9.1.7",
     "lint-staged": "17.7.0",
     "markdownlint-cli2": "0.24.2",
-    "nx": "24.1.1",
     "prettier": "3.10.3"
   }
 }

@@ -11,5 +11,3 @@ Needs Node 24 or later and pnpm (the version is pinned in `package.json`).
 pnpm install   # also activates the commit hooks
 pnpm check     # every quality gate
 ```
-
-`apps/` holds the apps, `libs/` the code they share.

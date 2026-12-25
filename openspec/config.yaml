@@ -2,7 +2,7 @@ schema: spec-driven
 
 context: |
   Mobile companion app for Brandon Sanderson's Cosmere, built in phases, one at a time.
-  Nx + pnpm monorepo (apps/, libs/); every feature must work on both Android and iOS.
+  One React Native app for both platforms; every feature must work on both Android and iOS.
   Phases, status and agreed decisions: openspec/ROADMAP.md.
 
 rules:

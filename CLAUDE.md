@@ -8,20 +8,17 @@ A mobile companion app for Brandon Sanderson's Cosmere. It is built in phases, o
 with the books and news. What is built, next and agreed lives in `openspec/ROADMAP.md`: read it first,
 and update it whenever a phase is agreed, changed or finished.
 
-It is an Nx + pnpm monorepo. One React Native app ships on both Android and iOS. Nothing is built yet: the
-owner describes it first. Record what is agreed here and in `openspec/config.yaml`. The owner's `chess` (the monorepo,
-`apps/mobile`) and `SpanishGameApp` are the reference setups.
+It is one React Native app for both Android and iOS, in a plain pnpm repo: no monorepo, no Nx. Nothing is
+built yet: the owner describes it first. Record what is agreed here and in `openspec/config.yaml`. The
+owner's `SpanishGameApp` is the reference setup, and `chess` (`apps/mobile`) for building on iOS.
 
-## Workspace
+## Commands
 
-- `apps/` holds what ships, `libs/` the code apps share. Both are pnpm workspace packages and Nx projects.
-- `pnpm check` runs every gate: Prettier, markdownlint, then `lint`, `typecheck`, `test` and `build` of
-  every project. `pnpm exec nx affected -t lint typecheck test build` runs only what a change touches.
+- `pnpm check` runs every gate: Prettier and markdownlint for now. Add `typecheck`, `lint` and `test` to it
+  with the app.
 - `pnpm format` and `pnpm lint:md:fix` fix formatting.
-- Nx caches those four targets, so a project only has to define them (`package.json` scripts or
-  `project.json`).
 - Exact version pins only. pnpm settings live in `pnpm-workspace.yaml`: versions under 7 days old are
-  refused, and a dependency's install script runs only if it is listed in `allowBuilds`.
+  refused, and a dependency's install script runs only if it is listed under `allowBuilds`.
 - Native `android/` and `ios/` folders are generated and never committed.
 
 ## Code tools
@@ -63,10 +60,8 @@ rules override the superpowers skills' defaults where they conflict:
 ## Commits
 
 Every commit follows Conventional Commits (use the `conventional-commits` skill) with a lower-case
-subject and a **required scope**: `mobile`, `libs`, `repo`, `deps`, `ci` or `release`. Add a scope to
-`commitlint.config.js` when the workspace gains a project. Husky enforces it: `commit-msg` runs commitlint,
-and `pre-commit` formats staged JSON, Markdown and YAML. Never bypass the hooks with `--no-verify`. Nx
-Release derives each project's version and changelog from the commits.
+subject and body lines under 100 characters. Husky enforces it: `commit-msg` runs commitlint, and
+`pre-commit` formats staged JSON, Markdown and YAML. Never bypass the hooks with `--no-verify`.
 
 <!-- setup-flow:start -->
 
