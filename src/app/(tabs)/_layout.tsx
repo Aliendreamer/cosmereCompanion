@@ -2,15 +2,20 @@ import { Tabs } from 'expo-router';
 
 import { TabBar } from '@/components/tab-bar';
 import { useT } from '@/i18n';
+import { useRules } from '@/rules/provider';
 
 export default function TabsLayout() {
   const { tabs } = useT();
-  const bar = [
+  const { summary } = useRules();
+  const screens = [
     { name: 'index', label: tabs.home, icon: 'home' as const },
     { name: 'news', label: tabs.news, icon: 'news' as const },
     { name: 'books', label: tabs.books, icon: 'books' as const },
+    { name: 'rules', label: tabs.rules, icon: 'rules' as const },
     { name: 'settings', label: tabs.settings, icon: 'settings' as const },
   ];
+  // Rules is only for those who opened a rules file.
+  const bar = screens.filter(({ name }) => name !== 'rules' || summary);
 
   return (
     <Tabs
@@ -26,7 +31,7 @@ export default function TabsLayout() {
         />
       )}
     >
-      {bar.map(({ name }) => (
+      {screens.map(({ name }) => (
         <Tabs.Screen key={name} name={name} />
       ))}
     </Tabs>

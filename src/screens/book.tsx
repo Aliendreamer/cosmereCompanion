@@ -1,11 +1,11 @@
-import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SvgXml } from 'react-native-svg';
 
 import { AlertSwitch } from '@/components/alert-switch';
 import { AppText } from '@/components/app-text';
+import { BackButton } from '@/components/back-button';
 import { Chips } from '@/components/choice';
 import { Cover } from '@/components/cover';
 import { ExternalLink } from '@/components/external-link';
@@ -53,7 +53,6 @@ export function BookScreen({ id, content: { books } }: Props) {
 
 // The top of the page, in the colours and weather of the book's world.
 function Top({ book, books }: { book?: Book; books: Book[] }) {
-  const router = useRouter();
   const { top } = useSafeAreaInsets();
   const { language } = useLanguage();
   const t = useT();
@@ -71,15 +70,7 @@ function Top({ book, books }: { book?: Book; books: Book[] }) {
           <SvgXml xml={weatherSvg(book.world)} width="100%" height="100%" />
         </View>
       )}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={t.back}
-        // An alert can open this page with nothing behind it.
-        onPress={() => (router.canGoBack() ? router.back() : router.replace('/books'))}
-        style={styles.back}
-      >
-        <AppText variant="strong" color={brand.onTeal}>{`‹ ${t.back}`}</AppText>
-      </Pressable>
+      <BackButton home="/books" color={brand.onTeal} />
       {book && title && (
         <View style={styles.summary}>
           <Cover
@@ -182,7 +173,6 @@ const styles = StyleSheet.create({
   inset: { paddingHorizontal: GUTTER },
   top: { gap: 6, paddingHorizontal: GUTTER, paddingBottom: 24, overflow: 'hidden' },
   weather: { ...StyleSheet.absoluteFill, opacity: 0.4 },
-  back: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
   summary: { flexDirection: 'row', alignItems: 'flex-end', gap: 18 },
   summaryText: { flex: 1, gap: 6 },
   name: { fontSize: 28, lineHeight: 33 },

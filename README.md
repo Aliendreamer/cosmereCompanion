@@ -32,12 +32,33 @@ mistakes and shows which alerts people would get. Then commit and push.
 
 A book's `world` picks the drawing on its cover. The worlds are in `src/worlds/scene.ts`; use `plain` when none fits.
 
-### The encrypted `config/` folder
+## The RPG rules file
+
+The rules of the Cosmere RPG are not in this repo and not in the app. The owner makes them into one private file from
+the book records in `DndMcpAICsharpFun`, which has to be unlocked and beside this folder.
+
+**For your own Android phone:** run `pnpm rules:apk`. It makes `private/SandersonHub-with-rules.apk`, one app with the rules
+inside. Install it and the Rules tab is there. It needs the `android/` folder
+(`pnpm exec expo prebuild --platform android`) and `ANDROID_HOME`.
+
+**For the normal app**, open the rules as a file:
+
+1. Run `pnpm rules:build`. It writes `private/rules.json` and names each book with its number of entries. If the
+   records are elsewhere, add their folder: `pnpm rules:build <folder>`.
+2. Bring the file to the phone, by cable or through your own cloud storage.
+3. In the app, open **Settings**, tap **Open a rules file** and pick it. The Rules tab appears, and works offline.
+
+After a correction in the records, do the same again; the new file replaces the old one.
+
+Git ignores `private/`, and `pnpm check` fails if something in it is added anyway. The file holds the text of the books,
+so keep it to yourself: do not commit it, publish it or pass it on.
+
+## The encrypted `config/` folder
 
 The Firebase files and the keys are in `config/`, encrypted with [git-crypt](https://github.com/AGWA/git-crypt). After
 cloning, unlock them with `git-crypt unlock <key file>`. Never commit the key file itself.
 
-### Publishing it
+## Publishing the content
 
 The app reads the content from Firebase. The [Content](.github/workflows/content.yml) job on GitHub publishes it every
 hour, and whenever `data/` changes on `main`. It uses two repo secrets, `FIREBASE_SERVICE_ACCOUNT` and

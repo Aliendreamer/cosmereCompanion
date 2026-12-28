@@ -14,7 +14,7 @@ Status: **done**, **in progress**, **designing**, **planned**.
 | ----- | ------------------------------------------------- | ----------------- |
 | 0     | Repo setup: skills, OpenSpec, hooks, this roadmap | done (2026-12-25) |
 | 1     | Books and news                                    | done (2026-12-28) |
-| 2     | Cosmere RPG                                       | planned           |
+| 2     | Cosmere RPG                                       | in progress       |
 | 3     | Cosmere wiki                                      | planned           |
 
 Later phases are added here as they are agreed.
@@ -38,7 +38,19 @@ Asked for by the owner:
 
 ### Phase 2: Cosmere RPG
 
-More complex than phase 1. Discussed with the owner before it is designed.
+Agreed with the owner on 2026-12-28, as OpenSpec changes in this order:
+
+1. **Rules reference** (`rules-reference`, built): browse and search the rules offline, from a private file made from the
+   owner's own books. `pnpm rules:build` makes the file, it is opened in Settings, and the Rules tab shows only while
+   there is one. Still to be tried on the owner's phone.
+2. **Rules from Firestore** (`rules-from-firestore`, proposed): published rules reach every phone by themselves, for a
+   white label whose owner holds the rights. Nobody opens a file.
+3. **Ready characters** from the books, in the same private file, with links into the rules. Their PDFs are in
+   `DndMcpAICsharpFun` and still have to be read into records.
+4. **Public RPG part:** a product guide, dice and notes, without book content.
+
+Book text and art are never in the repo, in our Firebase or in an app that others can get. The owner's own build has the
+rules inside; in a label's app they come from whoever holds the rights.
 
 ### Phase 3: Cosmere wiki
 
@@ -67,15 +79,23 @@ and a spoiler warning before a page opens, since the text cannot be edited.
 
 ## Open before a store release
 
-- Read Dragonsteel's fan content policy. The app uses no official art.
+- Ask Dragonsteel (`legal@dragonsteel.com`) about the app. Their policy does not mention apps; see Findings.
+- How a store version offers the RPG part. The private file and the owner's own build are for the owner only. The idea is
+  a white label: the app ships without book content, and whoever holds the rights supplies it, through Firestore. No
+  user ever has to open a file.
 - Confirm the name Sanderson Hub. It can change until the first store release.
 - Whether to pay for an Apple Developer account, which iPhone alerts and proper iPhone installs need.
+- Try the app on an iPhone. The owner has no Mac, so iOS is untested, and changes are not held up for it.
 
 ## Findings
 
 Checked on 2026-12-25:
 
 - brandonsanderson.com, dragonsteelbooks.com and 17thshard.com block automated requests. We do not work around that.
+- Dragonsteel's [fan content policy](https://www.brandonsanderson.com/pages/fan-art-policy), updated 2026-08-20 and read
+  on 2026-12-28: non-commercial fan art and fiction are allowed. Copying covers, interior art, symbols, maps or book
+  text is not, except short excerpts with allowed fan art. Fan work must be recognisable as unofficial. Digital game
+  licences are turned down. Apps are not mentioned, and what is unclear counts as not permitted.
 - Goodreads stopped issuing API keys in December 2020.
 - The Coppermind's text is CC BY-NC-ND 4.0: credited, unchanged, non-commercial copies only. Images belong to their
   artists. Its policy also forbids AI training and generated content that replaces visiting the wiki. Other uses need
@@ -85,4 +105,7 @@ Checked on 2026-12-25:
 
 ## Ideas for later
 
-Nothing yet. Ideas that come up mid-phase go here instead of growing the phase.
+Ideas that come up mid-phase go here instead of growing the phase.
+
+- A character builder and a blank character sheet for the RPG.
+- Pictures from the books in the private rules file.

@@ -16,9 +16,11 @@ import { IncomingAlerts } from '@/components/incoming-alerts';
 import { ContentProvider } from '@/content/provider';
 import { LanguageProvider } from '@/i18n';
 import { chooseLanguage, type Language } from '@/i18n/language';
-import { getAlertChoices, getSavedLanguage } from '@/storage/prefs';
+import type { WorldChoice } from '@/rules/library';
+import { RulesProvider } from '@/rules/provider';
+import { getAlertChoices, getRulesWorld, getSavedLanguage } from '@/storage/prefs';
 
-type Saved = { language: Language; alerts: AlertChoices };
+type Saved = { language: Language; alerts: AlertChoices; rulesWorld: WorldChoice };
 
 // Keep the splash up until the fonts and the saved choices are known, so nothing flashes in the wrong one. This rejects
 // when the splash is already gone (after a fast refresh); nothing to do then.
@@ -42,9 +44,10 @@ export default function RootLayout() {
     void Promise.all([
       getSavedLanguage().catch(() => null),
       getAlertChoices().catch(() => NO_ALERTS),
-    ]).then(([language, alerts]) => {
+      getRulesWorld().catch(() => 'all' as const),
+    ]).then(([language, alerts, rulesWorld]) => {
       const phone = getLocales().flatMap(({ languageCode }) => languageCode ?? []);
-      setSaved({ language: chooseLanguage(language, phone), alerts });
+      setSaved({ language: chooseLanguage(language, phone), alerts, rulesWorld });
     });
   }, []);
 
@@ -58,9 +61,11 @@ export default function RootLayout() {
     <LanguageProvider initial={saved.language}>
       <AlertsProvider initial={saved.alerts}>
         <ContentProvider>
-          <StatusBar barStyle={scheme === 'dark' ? 'light-content' : 'dark-content'} />
-          <Stack screenOptions={{ headerShown: false }} />
-          <IncomingAlerts />
+          <RulesProvider initialWorld={saved.rulesWorld}>
+            <StatusBar barStyle={scheme === 'dark' ? 'light-content' : 'dark-content'} />
+            <Stack screenOptions={{ headerShown: false }} />
+            <IncomingAlerts />
+          </RulesProvider>
         </ContentProvider>
       </AlertsProvider>
     </LanguageProvider>

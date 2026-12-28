@@ -5,6 +5,7 @@ import { AlertSwitch } from '@/components/alert-switch';
 import { AppText } from '@/components/app-text';
 import { Segments } from '@/components/choice';
 import { ExternalLink } from '@/components/external-link';
+import { RulesFilePart } from '@/components/rules-file';
 import { useLanguage, useT } from '@/i18n';
 import { OFFICIAL_SITES } from '@/links';
 import { GUTTER, useColors } from '@/theme';
@@ -38,6 +39,7 @@ export function SettingsScreen() {
           ]}
         />
       </View>
+      <RulesFilePart />
       <View style={[styles.about, { backgroundColor: colors.card }]}>
         <AppText variant="heading">{t.settings.about}</AppText>
         <AppText>{t.settings.notice}</AppText>

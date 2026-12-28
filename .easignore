@@ -35,6 +35,9 @@ service-account*.json
 # Exported git-crypt key: never commit it; anyone holding it can decrypt config/
 /sandersonhub
 
+# The rules file, made from the owner's books by `pnpm rules:build`: never commit it, this repo is public
+/private/
+
 # Metro
 .metro-health-check*
 
