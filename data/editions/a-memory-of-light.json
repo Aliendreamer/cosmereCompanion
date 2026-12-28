@@ -1,0 +1,185 @@
+[
+  {
+    "id": "bg-9789546554000",
+    "publisher": "Бард",
+    "year": 2013,
+    "language": "bg",
+    "isbn": "9789546554000"
+  },
+  {
+    "id": "OL25423786M",
+    "publisher": "Orbit",
+    "year": 2013,
+    "isbn": "1841498726"
+  },
+  {
+    "id": "OL25423787M",
+    "publisher": "Tor Fantasy",
+    "year": 2013,
+    "language": "en",
+    "isbn": "0765325950"
+  },
+  {
+    "id": "OL25424049M",
+    "format": "paperback",
+    "publisher": "Orbit",
+    "year": 2013,
+    "language": "en",
+    "isbn": "9781841498706"
+  },
+  {
+    "id": "OL25424050M",
+    "format": "audiobook",
+    "publisher": "Macmillan Audio",
+    "year": 2013,
+    "isbn": "9781427210241"
+  },
+  {
+    "id": "OL25439021M",
+    "publisher": "Timun Mas",
+    "year": 2013,
+    "language": "es",
+    "isbn": "9788448009960"
+  },
+  {
+    "id": "OL26972704M",
+    "year": 2013,
+    "isbn": "9783492959452"
+  },
+  {
+    "id": "OL28344821M",
+    "format": "paperback",
+    "publisher": "Orbit",
+    "year": 2013,
+    "language": "en",
+    "isbn": "9781841498713"
+  },
+  {
+    "id": "OL28345248M",
+    "format": "paperback",
+    "publisher": "Luitingh Fantasy",
+    "year": 2013,
+    "language": "nl",
+    "isbn": "9789024594719"
+  },
+  {
+    "id": "OL28678300M",
+    "publisher": "Tor Books",
+    "year": 2013,
+    "isbn": "9781429997171"
+  },
+  {
+    "id": "OL33426852M",
+    "publisher": "Little, Brown Book Group Limited",
+    "year": 2013,
+    "language": "en",
+    "isbn": "9780748117222"
+  },
+  {
+    "id": "OL35384261M",
+    "format": "paperback",
+    "publisher": "Ithaki Yayinlari",
+    "year": 2013,
+    "isbn": "9786053753070"
+  },
+  {
+    "id": "OL26734710M",
+    "publisher": "Das Gedächtnis des Lichts: Das Rad der Zeit 37",
+    "year": 2014,
+    "isbn": "9783492268264"
+  },
+  {
+    "id": "OL27958745M",
+    "format": "paperback",
+    "publisher": "Tor Fantasy",
+    "year": 2014,
+    "language": "en",
+    "isbn": "9780765364883"
+  },
+  {
+    "id": "OL28343452M",
+    "format": "paperback",
+    "publisher": "Little Brown",
+    "year": 2014,
+    "isbn": "9780356503950"
+  },
+  {
+    "id": "OL28260430M",
+    "format": "paperback",
+    "publisher": "Tor Books",
+    "year": 2015,
+    "isbn": "9780765337856"
+  },
+  {
+    "id": "OL35315405M",
+    "format": "paperback",
+    "publisher": "Ithaki Yayinlari",
+    "year": 2017,
+    "language": "tr",
+    "isbn": "9786053753063"
+  },
+  {
+    "id": "OL56423226M",
+    "publisher": "CreateSpace Independent Publishing Platform",
+    "year": 2017,
+    "language": "en",
+    "isbn": "9781548602529"
+  },
+  {
+    "id": "OL28185823M",
+    "format": "paperback",
+    "publisher": "Tor Fantasy",
+    "year": 2020,
+    "language": "en",
+    "isbn": "9781250252623"
+  },
+  {
+    "id": "OL33907619M",
+    "publisher": "Little, Brown Book Group Limited",
+    "year": 2021,
+    "language": "en",
+    "isbn": "9780356517131"
+  },
+  {
+    "id": "OL47506324M",
+    "format": "paperback",
+    "publisher": "Minotauro",
+    "year": 2021,
+    "language": "es",
+    "isbn": "9788445007136"
+  },
+  {
+    "id": "OL46888846M",
+    "publisher": "Ithaki Yayinlari",
+    "year": 2022,
+    "language": "tr",
+    "isbn": "9786258475326"
+  },
+  {
+    "id": "OL25423788M",
+    "format": "hardcover",
+    "publisher": "Tor",
+    "language": "en",
+    "isbn": "9780765325952"
+  },
+  {
+    "id": "OL25424048M",
+    "format": "hardcover",
+    "publisher": "Orbit/Hachette",
+    "language": "en",
+    "isbn": "9781841498720"
+  },
+  {
+    "id": "OL25424053M",
+    "format": "hardcover",
+    "publisher": "Tor",
+    "language": "en",
+    "isbn": "9780765331151"
+  },
+  {
+    "id": "OL30108024M",
+    "format": "paperback",
+    "publisher": "Tor Books",
+    "isbn": "9780765334534"
+  }
+]

@@ -1,0 +1,141 @@
+[
+  {
+    "id": "bg-9789542908692",
+    "publisher": "Студио Арт Лайн",
+    "year": 2013,
+    "language": "bg",
+    "isbn": "9789542908692"
+  },
+  {
+    "id": "OL25431390M",
+    "publisher": "Delacorte Press",
+    "year": 2013,
+    "language": "en",
+    "isbn": "9780385743563"
+  },
+  {
+    "id": "OL26759644M",
+    "publisher": "Delacorte Press",
+    "year": 2013,
+    "language": "en",
+    "isbn": "9780375991219"
+  },
+  {
+    "id": "OL26814291M",
+    "publisher": "Gollancz",
+    "year": 2013,
+    "language": "en",
+    "isbn": "9780575103993"
+  },
+  {
+    "id": "OL45993529M",
+    "publisher": "Orion Hardbacks",
+    "year": 2013,
+    "isbn": "9780575103856"
+  },
+  {
+    "id": "OL48144343M",
+    "publisher": "Orion Publishing Group, Limited",
+    "year": 2013,
+    "language": "en",
+    "isbn": "9780575104181"
+  },
+  {
+    "id": "OL57481084M",
+    "format": "audiobook",
+    "publisher": "Audible Studios",
+    "year": 2013,
+    "language": "en",
+    "isbn": "9781603933971"
+  },
+  {
+    "id": "OL27097634M",
+    "publisher": "Ember",
+    "year": 2014,
+    "isbn": "9780385743570"
+  },
+  {
+    "id": "OL27540167M",
+    "format": "hardcover",
+    "publisher": "Turtleback Books",
+    "year": 2014,
+    "language": "en",
+    "isbn": "9780606360272"
+  },
+  {
+    "id": "OL32174428M",
+    "format": "audiobook",
+    "publisher": "Brilliance Audio",
+    "year": 2014,
+    "isbn": "9781491512463"
+  },
+  {
+    "id": "OL35299956M",
+    "format": "paperback",
+    "publisher": "Dex",
+    "year": 2014,
+    "isbn": "9786050918298"
+  },
+  {
+    "id": "OL35740406M",
+    "publisher": "Ediciones B",
+    "year": 2014,
+    "language": "es",
+    "isbn": "9788466652964"
+  },
+  {
+    "id": "OL39623424M",
+    "publisher": "Random House Books for Young Readers",
+    "year": 2014,
+    "language": "en",
+    "isbn": "9781484438008"
+  },
+  {
+    "id": "OL26869924M",
+    "publisher": "ALEPH",
+    "year": 2016,
+    "isbn": "9788576573463"
+  },
+  {
+    "id": "OL28136366M",
+    "format": "paperback",
+    "publisher": "Heyne Verlag",
+    "year": 2016,
+    "isbn": "9783453316959"
+  },
+  {
+    "id": "OL47177787M",
+    "format": "paperback",
+    "publisher": "Nova",
+    "year": 2016,
+    "isbn": "9788466658355"
+  },
+  {
+    "id": "bg-9786191931132",
+    "format": "paperback",
+    "publisher": "Студио Арт Лайн",
+    "year": 2018,
+    "language": "bg",
+    "isbn": "9786191931132"
+  },
+  {
+    "id": "OL30755067M",
+    "format": "paperback",
+    "publisher": "Delacorte Press",
+    "year": 2020,
+    "isbn": "9780593307120"
+  },
+  {
+    "id": "OL34015185M",
+    "publisher": "Ediciones B Mexico",
+    "year": 2021,
+    "language": "es",
+    "isbn": "9788490700952"
+  },
+  {
+    "id": "OL27318670M",
+    "format": "paperback",
+    "publisher": "Gollancz",
+    "isbn": "9780575104044"
+  }
+]

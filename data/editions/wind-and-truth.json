@@ -1,0 +1,80 @@
+[
+  {
+    "id": "OL50639656M",
+    "publisher": "Orion Publishing Group, Limited",
+    "year": 2024,
+    "language": "en",
+    "isbn": "9781399601313"
+  },
+  {
+    "id": "OL50789375M",
+    "publisher": "Doherty Associates, LLC, Tom",
+    "year": 2024,
+    "language": "en",
+    "isbn": "9781250319180"
+  },
+  {
+    "id": "OL50896373M",
+    "publisher": "Doherty Associates, LLC, Tom",
+    "year": 2024,
+    "language": "en",
+    "isbn": "9781250319173"
+  },
+  {
+    "id": "OL52560407M",
+    "publisher": "Orion Publishing Group, Limited",
+    "year": 2024,
+    "language": "en",
+    "isbn": "9781399601320"
+  },
+  {
+    "id": "OL57480993M",
+    "format": "audiobook",
+    "publisher": "Macmillan Audio",
+    "year": 2024,
+    "language": "en",
+    "isbn": "9781250368287"
+  },
+  {
+    "id": "OL57521682M",
+    "format": "hardcover",
+    "publisher": "Nova",
+    "year": 2024,
+    "language": "es",
+    "isbn": "9788419260543"
+  },
+  {
+    "id": "bg-9786191935086",
+    "publisher": "Студио Арт Лайн",
+    "year": 2025,
+    "language": "bg",
+    "isbn": "9786191935086"
+  },
+  {
+    "id": "bg-9786191935093",
+    "publisher": "Студио Арт Лайн",
+    "year": 2025,
+    "language": "bg",
+    "isbn": "9786191935093"
+  },
+  {
+    "id": "OL60853529M",
+    "publisher": "Orion Publishing Group, Limited",
+    "year": 2025,
+    "language": "en",
+    "isbn": "9781399622028"
+  },
+  {
+    "id": "OL62083531M",
+    "publisher": "Mondadori",
+    "year": 2025,
+    "isbn": "9788804800699"
+  },
+  {
+    "id": "OL63090057M",
+    "format": "paperback",
+    "publisher": "Akılçelen Kitaplar",
+    "year": 2026,
+    "isbn": "9786256446946"
+  }
+]

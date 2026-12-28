@@ -1,0 +1,40 @@
+[
+  {
+    "id": "OL26852752M",
+    "format": "hardcover",
+    "publisher": "Vault Books",
+    "year": 2017,
+    "language": "en",
+    "isbn": "9780998559902"
+  },
+  {
+    "id": "OL35666652M",
+    "format": "audiobook",
+    "publisher": "Audible Studios on Brilliance Audio",
+    "year": 2017,
+    "language": "en",
+    "isbn": "9781536696523"
+  },
+  {
+    "id": "OL49554337M",
+    "format": "ebook",
+    "publisher": "Dragonsteel Entertainment",
+    "year": 2017,
+    "language": "en",
+    "isbn": "9781938570155"
+  },
+  {
+    "id": "OL57492537M",
+    "format": "audiobook",
+    "publisher": "Audible Studios",
+    "year": 2017,
+    "language": "en"
+  },
+  {
+    "id": "OL27098444M",
+    "publisher": "Gollancz",
+    "year": 2018,
+    "language": "en",
+    "isbn": "9781473224995"
+  }
+]

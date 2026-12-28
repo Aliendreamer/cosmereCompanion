@@ -1,0 +1,101 @@
+[
+  {
+    "id": "OL25652008M",
+    "publisher": "Tor Teen",
+    "year": 2013,
+    "isbn": "9780765338440"
+  },
+  {
+    "id": "OL32628335M",
+    "format": "audiobook",
+    "publisher": "Macmillan Audio",
+    "year": 2013,
+    "isbn": "9781427235596"
+  },
+  {
+    "id": "OL35925081M",
+    "publisher": "Doherty Associates, LLC, Tom",
+    "year": 2013,
+    "language": "en",
+    "isbn": "9781429953160"
+  },
+  {
+    "id": "OL53424270M",
+    "publisher": "Tor",
+    "year": 2013,
+    "language": "en",
+    "isbn": "9780765320322"
+  },
+  {
+    "id": "OL35359248M",
+    "format": "paperback",
+    "publisher": "Dogan Egmont",
+    "year": 2014,
+    "isbn": "9786050921366"
+  },
+  {
+    "id": "OL38709740M",
+    "publisher": "Hachette Children's Group",
+    "year": 2014,
+    "language": "en",
+    "isbn": "9781444009514"
+  },
+  {
+    "id": "OL39626851M",
+    "publisher": "Doherty Associates, LLC, Tom",
+    "year": 2014,
+    "language": "en",
+    "isbn": "9781484428634"
+  },
+  {
+    "id": "OL25662893M",
+    "publisher": "Ediciones B",
+    "year": 2015,
+    "isbn": "9788466655866"
+  },
+  {
+    "id": "OL26843960M",
+    "publisher": "Tor",
+    "year": 2015,
+    "isbn": "9781447266150"
+  },
+  {
+    "id": "OL28110093M",
+    "format": "hardcover",
+    "publisher": "Fanucci",
+    "year": 2016,
+    "isbn": "9788834730942"
+  },
+  {
+    "id": "OL28345061M",
+    "format": "paperback",
+    "publisher": "FLEUVE EDITIONS",
+    "year": 2016,
+    "isbn": "9782265099012"
+  },
+  {
+    "id": "OL34030988M",
+    "publisher": "Ediciones B Mexico",
+    "year": 2016,
+    "language": "en",
+    "isbn": "9788490701850"
+  },
+  {
+    "id": "OL28209798M",
+    "format": "hardcover",
+    "publisher": "Tor Teen",
+    "year": 2019,
+    "isbn": "9781250242716"
+  },
+  {
+    "id": "OL27271333M",
+    "format": "paperback",
+    "publisher": "Orion Childrens",
+    "isbn": "9781444009538"
+  },
+  {
+    "id": "OL28345119M",
+    "format": "hardcover",
+    "isbn": "9783453269866"
+  }
+]

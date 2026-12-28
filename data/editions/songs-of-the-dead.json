@@ -1,0 +1,23 @@
+[
+  {
+    "id": "OL62273080M",
+    "format": "hardcover",
+    "publisher": "The Broken Binding Publishing",
+    "year": 2026,
+    "language": "en",
+    "isbn": "9781836980216"
+  },
+  {
+    "id": "OL62429111M",
+    "format": "audiobook",
+    "publisher": "Simon & Schuster Audio",
+    "year": 2026,
+    "language": "en",
+    "isbn": "9781668114476"
+  },
+  {
+    "id": "OL61802647M",
+    "publisher": "Unknown",
+    "isbn": "9781668068144"
+  }
+]

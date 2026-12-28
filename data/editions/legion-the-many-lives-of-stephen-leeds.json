@@ -1,0 +1,72 @@
+[
+  {
+    "id": "OL26501922M",
+    "format": "hardcover",
+    "publisher": "Tor",
+    "year": 2018,
+    "language": "en",
+    "isbn": "9781250297792"
+  },
+  {
+    "id": "OL26842795M",
+    "publisher": "Tor Books",
+    "year": 2018,
+    "isbn": "9781473225015"
+  },
+  {
+    "id": "OL27107899M",
+    "publisher": "Tor Books",
+    "year": 2018,
+    "isbn": "9781250297808"
+  },
+  {
+    "id": "OL27322293M",
+    "format": "audiobook",
+    "publisher": "Macmillan Audio",
+    "year": 2018,
+    "isbn": "9781250299611"
+  },
+  {
+    "id": "OL57492613M",
+    "format": "audiobook",
+    "publisher": "Macmillan Audio",
+    "year": 2018,
+    "language": "en",
+    "isbn": "9781250299604"
+  },
+  {
+    "id": "OL35618241M",
+    "format": "paperback",
+    "publisher": "Nova",
+    "year": 2019,
+    "isbn": "9788417347321"
+  },
+  {
+    "id": "OL47369099M",
+    "format": "hardcover",
+    "publisher": "Mag",
+    "year": 2019,
+    "isbn": "9788374807494"
+  },
+  {
+    "id": "OL28349483M",
+    "format": "paperback",
+    "publisher": "Tor Science Fiction",
+    "year": 2020,
+    "isbn": "9781250297822"
+  },
+  {
+    "id": "OL29462151M",
+    "publisher": "Orion Publishing Group, Limited",
+    "year": 2020,
+    "language": "en",
+    "isbn": "9781473230095"
+  },
+  {
+    "id": "OL39819156M",
+    "format": "paperback",
+    "publisher": "Forge Books",
+    "year": 2023,
+    "isbn": "9781250905987"
+  }
+]

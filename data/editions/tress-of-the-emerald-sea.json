@@ -1,0 +1,96 @@
+[
+  {
+    "id": "bg-9786191933532",
+    "publisher": "Студио Арт Лайн",
+    "year": 2023,
+    "language": "bg",
+    "isbn": "9786191933532"
+  },
+  {
+    "id": "OL39375128M",
+    "publisher": "Dragonsteel Entertainment, LLC",
+    "year": 2023,
+    "language": "en",
+    "isbn": "9781938570322"
+  },
+  {
+    "id": "OL42777082M",
+    "publisher": "Doherty Associates, LLC, Tom",
+    "year": 2023,
+    "language": "en",
+    "isbn": "9781250899651"
+  },
+  {
+    "id": "OL46007966M",
+    "format": "ebook",
+    "publisher": "Dragonsteel Entertainment, LLC",
+    "year": 2023,
+    "language": "en",
+    "isbn": "9781938570346"
+  },
+  {
+    "id": "OL46069775M",
+    "publisher": "Orion Publishing Group, Limited",
+    "year": 2023,
+    "language": "en",
+    "isbn": "9781399613378"
+  },
+  {
+    "id": "OL46578118M",
+    "publisher": "Orion Publishing Group, Limited",
+    "year": 2023,
+    "language": "en",
+    "isbn": "9781399613385"
+  },
+  {
+    "id": "OL52959633M",
+    "publisher": "Nova",
+    "year": 2023,
+    "language": "es",
+    "isbn": "9788418037818"
+  },
+  {
+    "id": "OL57511495M",
+    "format": "audiobook",
+    "publisher": "Dragonsteel Entertainment",
+    "year": 2023,
+    "language": "en",
+    "isbn": "9781938570421"
+  },
+  {
+    "id": "OL57673440M",
+    "format": "hardcover",
+    "publisher": "Piper Verlag GmbH",
+    "year": 2023,
+    "language": "de",
+    "isbn": "9783492706681"
+  },
+  {
+    "id": "OL50724970M",
+    "publisher": "Doherty Associates, LLC, Tom",
+    "year": 2024,
+    "language": "en",
+    "isbn": "9781250899668"
+  },
+  {
+    "id": "OL54478482M",
+    "format": "paperback",
+    "publisher": "Gollancz",
+    "year": 2024,
+    "language": "en",
+    "isbn": "9781399613392"
+  },
+  {
+    "id": "OL62592446M",
+    "publisher": "İthaki Yayınları",
+    "year": 2024,
+    "isbn": "9786052653517"
+  },
+  {
+    "id": "OL63442411M",
+    "format": "paperback",
+    "publisher": "Mipl",
+    "language": "sr",
+    "isbn": "0760851644814"
+  }
+]

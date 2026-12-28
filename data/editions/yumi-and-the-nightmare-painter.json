@@ -1,0 +1,81 @@
+[
+  {
+    "id": "OL42777186M",
+    "publisher": "Doherty Associates, LLC, Tom",
+    "year": 2023,
+    "language": "en",
+    "isbn": "9781250899699"
+  },
+  {
+    "id": "OL46109451M",
+    "publisher": "Dragonsteel Entertainment, LLC",
+    "year": 2023,
+    "language": "en",
+    "isbn": "9781938570377"
+  },
+  {
+    "id": "OL46114376M",
+    "format": "ebook",
+    "publisher": "Dragonsteel Entertainment, LLC",
+    "year": 2023,
+    "language": "en",
+    "isbn": "9781938570407"
+  },
+  {
+    "id": "OL46574271M",
+    "publisher": "Orion Publishing Group, Limited",
+    "year": 2023,
+    "language": "en",
+    "isbn": "9781399613439"
+  },
+  {
+    "id": "OL47133613M",
+    "publisher": "Dragonsteel",
+    "year": 2023
+  },
+  {
+    "id": "OL48947700M",
+    "format": "hardcover",
+    "publisher": "Ediciones B",
+    "year": 2023,
+    "language": "es",
+    "isbn": "9788419260024"
+  },
+  {
+    "id": "OL57511518M",
+    "format": "audiobook",
+    "publisher": "Dragonsteel",
+    "year": 2023,
+    "language": "en",
+    "isbn": "9781938570445"
+  },
+  {
+    "id": "OL63442449M",
+    "format": "paperback",
+    "publisher": "Mipl",
+    "year": 2023,
+    "language": "sr",
+    "isbn": "9788682518068"
+  },
+  {
+    "id": "bg-9786191934577",
+    "publisher": "Студио Арт Лайн",
+    "year": 2024,
+    "language": "bg",
+    "isbn": "9786191934577"
+  },
+  {
+    "id": "OL50950210M",
+    "publisher": "Doherty Associates, LLC, Tom",
+    "year": 2024,
+    "language": "en",
+    "isbn": "9781250899705"
+  },
+  {
+    "id": "OL64005056M",
+    "publisher": "le Livre de poche",
+    "year": 2025,
+    "language": "fr",
+    "isbn": "9782253255215"
+  }
+]

@@ -1,0 +1,87 @@
+[
+  {
+    "id": "OL37750054M",
+    "publisher": "Subterranean Press",
+    "year": 2012,
+    "language": "en",
+    "isbn": "9781596064850"
+  },
+  {
+    "id": "OL49519971M",
+    "publisher": "Dragonsteel, LLC",
+    "year": 2012,
+    "language": "en",
+    "isbn": "9781938570018"
+  },
+  {
+    "id": "OL57501527M",
+    "format": "audiobook",
+    "publisher": "Audible Studios",
+    "year": 2012,
+    "language": "en",
+    "isbn": "9781603936491"
+  },
+  {
+    "id": "OL36656879M",
+    "format": "audiobook",
+    "publisher": "Brilliance Audio",
+    "year": 2013,
+    "isbn": "9781480527546"
+  },
+  {
+    "id": "OL48144323M",
+    "publisher": "Orion Publishing Group, Limited",
+    "year": 2013,
+    "language": "en",
+    "isbn": "9780575115989"
+  },
+  {
+    "id": "OL28733577M",
+    "publisher": "Gollancz",
+    "year": 2015,
+    "language": "en",
+    "isbn": "9781473212633"
+  },
+  {
+    "id": "OL49546473M",
+    "publisher": "Dragonsteel, LLC",
+    "year": 2015,
+    "language": "en",
+    "isbn": "9781938570100"
+  },
+  {
+    "id": "OL33042644M",
+    "format": "audiobook",
+    "publisher": "Brilliance Audio",
+    "year": 2016,
+    "isbn": "9781531885311"
+  },
+  {
+    "id": "OL35609129M",
+    "format": "paperback",
+    "publisher": "Akil Çelen Kitaplar",
+    "year": 2017,
+    "isbn": "9786052382097"
+  },
+  {
+    "id": "OL51608638M",
+    "publisher": "Doherty Associates, LLC, Tom",
+    "year": 2018,
+    "language": "en",
+    "isbn": "9781250316868"
+  },
+  {
+    "id": "OL63996683M",
+    "publisher": "le Livre de poche",
+    "year": 2020,
+    "language": "fr",
+    "isbn": "9782253820253"
+  },
+  {
+    "id": "OL35609140M",
+    "format": "paperback",
+    "publisher": "Akıl Çelen Kitaplar",
+    "year": 2021,
+    "isbn": "9786052382820"
+  }
+]

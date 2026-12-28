@@ -1,0 +1,93 @@
+[
+  {
+    "id": "OL31842292M",
+    "publisher": "Dragonsteel Entertainment, LLC",
+    "year": 2020,
+    "language": "en"
+  },
+  {
+    "id": "OL49577148M",
+    "publisher": "Dragonsteel, LLC",
+    "year": 2020,
+    "language": "en",
+    "isbn": "9781938570261"
+  },
+  {
+    "id": "OL32643164M",
+    "format": "hardcover",
+    "publisher": "MAG",
+    "year": 2021,
+    "isbn": "9788366712218"
+  },
+  {
+    "id": "OL32758402M",
+    "format": "hardcover",
+    "publisher": "Nova",
+    "year": 2021,
+    "isbn": "9788418037238"
+  },
+  {
+    "id": "OL35036035M",
+    "publisher": "Tor",
+    "year": 2021,
+    "language": "en",
+    "isbn": "9781250850553"
+  },
+  {
+    "id": "OL49568988M",
+    "publisher": "Dragonsteel, LLC",
+    "year": 2021,
+    "language": "en",
+    "isbn": "9781938570254"
+  },
+  {
+    "id": "OL49361185M",
+    "format": "audiobook",
+    "publisher": "Recorded Books, Inc",
+    "year": 2022,
+    "language": "en",
+    "isbn": "9781705076422"
+  },
+  {
+    "id": "OL49634204M",
+    "format": "paperback",
+    "publisher": "Titan Books",
+    "year": 2022,
+    "language": "en",
+    "isbn": "9781803361338"
+  },
+  {
+    "id": "OL50566780M",
+    "format": "hardcover",
+    "publisher": "Titan Books Limited",
+    "year": 2022,
+    "language": "en",
+    "isbn": "9781803361062"
+  },
+  {
+    "id": "OL57480910M",
+    "format": "audiobook",
+    "publisher": "Recorded Books",
+    "year": 2022,
+    "language": "en",
+    "isbn": "9781705076446"
+  },
+  {
+    "id": "OL61377610M",
+    "publisher": "Le Livre de Poche",
+    "year": 2022,
+    "isbn": "9782253105923"
+  },
+  {
+    "id": "OL48684380M",
+    "publisher": "Titan Books Limited",
+    "year": 2023,
+    "language": "en",
+    "isbn": "9781803364674"
+  },
+  {
+    "id": "OL47306755M",
+    "format": "paperback",
+    "isbn": "9781803361321"
+  }
+]

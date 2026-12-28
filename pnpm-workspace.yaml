@@ -1,6 +1,6 @@
 # pnpm reads its settings from here, not from package.json or .npmrc.
 saveExact: true
-savePrefix: ""
+savePrefix: ''
 # Supply-chain guard: don't resolve package versions newer than 7 days.
 minimumReleaseAge: 10080
 fetchRetries: 5
@@ -9,3 +9,11 @@ fetchTimeout: 600000
 verifyDepsBeforeRun: true
 # An install script runs only if its package is listed under allowBuilds; an unlisted one fails the install.
 strictDepBuilds: true
+allowBuilds:
+  # Both ship prebuilt binaries; their install scripts only build from source as a fallback.
+  '@parcel/watcher': false
+  # Sets up Firebase web apps from build settings; we have none.
+  '@firebase/util': false
+  # Only warns about version ranges.
+  protobufjs: false
+  unrs-resolver: false

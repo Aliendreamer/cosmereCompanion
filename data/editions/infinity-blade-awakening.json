@@ -1,0 +1,29 @@
+[
+  {
+    "id": "OL26967337M",
+    "format": "audiobook",
+    "publisher": "Recorded Books",
+    "year": 2018,
+    "language": "en",
+    "isbn": "9781501991646"
+  },
+  {
+    "id": "OL57507576M",
+    "format": "audiobook",
+    "publisher": "Recorded Books",
+    "year": 2018,
+    "language": "en",
+    "isbn": "9781501992049"
+  },
+  {
+    "id": "OL28345090M",
+    "format": "paperback",
+    "isbn": "9782809441147"
+  },
+  {
+    "id": "OL29700341M",
+    "publisher": "Ediciones B",
+    "language": "es",
+    "isbn": "9788466653619"
+  }
+]

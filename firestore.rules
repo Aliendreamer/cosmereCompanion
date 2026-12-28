@@ -1,0 +1,14 @@
+rules_version = '2';
+
+// Everyone may read the published content, one document at a time. Nobody may write: the publishing job uses an
+// admin key, which these rules do not apply to. Whatever is not named here is closed.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /content/{name} {
+      allow get: if name in ['books', 'progress', 'news'];
+    }
+    match /editions/{book} {
+      allow get: if true;
+    }
+  }
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "OL22695812M",
+    "publisher": "Scholastic Press",
+    "year": 2009,
+    "language": "en",
+    "isbn": "9780439925556"
+  },
+  {
+    "id": "OL57507352M",
+    "format": "audiobook",
+    "publisher": "Recorded Books",
+    "year": 2012,
+    "language": "en",
+    "isbn": "9781464038808"
+  },
+  {
+    "id": "OL26381939M",
+    "publisher": "B de Blok",
+    "year": 2016,
+    "isbn": "9788416712137"
+  },
+  {
+    "id": "OL27703076M",
+    "format": "hardcover",
+    "publisher": "Starscape",
+    "year": 2016,
+    "language": "en",
+    "isbn": "9780765378989"
+  },
+  {
+    "id": "OL36313841M",
+    "publisher": "Doherty Associates, LLC, Tom",
+    "year": 2016,
+    "language": "en",
+    "isbn": "9781466865556"
+  },
+  {
+    "id": "OL26416927M",
+    "format": "paperback",
+    "publisher": "IUVI",
+    "year": 2017,
+    "language": "pl",
+    "isbn": "9788379660377"
+  },
+  {
+    "id": "OL35409338M",
+    "format": "paperback",
+    "publisher": "Akil Çelen Kitaplar",
+    "year": 2018,
+    "isbn": "9786059800327"
+  },
+  {
+    "id": "OL60894797M",
+    "publisher": "Jabberwocky Literary Agency, Inc.",
+    "year": 2018,
+    "language": "en",
+    "isbn": "9781625672797"
+  },
+  {
+    "id": "OL36007986M",
+    "publisher": "Doherty Associates, LLC, Tom",
+    "year": 2022,
+    "language": "en",
+    "isbn": "9780765378996"
+  },
+  {
+    "id": "OL51103588M",
+    "publisher": "Penguin Random House Grupo Editorial",
+    "year": 2024,
+    "language": "es",
+    "isbn": "9788419522801"
+  },
+  {
+    "id": "OL47323984M",
+    "format": "paperback",
+    "publisher": "Orion Children's Books",
+    "isbn": "9781444006704"
+  }
+]

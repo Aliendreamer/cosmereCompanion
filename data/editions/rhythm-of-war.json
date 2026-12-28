@@ -1,0 +1,128 @@
+[
+  {
+    "id": "bg-9786191932023",
+    "publisher": "Студио Арт Лайн",
+    "year": 2020,
+    "language": "bg",
+    "isbn": "9786191932023"
+  },
+  {
+    "id": "OL28217699M",
+    "format": "hardcover",
+    "publisher": "Tor Fantasy",
+    "year": 2020,
+    "language": "en",
+    "isbn": "9780765326386"
+  },
+  {
+    "id": "OL28321004M",
+    "format": "audiobook",
+    "publisher": "Macmillan Audio",
+    "year": 2020,
+    "language": "en",
+    "isbn": "9781250771544"
+  },
+  {
+    "id": "OL29850579M",
+    "publisher": "Doherty Associates, LLC, Tom",
+    "year": 2020,
+    "language": "en",
+    "isbn": "9781429952040"
+  },
+  {
+    "id": "OL31404073M",
+    "format": "paperback",
+    "publisher": "Doherty Associates, LLC, Tom",
+    "year": 2020,
+    "isbn": "9781250784261"
+  },
+  {
+    "id": "OL57480928M",
+    "format": "audiobook",
+    "publisher": "Macmillan Audio",
+    "year": 2020,
+    "language": "en",
+    "isbn": "9781250759788"
+  },
+  {
+    "id": "OL59139550M",
+    "format": "hardcover",
+    "publisher": "Gollancz",
+    "year": 2020,
+    "isbn": "9781473232495"
+  },
+  {
+    "id": "OL62170583M",
+    "format": "audiobook",
+    "publisher": "Orion",
+    "year": 2020,
+    "language": "en",
+    "isbn": "9781473231054"
+  },
+  {
+    "id": "OL31463070M",
+    "format": "hardcover",
+    "publisher": "Nova",
+    "year": 2021,
+    "language": "es",
+    "isbn": "9788417347932"
+  },
+  {
+    "id": "OL31841310M",
+    "format": "paperback",
+    "publisher": "Tor Books",
+    "year": 2021,
+    "isbn": "9781250757302"
+  },
+  {
+    "id": "OL37875417M",
+    "format": "paperback",
+    "publisher": "Mag",
+    "year": 2021,
+    "isbn": "9788366712454"
+  },
+  {
+    "id": "OL33053463M",
+    "format": "paperback",
+    "publisher": "Tor Fantasy",
+    "year": 2022,
+    "language": "en",
+    "isbn": "9780765365309"
+  },
+  {
+    "id": "bg-9786191933822",
+    "publisher": "Студио Арт Лайн",
+    "year": 2024,
+    "language": "bg",
+    "isbn": "9786191933822"
+  },
+  {
+    "id": "OL51056500M",
+    "publisher": "Orion Publishing Group, Limited",
+    "year": 2024,
+    "language": "en",
+    "isbn": "9781399622097"
+  },
+  {
+    "id": "OL61027663M",
+    "format": "paperback",
+    "publisher": "Trama",
+    "year": 2025,
+    "language": "pt",
+    "isbn": "9786581339210"
+  },
+  {
+    "id": "OL31377585M",
+    "format": "hardcover",
+    "isbn": "9780575093386"
+  },
+  {
+    "id": "OL31386329M",
+    "format": "paperback",
+    "isbn": "9780575093393"
+  },
+  {
+    "id": "OL59398713M",
+    "publisher": "Gollancz"
+  }
+]

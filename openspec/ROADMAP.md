@@ -1,6 +1,6 @@
 # Roadmap
 
-A mobile hub for Brandon Sanderson's Cosmere: news, books and, later, the Cosmere RPG. It is built in phases,
+Sanderson Hub, a mobile hub for all of Brandon Sanderson's work: news, books and, later, the Cosmere RPG. It is built in phases,
 one at a time.
 
 Each phase is designed with the owner before any code, then built as one or more OpenSpec changes.
@@ -13,7 +13,7 @@ Status: **done**, **in progress**, **designing**, **planned**.
 | Phase | What                                              | Status            |
 | ----- | ------------------------------------------------- | ----------------- |
 | 0     | Repo setup: skills, OpenSpec, hooks, this roadmap | done (2026-12-25) |
-| 1     | Books and news                                    | designing         |
+| 1     | Books and news                                    | in progress       |
 | 2     | Cosmere RPG                                       | planned           |
 | 3     | Cosmere wiki                                      | planned           |
 
@@ -21,10 +21,15 @@ Later phases are added here as they are agreed.
 
 ### Phase 1: books and news
 
+OpenSpec change: `books-and-news`. Approved, and the look approved with each saga drawn in its own world (2026-12-25).
+All screens work with the real list of books. Next: Firebase, then the news job and the release alerts.
+
 Asked for by the owner:
 
 - News about Sanderson and the Cosmere.
-- All available books with their editions, and the future releases we have information on.
+- All of Sanderson's books with their editions, and the future releases we have information on, structured by universe:
+  Cosmere, Cytoverse and other books.
+- The app in more than one language (English and Bulgarian), without accounts.
 - Notifications for release dates.
 - Sanderson's writing progress bars, as on the front page of his site.
 
@@ -35,8 +40,8 @@ More complex than phase 1. Discussed with the owner before it is designed.
 ### Phase 3: Cosmere wiki
 
 The owner wants to show the Coppermind's content in the app, unchanged. Its licence allows that for text in a free
-app, with credit and a link to the article. Images are left out. Open: how to handle spoilers, since the text cannot
-be edited.
+app, with credit and a link to the article. Agreed limits: no ads or paid extras in the app, text only (no images),
+and a spoiler warning before a page opens, since the text cannot be edited.
 
 ## Decisions
 
@@ -45,11 +50,14 @@ be edited.
   both platforms.
 - **Serena for all code search and edits** (2026-12-25).
 - **Start with books and news, then grow phase by phase** (2026-12-25).
+- **The app is called Sanderson Hub** (2026-12-25), because it covers all his books, not only the Cosmere. Its ID is
+  `com.aliendreamer.sandersonhub`.
 - **The app is free and is not sold** (2026-12-25).
 - **News is saved as links** (2026-12-25): a scheduled GitHub job finds new videos and saves their links in Firebase.
   Tapping one opens the original. The YouTube key stays in the job, never in the app.
 - **Firebase holds the app's data** (2026-12-25): books, release dates and progress are read from it, not from a file
   shipped with the app.
+- **Content is edited in checked files in this repo** (2026-12-25). A GitHub job publishes them to Firebase.
 
 ## Open for phase 1
 

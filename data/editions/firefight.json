@@ -1,0 +1,158 @@
+[
+  {
+    "id": "bg-9786191930173",
+    "publisher": "Студио Арт Лайн",
+    "year": 2015,
+    "language": "bg",
+    "isbn": "9786191930173"
+  },
+  {
+    "id": "OL26759645M",
+    "publisher": "Delacorte Press",
+    "year": 2015,
+    "isbn": "9780375991226"
+  },
+  {
+    "id": "OL27097628M",
+    "publisher": "Delacorte Press",
+    "year": 2015,
+    "isbn": "9780449818404"
+  },
+  {
+    "id": "OL27097629M",
+    "publisher": "Gollancz",
+    "year": 2015,
+    "language": "en",
+    "isbn": "9780575104211"
+  },
+  {
+    "id": "OL27496833M",
+    "format": "paperback",
+    "publisher": "Delacorte Press",
+    "year": 2015,
+    "language": "en",
+    "isbn": "9780385390101"
+  },
+  {
+    "id": "OL28240099M",
+    "format": "hardcover",
+    "publisher": "Delacorte Press",
+    "year": 2015,
+    "language": "he",
+    "isbn": "9780385743587"
+  },
+  {
+    "id": "OL31389960M",
+    "format": "paperback",
+    "publisher": "Gollancz",
+    "year": 2015,
+    "isbn": "9780575104358"
+  },
+  {
+    "id": "OL35299986M",
+    "format": "paperback",
+    "publisher": "DEX",
+    "year": 2015,
+    "isbn": "9786050928587"
+  },
+  {
+    "id": "OL48151257M",
+    "publisher": "Orion Publishing Group, Limited",
+    "year": 2015,
+    "language": "en",
+    "isbn": "9780575104525"
+  },
+  {
+    "id": "OL57481189M",
+    "format": "audiobook",
+    "publisher": "Audible Studios",
+    "year": 2015,
+    "language": "en",
+    "isbn": "9781603933520"
+  },
+  {
+    "id": "OL27097630M",
+    "publisher": "Ember",
+    "year": 2016,
+    "language": "en",
+    "isbn": "9780385743594"
+  },
+  {
+    "id": "OL27097631M",
+    "publisher": "Turtleback Books",
+    "year": 2016,
+    "isbn": "9780606384476"
+  },
+  {
+    "id": "OL28345059M",
+    "format": "paperback",
+    "publisher": "LGF",
+    "year": 2016,
+    "isbn": "9782253191285"
+  },
+  {
+    "id": "OL32608374M",
+    "format": "audiobook",
+    "publisher": "Brilliance Audio",
+    "year": 2016,
+    "isbn": "9781511359931"
+  },
+  {
+    "id": "OL34017928M",
+    "publisher": "Ediciones B",
+    "year": 2016,
+    "language": "es",
+    "isbn": "9788466658362"
+  },
+  {
+    "id": "OL37806573M",
+    "format": "audiobook",
+    "publisher": "Audible Studios on Brilliance Audio",
+    "year": 2016,
+    "isbn": "9781511336239"
+  },
+  {
+    "id": "OL39639997M",
+    "publisher": "Random House Books for Young Readers",
+    "year": 2016,
+    "language": "en",
+    "isbn": "9781484471012"
+  },
+  {
+    "id": "OL27097633M",
+    "publisher": "ALEPH",
+    "year": 2017,
+    "isbn": "9788576573791"
+  },
+  {
+    "id": "bg-9786191931149",
+    "publisher": "Студио Арт Лайн",
+    "year": 2018,
+    "language": "bg",
+    "isbn": "9786191931149"
+  },
+  {
+    "id": "OL30700236M",
+    "format": "paperback",
+    "publisher": "Delacorte Press",
+    "year": 2020,
+    "isbn": "9780593307137"
+  },
+  {
+    "id": "OL34175844M",
+    "publisher": "Ediciones B Mexico",
+    "year": 2021,
+    "language": "es",
+    "isbn": "9788413142524"
+  },
+  {
+    "id": "OL27936673M",
+    "publisher": "Craig Shields"
+  },
+  {
+    "id": "OL28279553M",
+    "format": "paperback",
+    "publisher": "Hachette India",
+    "isbn": "9780575104495"
+  }
+]

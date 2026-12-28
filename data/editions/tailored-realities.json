@@ -1,0 +1,40 @@
+[
+  {
+    "id": "OL57546411M",
+    "format": "ebook",
+    "publisher": "Tor Publishing Group",
+    "year": 2025,
+    "language": "en",
+    "isbn": "9781250410498"
+  },
+  {
+    "id": "OL57586522M",
+    "format": "audiobook",
+    "publisher": "Macmillan Audio",
+    "year": 2025,
+    "language": "en",
+    "isbn": "9781250414847"
+  },
+  {
+    "id": "OL58134946M",
+    "format": "hardcover",
+    "publisher": "Tor Publishing Group",
+    "year": 2025,
+    "language": "en",
+    "isbn": "9781250410481"
+  },
+  {
+    "id": "OL61015853M",
+    "format": "hardcover",
+    "publisher": "Orion Publishing",
+    "year": 2025,
+    "language": "en",
+    "isbn": "9781399633222"
+  },
+  {
+    "id": "OL62207700M",
+    "publisher": "Nova",
+    "year": 2025,
+    "isbn": "9788410466203"
+  }
+]

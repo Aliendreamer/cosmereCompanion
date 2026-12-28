@@ -1,0 +1,44 @@
+[
+  {
+    "id": "bg-9786191930890",
+    "publisher": "Студио Арт Лайн",
+    "year": 2016,
+    "language": "bg",
+    "isbn": "9786191930890"
+  },
+  {
+    "id": "OL25930682M",
+    "format": "hardcover",
+    "publisher": "Dynamite",
+    "year": 2016,
+    "language": "en",
+    "isbn": "9781606908853"
+  },
+  {
+    "id": "OL28867865M",
+    "publisher": "Dynamic Forces, Incorporated DBA Dynamite Entertainment",
+    "year": 2016,
+    "language": "en",
+    "isbn": "9781524102555"
+  },
+  {
+    "id": "OL27097614M",
+    "publisher": "Dynamite Entertainment",
+    "year": 2017,
+    "isbn": "9781524104863"
+  },
+  {
+    "id": "OL28868611M",
+    "publisher": "Ediciones B",
+    "year": 2017,
+    "language": "es",
+    "isbn": "9788466660891"
+  },
+  {
+    "id": "OL35409369M",
+    "format": "paperback",
+    "publisher": "Akil Çelen Kitaplar",
+    "year": 2017,
+    "isbn": "9786059800846"
+  }
+]

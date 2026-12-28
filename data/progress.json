@@ -1,0 +1,21 @@
+{
+  "checkedOn": "2026-12-25",
+  "projects": [
+    {
+      "name": "Mistborn Screenplay 2.0 Draft",
+      "percent": 70
+    },
+    {
+      "name": "Ghostbloods Book 1 Draft 2.0",
+      "percent": 100
+    },
+    {
+      "name": "Riftwake 3 – Brandon’s Draft",
+      "percent": 40
+    },
+    {
+      "name": "Hoid Storybook Campaign Fulfillment",
+      "percent": 100
+    }
+  ]
+}

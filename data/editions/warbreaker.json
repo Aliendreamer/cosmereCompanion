@@ -1,0 +1,151 @@
+[
+  {
+    "id": "OL23147839M",
+    "publisher": "Tor",
+    "year": 2009,
+    "language": "en",
+    "isbn": "9780765320308"
+  },
+  {
+    "id": "OL36292739M",
+    "publisher": "Doherty Associates, LLC, Tom",
+    "year": 2009,
+    "language": "en",
+    "isbn": "9781429967945"
+  },
+  {
+    "id": "OL24088391M",
+    "format": "paperback",
+    "publisher": "Tor Fantasy",
+    "year": 2010,
+    "language": "en",
+    "isbn": "9780765360038"
+  },
+  {
+    "id": "OL29598314M",
+    "publisher": "Ediciones B",
+    "year": 2011,
+    "language": "es",
+    "isbn": "9788466646239"
+  },
+  {
+    "id": "OL32229556M",
+    "publisher": "Orion Publishing Co",
+    "year": 2011,
+    "isbn": "0575097469"
+  },
+  {
+    "id": "OL48140486M",
+    "publisher": "Orion Publishing Group, Limited",
+    "year": 2011,
+    "language": "en",
+    "isbn": "9780575097476"
+  },
+  {
+    "id": "OL28345084M",
+    "format": "paperback",
+    "publisher": "ORBIT",
+    "year": 2012,
+    "isbn": "9782360510672"
+  },
+  {
+    "id": "OL28438725M",
+    "publisher": "Orion Publishing Group, Limited",
+    "year": 2012,
+    "language": "en",
+    "isbn": "9780575097469"
+  },
+  {
+    "id": "bg-warbreaker-2014",
+    "publisher": "Бард",
+    "year": 2014,
+    "language": "bg"
+  },
+  {
+    "id": "OL31957563M",
+    "format": "audiobook",
+    "publisher": "Recorded Books on Brilliance Audio",
+    "year": 2015,
+    "isbn": "9781501260636"
+  },
+  {
+    "id": "OL33022838M",
+    "format": "audiobook",
+    "publisher": "Recorded Books, Inc. and Blackstone Publishing",
+    "year": 2015,
+    "isbn": "9781664447240"
+  },
+  {
+    "id": "OL57511490M",
+    "format": "audiobook",
+    "publisher": "Recorded Books",
+    "year": 2015,
+    "language": "en",
+    "isbn": "9781501915925"
+  },
+  {
+    "id": "OL25943295M",
+    "publisher": "Nova",
+    "year": 2016,
+    "isbn": "9788466658874"
+  },
+  {
+    "id": "OL39217142M",
+    "publisher": "Wydawnictwo Mag",
+    "year": 2016,
+    "language": "pl",
+    "isbn": "9788374806701"
+  },
+  {
+    "id": "OL47137791M",
+    "format": "paperback",
+    "publisher": "Nova",
+    "year": 2016,
+    "isbn": "9788466659673"
+  },
+  {
+    "id": "OL35609128M",
+    "format": "paperback",
+    "publisher": "Akilcelen Kitaplar",
+    "year": 2018,
+    "isbn": "9786052382059"
+  },
+  {
+    "id": "OL28344898M",
+    "format": "hardcover",
+    "publisher": "Dragonsteel Entertainment, LLC",
+    "year": 2019,
+    "isbn": "9781938570216"
+  },
+  {
+    "id": "OL35609136M",
+    "format": "paperback",
+    "publisher": "Akilcelen Kitaplar",
+    "year": 2020,
+    "isbn": "9786052382752"
+  },
+  {
+    "id": "OL62354722M",
+    "format": "paperback",
+    "publisher": "Heyne",
+    "year": 2022,
+    "language": "de",
+    "isbn": "9783453321649"
+  },
+  {
+    "id": "bg-9786191933310",
+    "format": "paperback",
+    "publisher": "Студио Арт Лайн",
+    "year": 2023,
+    "language": "bg",
+    "isbn": "9786191933310"
+  },
+  {
+    "id": "bg-9786191933327",
+    "format": "hardcover",
+    "publisher": "Студио Арт Лайн",
+    "year": 2023,
+    "language": "bg",
+    "isbn": "9786191933327"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "OL28201514M",
+    "format": "audiobook",
+    "publisher": "Audible Studios on Brilliance Audio",
+    "year": 2015,
+    "language": "en",
+    "isbn": "9781511357807"
+  },
+  {
+    "id": "OL60743492M",
+    "format": "audiobook",
+    "publisher": "Audible Studios on Brilliance Audio",
+    "year": 2018,
+    "language": "en",
+    "isbn": "9781978604599"
+  },
+  {
+    "id": "OL60740674M",
+    "format": "ebook",
+    "publisher": "Dragonsteel Entertainment",
+    "year": 2025,
+    "language": "en",
+    "isbn": "9781938570094"
+  }
+]

@@ -1,0 +1,156 @@
+[
+  {
+    "id": "bg-9786191931101",
+    "publisher": "Студио Арт Лайн",
+    "year": 2017,
+    "language": "bg",
+    "isbn": "9786191931101"
+  },
+  {
+    "id": "OL26451898M",
+    "format": "paperback",
+    "publisher": "Wydawnictwo Mag",
+    "year": 2017,
+    "language": "pl",
+    "isbn": "9788374809122"
+  },
+  {
+    "id": "OL26765993M",
+    "publisher": "Tor Books",
+    "year": 2017,
+    "language": "en",
+    "isbn": "9780765326379"
+  },
+  {
+    "id": "OL26779581M",
+    "format": "audiobook",
+    "publisher": "Macmillan Audio",
+    "year": 2017,
+    "language": "en",
+    "isbn": "9781427275929"
+  },
+  {
+    "id": "OL26801319M",
+    "publisher": "Tor Books",
+    "year": 2017,
+    "isbn": "9780575093331"
+  },
+  {
+    "id": "OL30184006M",
+    "format": "paperback",
+    "publisher": "Gollancz",
+    "year": 2017,
+    "isbn": "9780575093348"
+  },
+  {
+    "id": "OL51608506M",
+    "publisher": "Doherty Associates, LLC, Tom",
+    "year": 2017,
+    "language": "en",
+    "isbn": "9781429951661"
+  },
+  {
+    "id": "OL57480882M",
+    "format": "audiobook",
+    "publisher": "Macmillan Audio",
+    "year": 2017,
+    "language": "en",
+    "isbn": "9781427275936"
+  },
+  {
+    "id": "OL62207702M",
+    "format": "audiobook",
+    "publisher": "Orion",
+    "year": 2017,
+    "language": "en",
+    "isbn": "9781409150084"
+  },
+  {
+    "id": "OL26876259M",
+    "publisher": "Tor Books",
+    "year": 2018,
+    "isbn": "9781250297143"
+  },
+  {
+    "id": "OL28904896M",
+    "publisher": "Ediciones B",
+    "year": 2018,
+    "language": "es",
+    "isbn": "9788417347000"
+  },
+  {
+    "id": "OL49342879M",
+    "publisher": "Gollancz",
+    "year": 2018,
+    "language": "en",
+    "isbn": "9781473226012"
+  },
+  {
+    "id": "OL28192494M",
+    "format": "paperback",
+    "publisher": "Tor Fantasy",
+    "year": 2019,
+    "language": "en",
+    "isbn": "9780765365293"
+  },
+  {
+    "id": "OL35372850M",
+    "format": "paperback",
+    "publisher": "Akılçelen Kitaplar",
+    "year": 2019,
+    "isbn": "9786052382349"
+  },
+  {
+    "id": "OL62354839M",
+    "format": "paperback",
+    "publisher": "Heyne",
+    "year": 2020,
+    "language": "de",
+    "isbn": "9783453320901"
+  },
+  {
+    "id": "OL35308278M",
+    "format": "paperback",
+    "publisher": "Akil Çelen Kitaplar",
+    "year": 2021,
+    "isbn": "9786052382950"
+  },
+  {
+    "id": "OL51674303M",
+    "format": "paperback",
+    "publisher": "B de Bolsillo",
+    "year": 2023,
+    "language": "es",
+    "isbn": "9788413146591"
+  },
+  {
+    "id": "bg-9786191933778",
+    "publisher": "Студио Арт Лайн",
+    "year": 2024,
+    "language": "bg",
+    "isbn": "9786191933778"
+  },
+  {
+    "id": "bg-9786191933785",
+    "format": "hardcover",
+    "publisher": "Студио Арт Лайн",
+    "year": 2024,
+    "language": "bg",
+    "isbn": "9786191933785"
+  },
+  {
+    "id": "OL51059513M",
+    "publisher": "Orion Publishing Group, Limited",
+    "year": 2024,
+    "language": "en",
+    "isbn": "9781399622080"
+  },
+  {
+    "id": "OL59212664M",
+    "format": "paperback",
+    "publisher": "Trama",
+    "year": 2024,
+    "language": "pt",
+    "isbn": "9786589132967"
+  }
+]

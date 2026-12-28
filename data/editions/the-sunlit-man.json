@@ -1,0 +1,80 @@
+[
+  {
+    "id": "OL46111880M",
+    "format": "ebook",
+    "publisher": "Dragonsteel Entertainment, LLC",
+    "year": 2023,
+    "language": "en",
+    "isbn": "9781938570414"
+  },
+  {
+    "id": "OL46114369M",
+    "publisher": "Dragonsteel Entertainment, LLC",
+    "year": 2023,
+    "language": "en",
+    "isbn": "9781938570391"
+  },
+  {
+    "id": "OL47133675M",
+    "publisher": "Dragonsteel",
+    "year": 2023
+  },
+  {
+    "id": "OL57511541M",
+    "format": "audiobook",
+    "publisher": "Dragonsteel Entertainment",
+    "year": 2023,
+    "language": "en",
+    "isbn": "9781938570452"
+  },
+  {
+    "id": "OL63355963M",
+    "format": "paperback",
+    "publisher": "Pridemage games",
+    "year": 2023,
+    "language": "sr",
+    "isbn": "9788682518099"
+  },
+  {
+    "id": "bg-9786191934386",
+    "publisher": "Студио Арт Лайн",
+    "year": 2024,
+    "language": "bg",
+    "isbn": "9786191934386"
+  },
+  {
+    "id": "OL42836254M",
+    "publisher": "Doherty Associates, LLC, Tom",
+    "year": 2024,
+    "language": "en",
+    "isbn": "9781250899712"
+  },
+  {
+    "id": "OL50645849M",
+    "publisher": "Orion Publishing Group, Limited",
+    "year": 2024,
+    "language": "en",
+    "isbn": "9781399613460"
+  },
+  {
+    "id": "OL50726176M",
+    "publisher": "Ediciones B",
+    "year": 2024,
+    "language": "es",
+    "isbn": "9788419260123"
+  },
+  {
+    "id": "OL51041659M",
+    "publisher": "Orion Publishing Group, Limited",
+    "year": 2024,
+    "language": "en",
+    "isbn": "9781399613477"
+  },
+  {
+    "id": "OL57553445M",
+    "publisher": "Orion Publishing Group, Limited",
+    "year": 2025,
+    "language": "en",
+    "isbn": "9781399613484"
+  }
+]

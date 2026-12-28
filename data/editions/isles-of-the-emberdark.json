@@ -1,0 +1,41 @@
+[
+  {
+    "id": "OL59502014M",
+    "format": "ebook",
+    "publisher": "Dragonsteel, LLC",
+    "year": 2025,
+    "language": "en",
+    "isbn": "9781938570513"
+  },
+  {
+    "id": "OL60631414M",
+    "format": "hardcover",
+    "publisher": "Dragonsteel, LLC",
+    "year": 2025,
+    "isbn": "9781938570506"
+  },
+  {
+    "id": "OL60671336M",
+    "format": "hardcover",
+    "publisher": "Duna Llibres",
+    "year": 2025,
+    "language": "ca",
+    "isbn": "9788412968798"
+  },
+  {
+    "id": "OL62085744M",
+    "format": "hardcover",
+    "publisher": "Nova",
+    "year": 2025,
+    "language": "es",
+    "isbn": "9788419260574"
+  },
+  {
+    "id": "OL61305607M",
+    "format": "hardcover",
+    "publisher": "Gollancz",
+    "year": 2026,
+    "language": "en",
+    "isbn": "9781399634526"
+  }
+]

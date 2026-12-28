@@ -1,0 +1,65 @@
+[
+  {
+    "id": "OL61573872M",
+    "publisher": "Dragonsteel, LLC",
+    "year": 2026,
+    "language": "en",
+    "isbn": "9781938570636"
+  },
+  {
+    "id": "OL61866122M",
+    "format": "paperback",
+    "publisher": "Gollancz",
+    "year": 2026,
+    "language": "en",
+    "isbn": "9781399640909"
+  },
+  {
+    "id": "OL62083048M",
+    "format": "hardcover",
+    "publisher": "Dragonsteel LLC",
+    "year": 2026,
+    "language": "en",
+    "isbn": "9781938570728"
+  },
+  {
+    "id": "OL62486032M",
+    "format": "hardcover",
+    "publisher": "Tor Books",
+    "year": 2026,
+    "language": "en",
+    "isbn": "9781250462657"
+  },
+  {
+    "id": "OL62486033M",
+    "format": "hardcover",
+    "publisher": "Gollancz",
+    "year": 2026,
+    "language": "en",
+    "isbn": "9781399640893"
+  },
+  {
+    "id": "OL62486035M",
+    "format": "hardcover",
+    "publisher": "Dragonsteel LLC",
+    "year": 2026,
+    "language": "en",
+    "isbn": "9781938570704"
+  },
+  {
+    "id": "OL62486038M",
+    "format": "hardcover",
+    "publisher": "Nova (RBA)",
+    "year": 2026,
+    "language": "es",
+    "isbn": "9788410466715"
+  },
+  {
+    "id": "OL63903710M",
+    "format": "hardcover",
+    "publisher": "Gollancz",
+    "year": 2026,
+    "language": "en",
+    "isbn": "9781399647038"
+  }
+]

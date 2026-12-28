@@ -1,0 +1,198 @@
+[
+  {
+    "id": "bg-9789546552624",
+    "publisher": "Бард",
+    "year": 2011,
+    "language": "bg",
+    "isbn": "9789546552624"
+  },
+  {
+    "id": "OL25280450M",
+    "publisher": "Tor Books",
+    "year": 2011,
+    "language": "en",
+    "isbn": "9780765330420"
+  },
+  {
+    "id": "OL26797423M",
+    "publisher": "Tor Books",
+    "year": 2011,
+    "isbn": "9781429965989"
+  },
+  {
+    "id": "OL27010614M",
+    "format": "paperback",
+    "publisher": "Gollancz",
+    "year": 2011,
+    "language": "en",
+    "isbn": "9780575105829"
+  },
+  {
+    "id": "OL27098432M",
+    "publisher": "Gollancz",
+    "year": 2011,
+    "isbn": "9780575105805"
+  },
+  {
+    "id": "OL35913008M",
+    "publisher": "Doherty Associates, LLC, Tom",
+    "year": 2011,
+    "language": "en",
+    "isbn": "9781429994897"
+  },
+  {
+    "id": "OL48142883M",
+    "publisher": "Orion Publishing Group, Limited",
+    "year": 2011,
+    "language": "en",
+    "isbn": "9780575105843"
+  },
+  {
+    "id": "OL57501409M",
+    "format": "audiobook",
+    "publisher": "Macmillan Audio",
+    "year": 2011,
+    "language": "en",
+    "isbn": "9781427221049"
+  },
+  {
+    "id": "OL28015028M",
+    "format": "paperback",
+    "publisher": "Tor Fantasy",
+    "year": 2012,
+    "language": "en",
+    "isbn": "9780765368546"
+  },
+  {
+    "id": "OL33990926M",
+    "publisher": "Ediciones B",
+    "year": 2012,
+    "language": "es",
+    "isbn": "9788466651752"
+  },
+  {
+    "id": "OL43029900M",
+    "publisher": "Orbit",
+    "year": 2012,
+    "language": "fr",
+    "isbn": "9782360510504"
+  },
+  {
+    "id": "OL35625508M",
+    "format": "paperback",
+    "publisher": "B de Bolsillo (Ediciones B)",
+    "year": 2013,
+    "language": "es",
+    "isbn": "9788498728767"
+  },
+  {
+    "id": "OL27005911M",
+    "publisher": "Uitgeverij Luitingh-Sijthoff",
+    "year": 2014,
+    "language": "nl",
+    "isbn": "9789024564781"
+  },
+  {
+    "id": "OL35609551M",
+    "format": "paperback",
+    "publisher": "Akilcelen Kitaplar",
+    "year": 2014,
+    "isbn": "9786055069445"
+  },
+  {
+    "id": "OL27654468M",
+    "format": "audiobook",
+    "publisher": "Macmillan Audio",
+    "year": 2016,
+    "isbn": "9781427214584"
+  },
+  {
+    "id": "OL38579964M",
+    "publisher": "Wydawnictwo Mag",
+    "year": 2016,
+    "language": "pl",
+    "isbn": "9788374806275"
+  },
+  {
+    "id": "OL28868795M",
+    "publisher": "Doherty Associates, LLC, Tom",
+    "year": 2017,
+    "language": "en",
+    "isbn": "9780765394798"
+  },
+  {
+    "id": "OL34058774M",
+    "publisher": "Ediciones B",
+    "year": 2017,
+    "language": "es",
+    "isbn": "9788466658928"
+  },
+  {
+    "id": "OL35391045M",
+    "format": "paperback",
+    "publisher": "Akil Celen Kitaplar",
+    "year": 2017,
+    "isbn": "9786055069438"
+  },
+  {
+    "id": "OL62550495M",
+    "publisher": "LeYa Omelete",
+    "year": 2017,
+    "isbn": "9788544106457"
+  },
+  {
+    "id": "bg-9786191931958",
+    "publisher": "Студио Арт Лайн",
+    "year": 2020,
+    "language": "bg",
+    "isbn": "9786191931958"
+  },
+  {
+    "id": "OL35624330M",
+    "format": "paperback",
+    "publisher": "B de Bolsillo (Ediciones B)",
+    "year": 2021,
+    "isbn": "9788413140230"
+  },
+  {
+    "id": "OL35581032M",
+    "publisher": "Orion Publishing Group, Limited",
+    "year": 2022,
+    "language": "en",
+    "isbn": "9781473233348"
+  },
+  {
+    "id": "OL36538802M",
+    "publisher": "Dragonsteel Entertainment, LLC",
+    "year": 2022,
+    "language": "en",
+    "isbn": "9781938570285"
+  },
+  {
+    "id": "OL36883877M",
+    "publisher": "Doherty Associates, LLC, Tom",
+    "year": 2022,
+    "language": "en",
+    "isbn": "9781250860002"
+  },
+  {
+    "id": "OL52231509M",
+    "publisher": "Ediciones B",
+    "year": 2024,
+    "language": "es",
+    "isbn": "9788419260215"
+  },
+  {
+    "id": "OL63203101M",
+    "format": "paperback",
+    "publisher": "Akılçelen Kitaplar",
+    "year": 2025,
+    "language": "tr",
+    "isbn": "9786257586191"
+  },
+  {
+    "id": "OL27098434M",
+    "publisher": "Gollancz",
+    "isbn": "9780575105836"
+  }
+]

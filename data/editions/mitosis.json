@@ -1,0 +1,49 @@
+[
+  {
+    "id": "OL27097623M",
+    "format": "ebook",
+    "publisher": "Delacorte Press",
+    "year": 2013,
+    "language": "en",
+    "isbn": "9780449818435"
+  },
+  {
+    "id": "OL27097624M",
+    "format": "hardcover",
+    "publisher": "Gollancz",
+    "year": 2014,
+    "language": "en",
+    "isbn": "9781473209350"
+  },
+  {
+    "id": "OL48157701M",
+    "format": "ebook",
+    "publisher": "Gollancz",
+    "year": 2014,
+    "language": "en",
+    "isbn": "9781473209367"
+  },
+  {
+    "id": "OL57481151M",
+    "format": "audiobook",
+    "publisher": "Audible Studios",
+    "year": 2014,
+    "language": "en"
+  },
+  {
+    "id": "OL37707889M",
+    "format": "audiobook",
+    "publisher": "Audible Studios on Brilliance Audio",
+    "year": 2015,
+    "language": "en",
+    "isbn": "9781501215490"
+  },
+  {
+    "id": "OL43902285M",
+    "format": "audiobook",
+    "publisher": "Audible Studios on Brilliance",
+    "year": 2018,
+    "language": "en",
+    "isbn": "9781978604377"
+  }
+]

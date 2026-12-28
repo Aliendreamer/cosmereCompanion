@@ -1,0 +1,1272 @@
+[
+  {
+    "id": "the-final-empire",
+    "title": "The Final Empire",
+    "translations": {
+      "bg": {
+        "title": "Последната империя",
+        "series": "Мъглороден"
+      }
+    },
+    "universe": "cosmere",
+    "series": "Mistborn",
+    "position": 1,
+    "readingOrder": 1,
+    "world": "ash",
+    "release": {
+      "status": "confirmed",
+      "date": "2006-07-17"
+    }
+  },
+  {
+    "id": "the-well-of-ascension",
+    "title": "The Well of Ascension",
+    "translations": {
+      "bg": {
+        "title": "Кладенецът на възнесението",
+        "series": "Мъглороден"
+      }
+    },
+    "universe": "cosmere",
+    "series": "Mistborn",
+    "position": 2,
+    "readingOrder": 2,
+    "world": "ash",
+    "release": {
+      "status": "confirmed",
+      "date": "2007-08-21"
+    }
+  },
+  {
+    "id": "the-hero-of-ages",
+    "title": "The Hero of Ages",
+    "translations": {
+      "bg": {
+        "title": "Героят на времето",
+        "series": "Мъглороден"
+      }
+    },
+    "universe": "cosmere",
+    "series": "Mistborn",
+    "position": 3,
+    "readingOrder": 3,
+    "world": "ash",
+    "release": {
+      "status": "confirmed",
+      "date": "2008-10-14"
+    }
+  },
+  {
+    "id": "the-alloy-of-law",
+    "title": "The Alloy of Law",
+    "translations": {
+      "bg": {
+        "title": "Сплавта на закона",
+        "series": "Уакс и Уейн"
+      }
+    },
+    "universe": "cosmere",
+    "series": "Wax and Wayne",
+    "position": 1,
+    "readingOrder": 4,
+    "world": "mist",
+    "release": {
+      "status": "confirmed",
+      "date": "2011-11-08"
+    }
+  },
+  {
+    "id": "shadows-of-self",
+    "title": "Shadows of Self",
+    "translations": {
+      "bg": {
+        "title": "Отсенки от себе си",
+        "series": "Уакс и Уейн"
+      }
+    },
+    "universe": "cosmere",
+    "series": "Wax and Wayne",
+    "position": 2,
+    "readingOrder": 5,
+    "world": "mist",
+    "release": {
+      "status": "confirmed",
+      "date": "2015-10-06"
+    }
+  },
+  {
+    "id": "the-bands-of-mourning",
+    "title": "The Bands of Mourning",
+    "translations": {
+      "bg": {
+        "title": "Оковите на скръбта",
+        "series": "Уакс и Уейн"
+      }
+    },
+    "universe": "cosmere",
+    "series": "Wax and Wayne",
+    "position": 3,
+    "readingOrder": 6,
+    "world": "mist",
+    "release": {
+      "status": "confirmed",
+      "date": "2016-01-26"
+    }
+  },
+  {
+    "id": "mistborn-secret-history",
+    "title": "Mistborn: Secret History",
+    "translations": {
+      "bg": {
+        "series": "Мъглороден"
+      }
+    },
+    "universe": "cosmere",
+    "series": "Mistborn",
+    "readingOrder": 7,
+    "world": "ash",
+    "release": {
+      "status": "confirmed",
+      "date": "2016-01"
+    }
+  },
+  {
+    "id": "the-lost-metal",
+    "title": "The Lost Metal",
+    "translations": {
+      "bg": {
+        "title": "Изгубеният метал",
+        "series": "Уакс и Уейн"
+      }
+    },
+    "universe": "cosmere",
+    "series": "Wax and Wayne",
+    "position": 4,
+    "readingOrder": 8,
+    "world": "mist",
+    "release": {
+      "status": "confirmed",
+      "date": "2022-11-15"
+    }
+  },
+  {
+    "id": "the-way-of-kings",
+    "title": "The Way of Kings",
+    "translations": {
+      "bg": {
+        "title": "Пътят на кралете",
+        "series": "Летописите на Светлината на Бурята"
+      }
+    },
+    "universe": "cosmere",
+    "series": "The Stormlight Archive",
+    "position": 1,
+    "readingOrder": 9,
+    "world": "storm",
+    "release": {
+      "status": "confirmed",
+      "date": "2010-08-31"
+    }
+  },
+  {
+    "id": "words-of-radiance",
+    "title": "Words of Radiance",
+    "translations": {
+      "bg": {
+        "title": "Сияйни слова",
+        "series": "Летописите на Светлината на Бурята"
+      }
+    },
+    "universe": "cosmere",
+    "series": "The Stormlight Archive",
+    "position": 2,
+    "readingOrder": 10,
+    "world": "storm",
+    "release": {
+      "status": "confirmed",
+      "date": "2014-03-04"
+    }
+  },
+  {
+    "id": "edgedancer",
+    "title": "Edgedancer",
+    "translations": {
+      "bg": {
+        "series": "Летописите на Светлината на Бурята"
+      }
+    },
+    "universe": "cosmere",
+    "series": "The Stormlight Archive",
+    "readingOrder": 11,
+    "world": "storm",
+    "release": {
+      "status": "confirmed",
+      "date": "2017-10"
+    }
+  },
+  {
+    "id": "oathbringer",
+    "title": "Oathbringer",
+    "translations": {
+      "bg": {
+        "title": "Заклеващия",
+        "series": "Летописите на Светлината на Бурята"
+      }
+    },
+    "universe": "cosmere",
+    "series": "The Stormlight Archive",
+    "position": 3,
+    "readingOrder": 12,
+    "world": "storm",
+    "release": {
+      "status": "confirmed",
+      "date": "2017-11-14"
+    }
+  },
+  {
+    "id": "dawnshard",
+    "title": "Dawnshard",
+    "translations": {
+      "bg": {
+        "series": "Летописите на Светлината на Бурята"
+      }
+    },
+    "universe": "cosmere",
+    "series": "The Stormlight Archive",
+    "readingOrder": 13,
+    "world": "storm",
+    "release": {
+      "status": "confirmed",
+      "date": "2020"
+    }
+  },
+  {
+    "id": "rhythm-of-war",
+    "title": "Rhythm of War",
+    "translations": {
+      "bg": {
+        "title": "Ритъмът на войната",
+        "series": "Летописите на Светлината на Бурята"
+      }
+    },
+    "universe": "cosmere",
+    "series": "The Stormlight Archive",
+    "position": 4,
+    "readingOrder": 14,
+    "world": "storm",
+    "release": {
+      "status": "confirmed",
+      "date": "2020-11-17"
+    }
+  },
+  {
+    "id": "wind-and-truth",
+    "title": "Wind and Truth",
+    "translations": {
+      "bg": {
+        "title": "Вятър и истина",
+        "series": "Летописите на Светлината на Бурята"
+      }
+    },
+    "universe": "cosmere",
+    "series": "The Stormlight Archive",
+    "position": 5,
+    "readingOrder": 15,
+    "world": "storm",
+    "release": {
+      "status": "confirmed",
+      "date": "2024-12-06"
+    }
+  },
+  {
+    "id": "elsecaller-king-lopen",
+    "title": "Elsecaller / King Lopen the First of Alethkar",
+    "translations": {
+      "bg": {
+        "series": "Летописите на Светлината на Бурята"
+      }
+    },
+    "universe": "cosmere",
+    "series": "The Stormlight Archive",
+    "readingOrder": 16,
+    "world": "storm",
+    "release": {
+      "status": "confirmed",
+      "date": "2025-12"
+    }
+  },
+  {
+    "id": "stormlight-6",
+    "title": "Stormlight Archive 6",
+    "translations": {
+      "bg": {
+        "series": "Летописите на Светлината на Бурята"
+      }
+    },
+    "universe": "cosmere",
+    "series": "The Stormlight Archive",
+    "position": 6,
+    "readingOrder": 17,
+    "world": "storm",
+    "release": {
+      "status": "expected",
+      "date": "2031",
+      "source": "https://winteriscoming.net/brandon-sanderson-won-t-release-book-6-of-the-stormlight-archive-until-2031-but-a-novella-will-come-out-earlier"
+    }
+  },
+  {
+    "id": "tress-of-the-emerald-sea",
+    "title": "Tress of the Emerald Sea",
+    "translations": {
+      "bg": {
+        "title": "Трес от Смарагдово море"
+      }
+    },
+    "universe": "cosmere",
+    "series": "Hoid’s Travails",
+    "position": 1,
+    "readingOrder": 18,
+    "world": "spores",
+    "release": {
+      "status": "confirmed",
+      "date": "2023-01-01"
+    }
+  },
+  {
+    "id": "yumi-and-the-nightmare-painter",
+    "title": "Yumi and the Nightmare Painter",
+    "translations": {
+      "bg": {
+        "title": "Юми и художникът на кошмари"
+      }
+    },
+    "universe": "cosmere",
+    "series": "Hoid’s Travails",
+    "position": 2,
+    "readingOrder": 19,
+    "world": "lines",
+    "release": {
+      "status": "confirmed",
+      "date": "2023-07-01"
+    }
+  },
+  {
+    "id": "the-fires-of-december",
+    "title": "The Fires of December",
+    "universe": "cosmere",
+    "series": "Hoid’s Travails",
+    "position": 3,
+    "readingOrder": 20,
+    "world": "rivers",
+    "release": {
+      "status": "confirmed",
+      "date": "2026-10-06"
+    }
+  },
+  {
+    "id": "white-sand-1",
+    "title": "White Sand 1",
+    "translations": {
+      "bg": {
+        "title": "Бял пясък",
+        "series": "Бял пясък"
+      }
+    },
+    "universe": "cosmere",
+    "series": "White Sand",
+    "position": 1,
+    "readingOrder": 21,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2016-06"
+    }
+  },
+  {
+    "id": "white-sand-2",
+    "title": "White Sand 2",
+    "translations": {
+      "bg": {
+        "series": "Бял пясък"
+      }
+    },
+    "universe": "cosmere",
+    "series": "White Sand",
+    "position": 2,
+    "readingOrder": 22,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2018"
+    }
+  },
+  {
+    "id": "white-sand-3",
+    "title": "White Sand 3",
+    "translations": {
+      "bg": {
+        "series": "Бял пясък"
+      }
+    },
+    "universe": "cosmere",
+    "series": "White Sand",
+    "position": 3,
+    "readingOrder": 23,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2019"
+    }
+  },
+  {
+    "id": "white-sand-omnibus",
+    "title": "White Sand Omnibus",
+    "translations": {
+      "bg": {
+        "series": "Бял пясък"
+      }
+    },
+    "universe": "cosmere",
+    "series": "White Sand",
+    "readingOrder": 24,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2023"
+    }
+  },
+  {
+    "id": "elantris",
+    "title": "Elantris",
+    "translations": {
+      "bg": {
+        "title": "Елантрис",
+        "series": "Елантрис"
+      }
+    },
+    "universe": "cosmere",
+    "series": "Elantris",
+    "position": 1,
+    "readingOrder": 25,
+    "world": "walls",
+    "release": {
+      "status": "confirmed",
+      "date": "2005-04-21"
+    }
+  },
+  {
+    "id": "the-emperors-soul",
+    "title": "The Emperor’s Soul",
+    "translations": {
+      "bg": {
+        "title": "Душата на императора",
+        "series": "Елантрис"
+      }
+    },
+    "universe": "cosmere",
+    "series": "Elantris",
+    "readingOrder": 26,
+    "world": "walls",
+    "release": {
+      "status": "confirmed",
+      "date": "2012-10-10"
+    }
+  },
+  {
+    "id": "elantris-2",
+    "title": "Elantris 2",
+    "translations": {
+      "bg": {
+        "series": "Елантрис"
+      }
+    },
+    "universe": "cosmere",
+    "series": "Elantris",
+    "position": 2,
+    "readingOrder": 27,
+    "world": "walls",
+    "release": {
+      "status": "expected",
+      "date": "2029",
+      "source": "https://winteriscoming.net/brandon-sanderson-won-t-release-book-6-of-the-stormlight-archive-until-2031-but-a-novella-will-come-out-earlier"
+    }
+  },
+  {
+    "id": "elantris-3",
+    "title": "Elantris 3",
+    "translations": {
+      "bg": {
+        "series": "Елантрис"
+      }
+    },
+    "universe": "cosmere",
+    "series": "Elantris",
+    "position": 3,
+    "readingOrder": 28,
+    "world": "walls",
+    "release": {
+      "status": "expected",
+      "date": "2030",
+      "source": "https://winteriscoming.net/brandon-sanderson-won-t-release-book-6-of-the-stormlight-archive-until-2031-but-a-novella-will-come-out-earlier"
+    }
+  },
+  {
+    "id": "warbreaker",
+    "title": "Warbreaker",
+    "translations": {
+      "bg": {
+        "title": "Спиращият войната"
+      }
+    },
+    "universe": "cosmere",
+    "readingOrder": 29,
+    "world": "colours",
+    "release": {
+      "status": "confirmed",
+      "date": "2009-06-09"
+    }
+  },
+  {
+    "id": "shadows-for-silence",
+    "title": "Shadows for Silence in the Forests of Hell",
+    "universe": "cosmere",
+    "readingOrder": 30,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2015"
+    }
+  },
+  {
+    "id": "sixth-of-the-dusk",
+    "title": "Sixth of the Dusk",
+    "universe": "cosmere",
+    "readingOrder": 31,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2014"
+    }
+  },
+  {
+    "id": "arcanum-unbounded",
+    "title": "Arcanum Unbounded",
+    "translations": {
+      "bg": {
+        "title": "Арканум: Необуздан"
+      }
+    },
+    "universe": "cosmere",
+    "readingOrder": 32,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2016-11-22"
+    }
+  },
+  {
+    "id": "the-sunlit-man",
+    "title": "The Sunlit Man",
+    "translations": {
+      "bg": {
+        "title": "Озарения"
+      }
+    },
+    "universe": "cosmere",
+    "readingOrder": 33,
+    "world": "blaze",
+    "release": {
+      "status": "confirmed",
+      "date": "2023-10-01"
+    }
+  },
+  {
+    "id": "isles-of-the-emberdark",
+    "title": "Isles of the Emberdark",
+    "universe": "cosmere",
+    "readingOrder": 34,
+    "world": "embers",
+    "release": {
+      "status": "confirmed",
+      "date": "2025-07"
+    }
+  },
+  {
+    "id": "ghostbloods-1",
+    "title": "Ghostbloods 1",
+    "universe": "cosmere",
+    "series": "Mistborn: Ghostbloods",
+    "position": 1,
+    "readingOrder": 35,
+    "world": "city",
+    "release": {
+      "status": "expected",
+      "date": "2028-12",
+      "source": "https://www.brandonsanderson.com/blogs/blog/state-of-the-sanderson-2025"
+    }
+  },
+  {
+    "id": "ghostbloods-2",
+    "title": "Ghostbloods 2",
+    "universe": "cosmere",
+    "series": "Mistborn: Ghostbloods",
+    "position": 2,
+    "readingOrder": 36,
+    "world": "city",
+    "release": {
+      "status": "expected",
+      "date": "2029-12",
+      "source": "https://www.yahoo.com/entertainment/articles/next-brandon-sanderson-6-major-203005485.html"
+    }
+  },
+  {
+    "id": "ghostbloods-3",
+    "title": "Ghostbloods 3",
+    "universe": "cosmere",
+    "series": "Mistborn: Ghostbloods",
+    "position": 3,
+    "readingOrder": 37,
+    "world": "city",
+    "release": {
+      "status": "expected",
+      "date": "2030-12",
+      "source": "https://www.yahoo.com/entertainment/articles/next-brandon-sanderson-6-major-203005485.html"
+    }
+  },
+  {
+    "id": "skyward",
+    "title": "Skyward",
+    "translations": {
+      "bg": {
+        "title": "Към небето",
+        "series": "Към небето"
+      }
+    },
+    "universe": "cytoverse",
+    "series": "Skyward",
+    "position": 1,
+    "readingOrder": 1,
+    "world": "debris",
+    "release": {
+      "status": "confirmed",
+      "date": "2018-11-06"
+    }
+  },
+  {
+    "id": "starsight",
+    "title": "Starsight",
+    "translations": {
+      "bg": {
+        "title": "Към звездите",
+        "series": "Към небето"
+      }
+    },
+    "universe": "cytoverse",
+    "series": "Skyward",
+    "position": 2,
+    "readingOrder": 2,
+    "world": "debris",
+    "release": {
+      "status": "confirmed",
+      "date": "2019-11-26"
+    }
+  },
+  {
+    "id": "sunreach",
+    "title": "Sunreach",
+    "universe": "cytoverse",
+    "series": "Skyward Flight",
+    "position": 1,
+    "readingOrder": 3,
+    "world": "debris",
+    "release": {
+      "status": "confirmed",
+      "date": "2021-09-28"
+    }
+  },
+  {
+    "id": "redawn",
+    "title": "ReDawn",
+    "universe": "cytoverse",
+    "series": "Skyward Flight",
+    "position": 2,
+    "readingOrder": 4,
+    "world": "debris",
+    "release": {
+      "status": "confirmed",
+      "date": "2021-10-26"
+    }
+  },
+  {
+    "id": "cytonic",
+    "title": "Cytonic",
+    "translations": {
+      "bg": {
+        "title": "Към никъде",
+        "series": "Към небето"
+      }
+    },
+    "universe": "cytoverse",
+    "series": "Skyward",
+    "position": 3,
+    "readingOrder": 5,
+    "world": "debris",
+    "release": {
+      "status": "confirmed",
+      "date": "2021-11-23"
+    }
+  },
+  {
+    "id": "evershore",
+    "title": "Evershore",
+    "universe": "cytoverse",
+    "series": "Skyward Flight",
+    "position": 3,
+    "readingOrder": 6,
+    "world": "debris",
+    "release": {
+      "status": "confirmed",
+      "date": "2021-12-28"
+    }
+  },
+  {
+    "id": "skyward-flight",
+    "title": "Skyward Flight: The Collection",
+    "universe": "cytoverse",
+    "series": "Skyward Flight",
+    "readingOrder": 7,
+    "world": "debris",
+    "release": {
+      "status": "confirmed",
+      "date": "2022-04-05"
+    }
+  },
+  {
+    "id": "defiant",
+    "title": "Defiant",
+    "translations": {
+      "bg": {
+        "title": "Към края",
+        "series": "Към небето"
+      }
+    },
+    "universe": "cytoverse",
+    "series": "Skyward",
+    "position": 4,
+    "readingOrder": 8,
+    "world": "debris",
+    "release": {
+      "status": "confirmed",
+      "date": "2023-11-21"
+    }
+  },
+  {
+    "id": "blightfall",
+    "title": "Blightfall",
+    "universe": "cytoverse",
+    "series": "Riftwake",
+    "position": 1,
+    "readingOrder": 9,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2026-09-01"
+    }
+  },
+  {
+    "id": "songrise",
+    "title": "Songrise",
+    "universe": "cytoverse",
+    "series": "Riftwake",
+    "position": 2,
+    "readingOrder": 10,
+    "world": "plain",
+    "release": {
+      "status": "expected",
+      "date": "2027",
+      "source": "https://www.yahoo.com/entertainment/articles/next-brandon-sanderson-6-major-203005485.html"
+    }
+  },
+  {
+    "id": "riftwake-3",
+    "title": "Riftwake 3",
+    "universe": "cytoverse",
+    "series": "Riftwake",
+    "position": 3,
+    "readingOrder": 11,
+    "world": "plain",
+    "release": {
+      "status": "unknown"
+    }
+  },
+  {
+    "id": "steelheart",
+    "title": "Steelheart",
+    "translations": {
+      "bg": {
+        "title": "Стоманеното сърце",
+        "series": "Възмездителите"
+      }
+    },
+    "universe": "other",
+    "series": "The Reckoners",
+    "position": 1,
+    "readingOrder": 1,
+    "world": "steel",
+    "release": {
+      "status": "confirmed",
+      "date": "2013-09-24"
+    }
+  },
+  {
+    "id": "mitosis",
+    "title": "Mitosis",
+    "translations": {
+      "bg": {
+        "series": "Възмездителите"
+      }
+    },
+    "universe": "other",
+    "series": "The Reckoners",
+    "readingOrder": 2,
+    "world": "steel",
+    "release": {
+      "status": "confirmed",
+      "date": "2013-12-03"
+    }
+  },
+  {
+    "id": "firefight",
+    "title": "Firefight",
+    "translations": {
+      "bg": {
+        "title": "Зарево",
+        "series": "Възмездителите"
+      }
+    },
+    "universe": "other",
+    "series": "The Reckoners",
+    "position": 2,
+    "readingOrder": 3,
+    "world": "steel",
+    "release": {
+      "status": "confirmed",
+      "date": "2015-01-06"
+    }
+  },
+  {
+    "id": "calamity",
+    "title": "Calamity",
+    "translations": {
+      "bg": {
+        "title": "Злочестие",
+        "series": "Възмездителите"
+      }
+    },
+    "universe": "other",
+    "series": "The Reckoners",
+    "position": 3,
+    "readingOrder": 4,
+    "world": "steel",
+    "release": {
+      "status": "confirmed",
+      "date": "2016-02-16"
+    }
+  },
+  {
+    "id": "lux",
+    "title": "Lux",
+    "translations": {
+      "bg": {
+        "series": "Възмездителите"
+      }
+    },
+    "universe": "other",
+    "series": "The Reckoners",
+    "readingOrder": 5,
+    "world": "steel",
+    "release": {
+      "status": "confirmed",
+      "date": "2021-07-22"
+    }
+  },
+  {
+    "id": "alcatraz-versus-the-evil-librarians",
+    "title": "Alcatraz Versus the Evil Librarians",
+    "universe": "other",
+    "series": "Alcatraz",
+    "position": 1,
+    "readingOrder": 6,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2007-10-01"
+    }
+  },
+  {
+    "id": "alcatraz-versus-the-scriveners-bones",
+    "title": "Alcatraz Versus the Scrivener’s Bones",
+    "universe": "other",
+    "series": "Alcatraz",
+    "position": 2,
+    "readingOrder": 7,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2008-11-01"
+    }
+  },
+  {
+    "id": "alcatraz-versus-the-knights-of-crystallia",
+    "title": "Alcatraz Versus the Knights of Crystallia",
+    "universe": "other",
+    "series": "Alcatraz",
+    "position": 3,
+    "readingOrder": 8,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2009"
+    }
+  },
+  {
+    "id": "alcatraz-versus-the-shattered-lens",
+    "title": "Alcatraz Versus the Shattered Lens",
+    "universe": "other",
+    "series": "Alcatraz",
+    "position": 4,
+    "readingOrder": 9,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2010-12-01"
+    }
+  },
+  {
+    "id": "the-dark-talent",
+    "title": "Alcatraz Versus the Dark Talent",
+    "universe": "other",
+    "series": "Alcatraz",
+    "position": 5,
+    "readingOrder": 10,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2016-09"
+    }
+  },
+  {
+    "id": "bastille-versus-the-evil-librarians",
+    "title": "Bastille Versus the Evil Librarians",
+    "universe": "other",
+    "series": "Alcatraz",
+    "position": 6,
+    "readingOrder": 11,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2022-09-20"
+    }
+  },
+  {
+    "id": "legion",
+    "title": "Legion",
+    "universe": "other",
+    "series": "Legion",
+    "position": 1,
+    "readingOrder": 12,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2012-08-31"
+    }
+  },
+  {
+    "id": "legion-skin-deep",
+    "title": "Legion: Skin Deep",
+    "universe": "other",
+    "series": "Legion",
+    "position": 2,
+    "readingOrder": 13,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2014-11"
+    }
+  },
+  {
+    "id": "stephen-leeds-death-and-faxes",
+    "title": "Stephen Leeds: Death and Faxes",
+    "universe": "other",
+    "series": "Legion",
+    "readingOrder": 14,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2022"
+    }
+  },
+  {
+    "id": "lies-of-the-beholder",
+    "title": "Legion: Lies of the Beholder",
+    "universe": "other",
+    "series": "Legion",
+    "position": 3,
+    "readingOrder": 15,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2018-09-18"
+    }
+  },
+  {
+    "id": "legion-the-many-lives-of-stephen-leeds",
+    "title": "Legion: The Many Lives of Stephen Leeds",
+    "universe": "other",
+    "series": "Legion",
+    "readingOrder": 16,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2018-09-18"
+    }
+  },
+  {
+    "id": "the-gathering-storm",
+    "title": "The Gathering Storm",
+    "translations": {
+      "bg": {
+        "title": "Буря се надига",
+        "series": "Колелото на времето"
+      }
+    },
+    "universe": "other",
+    "series": "The Wheel of Time",
+    "position": 12,
+    "readingOrder": 17,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2009-10-27"
+    }
+  },
+  {
+    "id": "towers-of-midnight",
+    "title": "Towers of Midnight",
+    "translations": {
+      "bg": {
+        "title": "Среднощни кули",
+        "series": "Колелото на времето"
+      }
+    },
+    "universe": "other",
+    "series": "The Wheel of Time",
+    "position": 13,
+    "readingOrder": 18,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2010-11-02"
+    }
+  },
+  {
+    "id": "a-memory-of-light",
+    "title": "A Memory of Light",
+    "translations": {
+      "bg": {
+        "title": "Спомен за Светлина",
+        "series": "Колелото на времето"
+      }
+    },
+    "universe": "other",
+    "series": "The Wheel of Time",
+    "position": 14,
+    "readingOrder": 19,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2013-01-08"
+    }
+  },
+  {
+    "id": "infinity-blade-awakening",
+    "title": "Infinity Blade: Awakening",
+    "universe": "other",
+    "series": "Infinity Blade",
+    "position": 1,
+    "readingOrder": 20,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2011-10-04"
+    }
+  },
+  {
+    "id": "infinity-blade-redemption",
+    "title": "Infinity Blade: Redemption",
+    "universe": "other",
+    "series": "Infinity Blade",
+    "position": 2,
+    "readingOrder": 21,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2013-09-09"
+    }
+  },
+  {
+    "id": "dark-one",
+    "title": "Dark One",
+    "universe": "other",
+    "series": "Dark One",
+    "position": 1,
+    "readingOrder": 22,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2021"
+    }
+  },
+  {
+    "id": "dark-one-forgotten",
+    "title": "Dark One: Forgotten",
+    "universe": "other",
+    "series": "Dark One",
+    "readingOrder": 23,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2023-01"
+    }
+  },
+  {
+    "id": "the-way-of-kings-prime",
+    "title": "The Way of Kings Prime",
+    "universe": "other",
+    "series": "Sanderson Curiosities",
+    "readingOrder": 24,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2020"
+    }
+  },
+  {
+    "id": "dragonsteel-prime",
+    "title": "Dragonsteel Prime",
+    "universe": "other",
+    "series": "Sanderson Curiosities",
+    "readingOrder": 25,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2024"
+    }
+  },
+  {
+    "id": "songs-of-the-dead",
+    "title": "Songs of the Dead",
+    "universe": "other",
+    "series": "The Strata Wars",
+    "position": 1,
+    "readingOrder": 26,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2026-06-16"
+    }
+  },
+  {
+    "id": "the-rithmatist",
+    "title": "The Rithmatist",
+    "universe": "other",
+    "readingOrder": 27,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2013-05-14"
+    }
+  },
+  {
+    "id": "perfect-state",
+    "title": "Perfect State",
+    "universe": "other",
+    "readingOrder": 28,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2015-03-31"
+    }
+  },
+  {
+    "id": "snapshot",
+    "title": "Snapshot",
+    "universe": "other",
+    "readingOrder": 29,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2017-02-17"
+    }
+  },
+  {
+    "id": "children-of-the-nameless",
+    "title": "Children of the Nameless",
+    "universe": "other",
+    "readingOrder": 30,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2018-12"
+    }
+  },
+  {
+    "id": "the-original",
+    "title": "The Original",
+    "universe": "other",
+    "readingOrder": 31,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2020-09-14"
+    }
+  },
+  {
+    "id": "the-frugal-wizards-handbook",
+    "title": "The Frugal Wizard’s Handbook for Surviving Medieval England",
+    "translations": {
+      "bg": {
+        "title": "Наръчник на пестеливия магьосник за оцеляване в средновековна Англия"
+      }
+    },
+    "universe": "other",
+    "readingOrder": 32,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2023-04-01"
+    }
+  },
+  {
+    "id": "the-most-boring-book-ever",
+    "title": "The Most Boring Book Ever",
+    "universe": "other",
+    "readingOrder": 33,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2024-09"
+    }
+  },
+  {
+    "id": "tailored-realities",
+    "title": "Tailored Realities",
+    "universe": "other",
+    "readingOrder": 34,
+    "world": "plain",
+    "release": {
+      "status": "confirmed",
+      "date": "2025-12-09"
+    }
+  }
+]

@@ -8,18 +8,25 @@ A mobile companion app for Brandon Sanderson's Cosmere. It is built in phases, o
 with the books and news. What is built, next and agreed lives in `openspec/ROADMAP.md`: read it first,
 and update it whenever a phase is agreed, changed or finished.
 
-It is one React Native app for both Android and iOS, in a plain pnpm repo: no monorepo, no Nx. Nothing is
-built yet: the owner describes it first. Record what is agreed here and in `openspec/config.yaml`. The
+It is one Expo (React Native) app for both Android and iOS, in a plain pnpm repo: no monorepo, no Nx. The
 owner's `SpanishGameApp` is the reference setup, and `chess` (`apps/mobile`) for building on iOS.
 
 ## Commands
 
-- `pnpm check` runs every gate: Prettier and markdownlint for now. Add `typecheck`, `lint` and `test` to it
-  with the app.
-- `pnpm format` and `pnpm lint:md:fix` fix formatting.
+- `pnpm check` runs every gate: types, ESLint, Prettier, markdownlint, Jest, exact versions and Expo Doctor.
+  GitHub runs it on every push.
+- `pnpm test <path>` runs some of the tests. `pnpm format` and `pnpm lint:md:fix` fix formatting.
+- `pnpm start` serves the app to a development build on a phone. The app does not run in Expo Go.
+- Expo Doctor skips its version check, because it asks for releases newer than the 7-day rule below allows. Run
+  `pnpm exec expo install --check` when updating Expo.
 - Exact version pins only. pnpm settings live in `pnpm-workspace.yaml`: versions under 7 days old are
   refused, and a dependency's install script runs only if it is listed under `allowBuilds`.
 - Native `android/` and `ios/` folders are generated and never committed.
+
+## Code layout
+
+`src/app` holds only Expo Router routes; their tests live in `src/__tests__/app`. Every text of the app is in
+`src/i18n`, in English and Bulgarian: a text missing in one fails `pnpm typecheck`.
 
 ## Code tools
 

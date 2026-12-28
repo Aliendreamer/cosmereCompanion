@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sanderson Hub mockup</title>
+<meta name="claude:search" content="A clickable mockup of a phone app for fans of Brandon Sanderson's books, with Home, News, Books, a book page and Settings. Tap the tabs to move around, filter books by universe, and switch between English and Bulgarian. Deep teal with coral accents and drawn covers that show each saga's world. An app prototype.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;700&family=Literata:opsz,wght@7..72,500;7..72,700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b2427);--ink:light-dark(#10292c,#eaf4f1);--soft:light-dark(#4d676a,#a5c0be);--line:light-dark(#d5e0dd,#1f4448);--teal:#0f4c52;--teal2:light-dark(#0f4c52,#8fd0c9);--card:light-dark(#edf4f2,#12363a);--coral:#ff7a59;--page:light-dark(#cfe0db,#061719)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.45 Commissioner,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:start;cursor:pointer}
+button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+h1,h2,.t{font-family:Literata,Georgia,serif;font-weight:700;line-height:1.12;text-wrap:balance}
+.stage{min-height:100%;display:flex;flex-wrap:wrap;gap:48px;align-items:center;justify-content:center;padding:28px 16px}
+.phone{width:390px;max-width:100%;height:800px;max-height:calc(100vh - 32px);min-height:560px;background:var(--bg);border-radius:40px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 9px #0a1b1d,0 26px 50px -18px #04191c99}
+.view{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.notes{max-width:300px}
+.notes h2{font-size:32px;margin-bottom:12px}
+.notes p{margin-bottom:12px}
+nav{display:flex;border-top:1px solid var(--line);padding:6px 8px 12px}
+nav button{flex:1;min-height:52px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:13px;color:var(--soft)}
+nav button[aria-selected=true]{color:var(--teal2);font-weight:700}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+nav button[aria-selected=true] svg{fill:var(--coral)}
+.hero{position:relative;display:block;width:100%;background:var(--teal);color:#fff;padding:34px 20px 26px;min-height:300px;overflow:hidden}
+.bgs{position:absolute;inset:0;width:100%;height:100%}.hero::after{content:'';position:absolute;inset:35% 0 0;background:linear-gradient(#0000,#000b)}
+.hero .in{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:240px}
+.hero h1{font-size:34px;max-width:8em;margin:4px 0 8px}
+.pad{padding:24px 20px}
+.top{padding:30px 20px 14px}
+.top h1{font-size:34px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.sec h2{font-size:22px}
+.link{color:var(--teal2);font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.soft{color:var(--soft);font-size:14px}
+.bar{margin-bottom:14px}
+.bar div{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.bar i{display:block;height:10px;border-radius:9px;background:var(--card);margin-top:5px;overflow:hidden}
+.bar b{display:block;height:100%;background:var(--coral);border-radius:9px}
+.news{display:grid;grid-template-columns:104px 1fr;gap:14px;width:100%;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.news .t{font-size:17px;font-weight:500}
+.pic{height:62px;border-radius:10px;background:var(--teal);display:grid;place-items:center;color:#fff}
+.pic.w{background:var(--card);color:var(--teal2)}
+.pic svg{width:26px;fill:currentColor}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 20px 12px;scrollbar-width:none}
+.chips button,.seg button{min-height:44px;padding:0 15px;border-radius:99px;background:var(--card);font-weight:600;flex:none;text-align:center}
+.chips [aria-pressed=true]{background:var(--teal);color:#fff}
+.seg{display:flex;margin:0 20px 14px;background:var(--card);border-radius:14px;padding:4px}
+.seg button{flex:1;border-radius:11px;background:none}
+.seg [aria-pressed=true]{background:var(--bg);color:var(--teal2)}
+.uni{font-size:26px;margin:20px 20px 4px}
+.ser{padding:0 0 14px}
+.ser h3{font-size:16px;margin:12px 20px 10px;font-weight:600;color:var(--soft)}
+.row{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;padding:0 20px 6px;scrollbar-width:none}
+.bk{width:112px;flex:none}
+.bk span{display:block;font-size:14px;line-height:1.25;margin-top:7px;font-weight:600}
+.cover{box-shadow:0 0 0 1px #ffffff2e;display:block;width:100%;aspect-ratio:2/3;border-radius:7px}
+.line{display:grid;grid-template-columns:58px 1fr;gap:14px;align-items:center;width:100%;padding:10px 20px;border-bottom:1px solid var(--line)}
+.line .t{font-size:18px}
+.tag{display:inline-block;padding:3px 11px;border-radius:99px;font-size:14px;font-weight:700;background:var(--coral);color:#3b1206}
+.tag.q{background:var(--card);color:var(--ink)}
+.book>:not(.bgs){position:relative}.book{position:relative;overflow:hidden;background:var(--g,var(--teal));color:#fff;padding:16px 20px 26px}
+.book .w{display:grid;grid-template-columns:132px 1fr;gap:18px;align-items:end;margin-top:6px}
+.book h1{font-size:28px;margin:4px 0 6px;overflow-wrap:anywhere}
+.back{min-height:44px;font-weight:600}
+.set{display:flex;justify-content:space-between;gap:16px;align-items:center;width:100%;padding:14px 0;border-bottom:1px solid var(--line);min-height:56px}
+.sw{flex:none;width:52px;height:31px;border-radius:99px;background:var(--line);padding:3px;transition:background .15s}
+.sw::before{content:"";display:block;width:25px;height:25px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005;transition:translate .15s}
+[aria-checked=true] .sw{background:var(--coral)}[aria-checked=true] .sw::before{translate:21px 0}
+.box{background:var(--card);border-radius:16px;padding:16px;margin-top:20px}
+.ed{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+@media(max-width:480px){.stage{padding:0;gap:0;align-items:start}.phone{width:100%;height:100vh;height:100dvh;max-height:none;border-radius:0;box-shadow:none}.notes{padding:24px 20px;max-width:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="phone"><div class="view" id="view"></div><nav id="nav" role="tablist"></nav></div>
+  <aside class="notes">
+    <h2>Tap around</h2>
+    <p>Each saga has its own world: falling ash and a red sun for Mistborn, storms over broken plateaus for Stormlight. The book page takes on the same colours.</p><p>In a series, the sun or moon fills up from the first book to the last.</p>
+    <p>Try the universe filter, the reading order and a book page. Settings switches to Bulgarian. The app follows the phone's light or dark mode.</p>
+    <p class="soft">The content is a sample. Dates, editions and order still need checking.</p>
+  </aside>
+</main>
+<script>
+{
+const T={en:{home:'Home',news:'News',books:'Books',settings:'Settings',next:'Next release',progress:"Brandon's progress",checked:'Checked 25 December 2026',live:'Live page',latest:'Latest news',all:'All',cosmere:'Cosmere',cyto:'Cytoverse',other:'Other books',out:'Out now',coming:'Coming',reading:'Reading order',published:'By date',expected:'Expected',nodate:'No date yet',back:'‹ Back',released:'Released',remind:'Remind me',remindS:'On release day, and if the date changes',editions:'Editions',source:'Where this date comes from',alerts:'Release alerts for all books',language:'Language',about:'About',notice:'This is an unofficial fan app. It is not affiliated with or reviewed by Dragonsteel.',standalone:'Standalone',video:'YouTube',blog:'Blog post',book:'Book',hard:'Hardcover',paper:'Paperback',audio:'Audiobook',eng:'English',spa:'Spanish',anyl:'All languages'},
+bg:{home:'Начало',news:'Новини',books:'Книги',settings:'Настройки',next:'Следваща книга',progress:'Напредъкът на Брандън',checked:'Проверено на 25 декември 2026 г.',live:'На живо',latest:'Последни новини',all:'Всички',cosmere:'Космер',cyto:'Цитовселена',other:'Други книги',out:'Излезли',coming:'Предстоящи',reading:'Ред за четене',published:'По дата',expected:'Очаква се',nodate:'Още няма дата',back:'‹ Назад',released:'Излязла',remind:'Напомни ми',remindS:'В деня на излизане и ако датата се промени',editions:'Издания',source:'Откъде е тази дата',alerts:'Известия за всички книги',language:'Език',about:'За приложението',notice:'Това е неофициално приложение от фенове. То не е свързано с Dragonsteel и не е проверено от тях.',standalone:'Самостоятелни',video:'YouTube',blog:'Публикация',book:'Книга',hard:'Твърди корици',paper:'Меки корици',audio:'Аудиокнига',eng:'Английски',spa:'Испански',anyl:'Всички езици'}};
+// universe, series, world, books [title, year, expected month, own world]
+const S=[
+['cosmere','Mistborn','ash',[['The Final Empire',2006],['The Well of Ascension',2007],['The Hero of Ages',2008]]],
+['cosmere','Wax and Wayne','mist',[['The Alloy of Law',2011],['Shadows of Self',2015],['The Bands of Mourning',2016],['The Lost Metal',2022]]],
+['cosmere','The Stormlight Archive','storm',[['The Way of Kings',2010],['Words of Radiance',2014],['Oathbringer',2017],['Rhythm of War',2020],['Wind and Truth',2024]]],
+['cosmere','Hoid’s Travails','',[['Tress of the Emerald Sea',2023,0,'spores'],['Yumi and the Nightmare Painter',2023,0,'lines'],['The Fires of December',2026,0,'rivers']]],
+['cosmere','','',[['Elantris',2005,0,'walls'],['Warbreaker',2009,0,'colours'],['The Sunlit Man',2023,0,'blaze'],['Isles of the Emberdark',2025,0,'embers']]],
+['cosmere','Mistborn: Ghostbloods','city',[['Ghostbloods 1',2028,'12'],['Ghostbloods 2',2029,'12'],['Ghostbloods 3',2030,'12']]],
+['cyto','Skyward','debris',[['Skyward',2018],['Starsight',2019],['Cytonic',2021],['Defiant',2023]]],
+['other','The Reckoners','steel',[['Steelheart',2013],['Firefight',2015],['Calamity',2016]]],
+['other','Riftwake','plain',[['Blightfall',2026],['Riftwake 2',2027,'x']]]];
+// [sky top, sky bottom, sun or moon, its dark side, far ground, near ground, title]
+const C={ash:['#3a3234','#8d4334','#e8593a','#5e2a26','#4b3b3b','#211c1e','#f3ddd2'],mist:['#2f3b4a','#b98a5e','#fbe3b0','#8a6a4c','#5a5552','#25272e','#fdeccb'],storm:['#152a4e','#4f7fa8','#dcecf5','#2a4a72','#3b5877','#16253d','#e6f2fa'],spores:['#8fd6cf','#f6e7b4','#fff8dc','#d8c98a','#2f9a68','#0f6143','#f3fff0'],lines:['#1c1533','#43204f','#e8e3f2','#4c3b66','#2b2140','#120e22','#ffe9fb'],rivers:['#9fbbd9','#eef0f8','#ffffff','#b4bfd6','#e4e9f4','#34436b','#f4f6ff'],walls:['#26364f','#8fa9bd','#fdf6da','#6f86a0','#dfe6ea','#2c3b50','#fdf6e2'],colours:['#f2b134','#f7d98c','#fff6df','#e0a63a','#d2335c','#1f5fa8','#ffffff'],blaze:['#ffb347','#ffe9a8','#fffdf0','#ffd36b','#b3452a','#4a1a18','#fff0cf'],embers:['#0d1520','#1d3340','#7fb2b8','#1f3a46','#14252f','#060b11','#ffd9b0'],city:['#2a0f1c','#a8283a','#ffd9cc','#6e1d2e','#4a1626','#180a12','#ffe3da'],debris:['#0f1f3d','#3f7f9c','#fdf0cd','#23486a','#a7643f','#4d2a22','#fff3d9'],steel:['#4a545c','#a9b4ba','#e2412f','#7a2c28','#6f7b83','#2a3137','#f4f7f8'],plain:['#7d3420','#d9743f','#ffe6b8','#93401f','#a04a27','#5a2415','#ffeed2']};
+const at=(n,f)=>Array.from({length:n},(_,i)=>f((i*47+13)%120,(i*71+29)%150,i)).join('');
+const pa=(d,c,o)=>'<path d="'+d+'" fill="'+c+'"'+(o?' opacity="'+o+'"':'')+'/>';
+const ln=(d,c,w,o)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" opacity="'+(o||1)+'"/>';
+const towers=(l,c)=>pa(l.map(([x,w,y])=>'M'+x+' 180V'+y+'h'+w+'V180z').join(''),c);
+// each world: [behind the sun, in front of it, falling or floating things]
+const W={
+ash:c=>['',pa('M0 122l8-4 3-22 3 22 9 3 4-34 4 34 12 4 5-26 4 27 16 2 4-40 4 40 13 2 4-24 4 23 23 3v60H0z',c[4])+pa('M0 142q30-14 62-3t58-5v46H0z',c[5]),at(46,(x,y,i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(.7+i%3*.55)+'" fill="#d9cfca" opacity=".75"/>')],
+mist:c=>['',towers([[4,13,112],[20,7,92],[30,19,118],[54,6,86],[63,16,108],[84,8,96],[96,20,114]],c[4])+pa('M0 140h120v40H0z',c[5]),ln('M-5 96q30-12 60 0t70-2M-5 116q34 10 64 0t66 2M-5 132q28-9 62 0t70-3','#f4ead9',7,.32)],
+storm:c=>[ln('M88 0L74 34h14L70 74','#fff6c9',2.4),pa('M0 118h26l5 62H0zM38 108h34l4 72H32zM84 116h36v64H80z',c[4])+pa('M0 146h44l6 34H0zM60 138h60v42H54z',c[5]),at(34,(x,y)=>ln('M'+x+' '+y+'l-5 13','#dcecf5',1,.55))],
+spores:c=>['',pa('M0 116q15-10 30 0t30 0 30 0 30 0v64H0z',c[4])+pa('M0 138q20-12 40 0t40 0 40 0v42H0z',c[5])+pa('M50 112l22 0-5 9H55zM60 82v28h15z','#5b3326'),at(26,(x,y,i)=>i%2?'<circle cx="'+x+'" cy="'+(y*.6+60)+'" r="1.3" fill="#c9f5cf" opacity=".9"/>':'')],
+lines:c=>['',pa('M0 128h120v52H0z',c[4])+pa('M0 150l24-12 24 12 24-12 24 12 24-12v42H0z',c[5]),ln('M-4 26q34 22 62 8t66 10','#ff4fb0',2.6)+ln('M-4 38q30 20 64 6t64 12','#39d6e6',2.6)],
+rivers:c=>['',pa('M0 116q40-14 70-4t50-4v72H0z',c[4])+pa('M58 110q-22 16 4 30t-26 40h40q22-26-2-42t0-28z','#7b3fb5')+pa('M92 108q-10 20 10 34t8 38h18v-72z','#d8463f')+pa('M0 148q60-14 120 0v32H0z',c[5]),at(34,(x,y,i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(1+i%2*.6)+'" fill="#fff"/>')],
+walls:c=>['',pa('M0 122h10v-14h10v14h14V96h12v26h12V84h14v38h12V98h12v24h12v-12h12v70H0z',c[4])+pa('M0 146q60-14 120 0v34H0z',c[5]),at(14,(x,y,i)=>'<circle cx="'+x+'" cy="'+(y*.5)+'" r="1.1" fill="#fff"/>')],
+colours:c=>['',pa('M0 112q30-20 60 0t60 0v68H0z',c[4])+pa('M0 126q30-20 60 0t60 0v54H0z','#1c9a8c')+pa('M0 142q30-20 60 0t60 0v38H0z',c[5]),''],
+blaze:c=>[at(12,(x,y,i)=>'<path transform="translate(60 74) rotate('+i*30+')" d="M-3 -40L0 -62 3 -40z" fill="#fff6d0"/>'),pa('M0 118l26-6 20 8 28-10 46 9v61H0z',c[4])+pa('M0 142l34-8 30 9 56-10v47H0z',c[5]),''],
+embers:c=>['',pa('M34 124q12-24 26-18t28 18z',c[5])+pa('M0 122h120v58H0z',c[4])+pa('M0 146h120v34H0z',c[5]),at(24,(x,y,i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(.8+i%3*.5)+'" fill="#ff8a3d"/>')],
+city:c=>['',towers([[0,20,104],[23,15,84],[41,22,110],[66,14,78],[83,18,98],[103,17,88]],c[4])+towers([[8,26,130],[42,30,136],[80,34,128]],c[5])+at(30,(x,y,i)=>'<rect x="'+x+'" y="'+(y*.38+88)+'" width="2.4" height="3.2" fill="#ffcf7a" opacity=".85"/>'),ln('M-5 120q34 9 64 0t66 3','#ffd9cc',6,.22)],
+debris:c=>[at(28,(x,y)=>'<circle cx="'+x+'" cy="'+(y*.7)+'" r=".9" fill="#fff"/>'),pa('M0 132l20-10 26 6 24-14 28 12 22-6v60H0z',c[4])+pa('M0 150l36-8 30 8 54-10v40H0z',c[5]),at(9,(x,y,i)=>'<path transform="translate('+x+' '+(y*.22+8)+') rotate('+i*40+')" d="M-5 -2L3 -4 6 2 -2 4z" fill="#93a9b8"/>')],
+steel:c=>['',towers([[2,16,92],[21,20,72],[44,14,100],[61,22,80],[86,13,62],[102,18,96]],c[4])+towers([[0,34,132],[38,28,124],[72,48,134]],c[5]),ln('M10 96v40M31 76v50M72 84v44M92 66v60','#dfe6ea',1.2,.5)],
+plain:c=>['',pa('M0 128q40-16 120 0v52H0z',c[4])+pa('M0 146q60-12 120 0v34H0z',c[5]),'']};
+const B=[];S.forEach(([u,s,w,l])=>l.forEach(([t,y,m,own],i)=>B.push({id:B.length,u,s,w:own||w,t,y,m,f:own||w=='plain'?1:(i+1)/l.length})));
+const N=[['Where Is the State of the Sanderson? + Weekly Update','2026-12',1],['DSNX26 Featured Guests + Weekly Update','2026-06-04',0],['Both Covers Are Coming + Weekly Update','2026-03-24',1],['State of the Sanderson 2025','2025-12-19',0]];
+const P=[['Mistborn Screenplay 2.0 Draft',70],['Ghostbloods Book 1 Draft 2.0',100],['Riftwake 3 – Brandon’s Draft',40],['Hoid Storybook Campaign Fulfillment',100]];
+const st={tab:'home',book:null,lang:'en',uni:'all',when:'out',order:'reading',all:false,rem:{},el:'anyl'};
+const view=document.getElementById('view'),nav=document.getElementById('nav');
+const t=k=>T[st.lang][k];
+const date=d=>{const p=d.split('-');return new Intl.DateTimeFormat(st.lang=='bg'?'bg':'en-GB',{day:p[2]?'numeric':undefined,month:'long',year:'numeric',timeZone:'UTC'}).format(Date.UTC(p[0],p[1]-1,p[2]||1))};
+const when=b=>b.m?t('expected')+' '+(b.m=='x'?b.y:date(b.y+'-'+b.m)):b.y;
+let uid=0;
+const sun=(c,f,r)=>{const x=Math.abs(1-2*f)*r;return '<circle r="'+r+'" fill="'+c[3]+'"/><path d="M0 '+-r+'A'+r+' '+r+' 0 0 1 0 '+r+'A'+x+' '+r+' 0 0 '+(f<.5?0:1)+' 0 '+-r+'Z" fill="'+c[2]+'"/>'};
+const sky=(c,h)=>{const g='g'+uid++;return '<defs><linearGradient id="'+g+'" x2="0" y2="1"><stop stop-color="'+c[0]+'"/><stop offset=".75" stop-color="'+c[1]+'"/></linearGradient></defs><rect width="120" height="180" fill="url(#'+g+')"/>'};
+const scene=b=>{const c=C[b.w],w=W[b.w](c);return sky(c)+w[0]+'<g transform="translate(60 74)">'+sun(c,b.f,27)+'</g>'+w[1]+w[2]};
+const cover=b=>'<svg class="cover" viewBox="0 0 120 180" aria-hidden="true">'+scene(b)+'<foreignObject x="8" y="128" width="104" height="50"><div style="height:46px;padding-bottom:2px;display:flex;align-items:flex-end;font:700 '+(b.t.length>22?11.5:13.5)+'px/1.12 Literata,serif;color:'+C[b.w][6]+'">'+b.t+'</div></foreignObject></svg>';
+const wide=(b,cls)=>'<svg class="'+cls+'" viewBox="0 28 120 118" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+scene(b)+'</svg>';
+const news=l=>l.map(n=>'<button class="news"><span class="pic'+(n[2]?'':' w')+'">'+(n[2]?'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M5 5h14v2.5H5zM5 10.8h14v2.4H5zM5 16.5h9V19H5z"/></svg>')+'</span><span><span class="t">'+n[0]+'</span><br><span class="soft">'+t(n[2]?'video':'blog')+' · '+date(n[1])+'</span></span></button>').join('');
+const sw=(k,on,l,s)=>'<button class="set" role="switch" aria-checked="'+on+'" data-sw="'+k+'"><span><b>'+l+'</b>'+(s?'<br><span class="soft">'+s+'</span>':'')+'</span><span class="sw"></span></button>';
+const press=(k,v,l)=>'<button data-k="'+k+'" data-v="'+v+'" aria-pressed="'+(st[k]==v)+'">'+l+'</button>';
+const V={
+home(){const b=B.filter(b=>b.m).sort((a,b)=>a.y-b.y)[0];return '<button class="hero" data-b="'+b.id+'">'+wide(b,'bgs')+'<span class="in"><span>'+t('next')+'</span><h1>'+b.t+'</h1><span><span class="tag">'+when(b)+'</span></span></span></button><section class="pad"><div class="sec"><h2>'+t('progress')+'</h2><button class="link">'+t('live')+'</button></div>'+P.map(p=>'<div class="bar"><div><span>'+p[0]+'</span><span>'+p[1]+'%</span></div><i><b style="width:'+p[1]+'%"></b></i></div>').join('')+'<p class="soft">'+t('checked')+'</p></section><section class="pad" style="padding-top:0"><div class="sec"><h2>'+t('latest')+'</h2><button class="link" data-tab="news">'+t('all')+'</button></div>'+news(N.slice(0,3))+'</section>'},
+news(){return '<header class="top"><h1>'+t('news')+'</h1></header><section class="pad" style="padding-top:0">'+news(N)+'</section>'},
+books(){const c=st.when=='coming',l=B.filter(b=>!!b.m==c&&(st.uni=='all'||b.u==st.uni));let h='<header class="top"><h1>'+t('books')+'</h1></header><div class="chips">'+['all','cosmere','cyto','other'].map(u=>press('uni',u,t(u))).join('')+'</div><div class="seg">'+press('when','out',t('out'))+press('when','coming',t('coming'))+'</div>';
+if(!c)h+='<div class="chips">'+press('order','reading',t('reading'))+press('order','published',t('published'))+'</div>';
+for(const u of ['cosmere','cyto','other']){const ub=l.filter(b=>b.u==u);if(!ub.length)continue;h+='<h2 class="uni">'+t(u)+'</h2>';
+if(c||st.order=='published')h+=ub.sort((a,b)=>a.y-b.y).map(b=>'<button class="line" data-b="'+b.id+'">'+cover(b)+'<span><span class="t">'+b.t+'</span><br><span class="soft">'+(b.s?b.s+' · ':'')+when(b)+'</span></span></button>').join('');
+else h+=[...new Set(ub.map(b=>b.s))].map(s=>'<div class="ser"><h3>'+(s||t('standalone'))+'</h3><div class="row">'+ub.filter(b=>b.s==s).map(b=>'<button class="bk" aria-label="'+b.t+'" data-b="'+b.id+'">'+cover(b)+'<span class="soft">'+b.y+'</span></button>').join('')+'</div></div>').join('')}return h+'<div style="height:24px"></div>'},
+book(){const b=B[st.book],e=[['hard','eng',b.y],['paper','eng',b.y+1],['audio','eng',b.y],['paper','spa',b.y+2]].filter(x=>st.el=='anyl'||x[1]==st.el);return '<div class="book" style="--g:'+C[b.w][5]+'"><svg class="bgs" style="opacity:.4" viewBox="0 0 120 88" preserveAspectRatio="xMidYMin slice" aria-hidden="true">'+[0,60].map(x=>'<g transform="translate('+x+' 0) scale(.5)">'+W[b.w](C[b.w])[2]+'</g>').join('')+'</svg><button class="back" data-back="1">'+t('back')+'</button><div class="w">'+cover(b)+'<div><span>'+(b.s||t('standalone'))+'</span><h1>'+b.t+'</h1><span class="tag">'+(b.m?when(b):t('released')+' '+b.y)+'</span></div></div></div><section class="pad">'+(b.m?sw('rem',!!st.rem[b.id],t('remind'),t('remindS'))+'<p style="padding:16px 0"><button class="link">'+t('source')+'</button></p>':'<div class="sec"><h2>'+t('editions')+'</h2></div><div class="chips" style="padding:0 0 8px">'+['anyl','eng','spa'].map(x=>press('el',x,t(x))).join('')+'</div>'+e.map(x=>'<div class="ed"><b>'+t(x[0])+'</b><span class="soft">'+t(x[1])+' · '+x[2]+'</span></div>').join(''))+'</section>'},
+settings(){return '<header class="top"><h1>'+t('settings')+'</h1></header><section class="pad" style="padding-top:0">'+sw('all',st.all,t('alerts'),t('remindS'))+'<h2 style="font-size:22px;margin:24px 0 10px">'+t('language')+'</h2><div class="seg" style="margin:0">'+press('lang','en','English')+press('lang','bg','Български')+'</div><div class="box"><b>'+t('about')+'</b><p style="margin:6px 0 8px">'+t('notice')+'</p><button class="link">brandonsanderson.com</button><br><button class="link">dragonsteelbooks.com</button></div></section>'}};
+const I={home:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',news:'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7',books:'M5 4h5v16H5zM10 4h4v16h-4zM15 5l4-1 2 15-4 1z',settings:'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zM9 14.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4z'};
+function draw(top){const y=view.scrollTop,xs=[...view.querySelectorAll('.chips')].map(c=>c.scrollLeft);document.documentElement.lang=st.lang;view.innerHTML=V[st.book!=null?'book':st.tab]();nav.innerHTML=['home','news','books','settings'].map(k=>'<button role="tab" data-tab="'+k+'" aria-selected="'+(st.tab==k)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+I[k]+'"/></svg>'+t(k)+'</button>').join('');view.scrollTop=top?0:y;if(!top)view.querySelectorAll('.chips').forEach((c,i)=>c.scrollLeft=xs[i]||0)}
+document.querySelector('.phone').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;
+if(d.tab){st.tab=d.tab;st.book=null;draw(1)}else if(d.b){st.book=+d.b;st.el='anyl';draw(1)}else if(d.back){st.book=null;draw(1)}else if(d.k){st[d.k]=d.v;draw()}else if(d.sw){d.sw=='all'?st.all=!st.all:st.rem[st.book]=!st.rem[st.book];draw()}});
+draw(1);
+}
+</script>
+</body>
+</html>
