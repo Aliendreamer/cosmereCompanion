@@ -77,7 +77,7 @@ Each task starts with a failing test where it has behaviour to test.
 
 - [ ] 8.1 Verify `pnpm check` exits 0, and that neither secret is found in the repo or the built app
 - [ ] 8.2 Verify on the phone: every tab, offline use, and a content change pushed to main appearing without an update
-- [ ] 8.3 Update phase 1 in `openspec/ROADMAP.md` with what was built and decided; verify it matches the specs
+- [x] 8.3 Update phase 1 in `openspec/ROADMAP.md` with what was built and decided; verify it matches the specs
 
 ## Workflow follow-up
 

@@ -13,7 +13,7 @@ Status: **done**, **in progress**, **designing**, **planned**.
 | Phase | What                                              | Status            |
 | ----- | ------------------------------------------------- | ----------------- |
 | 0     | Repo setup: skills, OpenSpec, hooks, this roadmap | done (2026-12-25) |
-| 1     | Books and news                                    | in progress       |
+| 1     | Books and news                                    | done (2026-12-28) |
 | 2     | Cosmere RPG                                       | planned           |
 | 3     | Cosmere wiki                                      | planned           |
 
@@ -21,8 +21,11 @@ Later phases are added here as they are agreed.
 
 ### Phase 1: books and news
 
-OpenSpec change: `books-and-news`. Approved, and the look approved with each saga drawn in its own world (2026-12-25).
-All screens work with the real list of books. Next: Firebase, then the news job and the release alerts.
+OpenSpec change: `books-and-news`, archived on 2026-12-28 after the owner tried the app and said it works. Not in the
+stores yet.
+
+Built: the Home, News, Books and Settings tabs, a page per book with its editions, release alerts, and an hourly GitHub
+job that publishes the content and collects the newest videos. The look draws each saga in its own world.
 
 Asked for by the owner:
 
@@ -57,16 +60,16 @@ and a spoiler warning before a page opens, since the text cannot be edited.
   Tapping one opens the original. The YouTube key stays in the job, never in the app.
 - **Firebase holds the app's data** (2026-12-25): books, release dates and progress are read from it, not from a file
   shipped with the app.
-- **Content is edited in checked files in this repo** (2026-12-25). A GitHub job publishes them to Firebase.
+- **Content is edited in checked files in this repo** (2026-12-25). A GitHub job publishes them to Firebase. Editions
+  come from Open Library and videos from Sanderson's YouTube channel; other news links are added by hand.
+- **Expo with development builds** (2026-12-25). Firebase does not run in Expo Go.
+- **Alerts are sent by the GitHub job, by topic** (2026-12-25), so no account or list of phones is kept.
 
-## Open for phase 1
+## Open before a store release
 
-- Where the content comes from. Proposed: our own checked list of books, dates and progress in Firebase, editions
-  from Open Library, and news from Sanderson's YouTube channel.
-- Permission from Dragonsteel for names, covers and site content.
-- The app name: a fan app called "Cosmere Companion" is already in both stores.
-- App stack around React Native. Proposed: Expo.
-- How iOS builds are made and installed (no Mac here).
+- Read Dragonsteel's fan content policy. The app uses no official art.
+- Confirm the name Sanderson Hub. It can change until the first store release.
+- Whether to pay for an Apple Developer account, which iPhone alerts and proper iPhone installs need.
 
 ## Findings
 
