@@ -8,6 +8,7 @@ import { readContentFiles } from './files.ts';
 import { connect, firestoreOutbox, firestoreStore } from './firebase.ts';
 import { sendAlerts } from './outbox.ts';
 import { publishContent } from './publish.ts';
+import { publishRules } from './rules.ts';
 import { fetchVideos } from './youtube.ts';
 
 // A secret of the GitHub job, or a file in the encrypted config folder.
@@ -25,9 +26,10 @@ const videos = await fetchVideos(youtubeKey).catch((error: Error) => {
 
 const app = connect();
 const files = readContentFiles();
+const store = firestoreStore(app);
 const now = new Date();
 
-const paths = await publishContent(files, firestoreStore(app), now, videos);
+const paths = await publishContent(files, store, now, videos);
 console.log(paths.length > 0 ? `Published:\n${paths.join('\n')}` : 'Nothing changed.');
 
 const { sent, failed } = await sendAlerts(
@@ -41,3 +43,7 @@ if (failed.length > 0) {
   console.error(`Alerts to try again on the next run:\n${failed.join('\n')}`);
   process.exitCode = 1;
 }
+
+// Last, so that a failure here holds up neither the books and news nor the alerts. publishContent checked the file.
+const rules = await publishRules(files.rules, store);
+if (rules.length > 0) console.log(`Rules brought up to date:\n${rules.join('\n')}`);

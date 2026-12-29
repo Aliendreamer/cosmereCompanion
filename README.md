@@ -32,26 +32,34 @@ mistakes and shows which alerts people would get. Then commit and push.
 
 A book's `world` picks the drawing on its cover. The worlds are in `src/worlds/scene.ts`; use `plain` when none fits.
 
-## The RPG rules file
+## The RPG rules
 
-The rules of the Cosmere RPG are not in this repo and not in the app. The owner makes them into one private file from
-the book records in `DndMcpAICsharpFun`, which has to be unlocked and beside this folder.
+The Rules tab shows while there are rules on the phone. This repo and the normal app have none.
 
-**For your own Android phone:** run `pnpm rules:apk`. It makes `private/SandersonHub-with-rules.apk`, one app with the rules
-inside. Install it and the Rules tab is there. It needs the `android/` folder
-(`pnpm exec expo prebuild --platform android`) and `ANDROID_HOME`.
+### Publishing rules
 
-**For the normal app**, open the rules as a file:
+Only for whoever holds the rights to the text: everyone can read what is published, also without the app.
 
-1. Run `pnpm rules:build`. It writes `private/rules.json` and names each book with its number of entries. If the
-   records are elsewhere, add their folder: `pnpm rules:build <folder>`.
-2. Bring the file to the phone, by cable or through your own cloud storage.
-3. In the app, open **Settings**, tap **Open a rules file** and pick it. The Rules tab appears, and works offline.
+1. Work in a **private** copy of this repo with its own Firebase project. This one is public.
+2. Put the rules in `data/rules.json`. Its shape is `RulesFile` in `src/rules/types.ts`. It has to say
+   `"private": false`; without that, the commit and the job refuse it.
+3. Run `pnpm content:rules` once, so the app may read them.
+4. Run `pnpm content:check`, then commit and push. The job publishes the rules, and every phone downloads them by itself.
 
-After a correction in the records, do the same again; the new file replaces the old one.
+To withdraw the rules, remove the file and push. The phones remove them too.
 
-Git ignores `private/`, and `pnpm check` fails if something in it is added anyway. The file holds the text of the books,
-so keep it to yourself: do not commit it, publish it or pass it on.
+### Your own Android app with the rules inside
+
+`pnpm rules:apk` makes `private/SandersonHub-with-rules.apk`. Install it and the Rules tab is there. It needs:
+
+- the book records in `DndMcpAICsharpFun`, unlocked and beside this folder
+- the `android/` folder (`pnpm exec expo prebuild --platform android`) and `ANDROID_HOME`
+
+`pnpm rules:build` makes only the rules, `private/rules.json`, and names each book with its number of entries. If the
+records are elsewhere, add their folder: `pnpm rules:build <folder>`.
+
+Both files hold the text of the books, so keep them to yourself. Git ignores `private/`. The rules file is marked private,
+so a copy of it anywhere else in the repo is refused by the commit hook and by the job.
 
 ## The encrypted `config/` folder
 

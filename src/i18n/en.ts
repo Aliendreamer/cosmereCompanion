@@ -135,26 +135,12 @@ export const en = {
     nothing: (words: string) => `Nothing found for “${words}”.`,
     nothingIn: (words: string, world: string) => `Nothing found for “${words}” in ${world}.`,
     source: (book: string, page: number) => `${book}, page ${page}`,
-    missing: 'This entry is not in the rules file.',
-    none: 'There are no rules here yet. Open a rules file in Settings.',
-    unreadable: 'The saved rules cannot be read. Open the rules file again in Settings.',
-    file: {
-      title: 'Cosmere RPG rules',
-      hint: 'If you have a rules file, open it to read the rules here, also offline.',
-      about: (count: number, date: string) => `${count} entries, made on ${date}`,
-      open: 'Open a rules file',
-      openNewer: 'Open a newer file',
-      remove: 'Remove the rules',
-      removeAsk: 'The app deletes its copy. Your own file stays where it is.',
-      removeYes: 'Remove',
-      cancel: 'Cancel',
-      problems: {
-        notRules: 'This is not a rules file.',
-        damaged: 'This rules file is damaged. Copy it to the phone again.',
-        newer: 'This file needs a newer version of the app.',
-        failed: 'The file could not be opened. Try again.',
-      },
-    },
+    missing: 'This entry is not in the rules.',
+    none: 'There are no rules here yet.',
+    unreadable:
+      'The saved rules cannot be read. Close the app and open it again with a connection to download them.',
+    title: 'Cosmere RPG rules',
+    about: (count: number, date: string) => `${count} entries, made on ${date}`,
   },
   // Names of the languages editions come in, by code.
   languages: {

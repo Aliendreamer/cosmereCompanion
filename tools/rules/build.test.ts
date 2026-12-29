@@ -30,6 +30,7 @@ describe('buildRules', () => {
     expect(file).toEqual({
       format: 'sanderson-hub-rules',
       version: 1,
+      private: true,
       madeOn: '2026-12-28',
       books: [{ id: 'long-book', title: 'Long Book', world: 'stormlight' }],
       entries: [

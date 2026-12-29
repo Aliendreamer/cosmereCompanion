@@ -15,5 +15,8 @@ skills-lock.json
 # The approved mockup, kept as it was shown.
 docs/design/
 
+# Published as it is, and too long to format.
+data/rules.json
+
 # Encrypted by git-crypt: not text on a computer without the key.
 config/

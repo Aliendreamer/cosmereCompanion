@@ -41,6 +41,13 @@ export function firestoreStore(app: ReturnType<typeof connect>): Store {
       }
       await batch.commit();
     },
+    list: async (collection) =>
+      (await firestore.collection(collection).listDocuments()).map(({ path }) => path),
+    remove: async (paths) => {
+      const batch = firestore.batch();
+      for (const path of paths) batch.delete(firestore.doc(path));
+      await batch.commit();
+    },
   };
 }
 

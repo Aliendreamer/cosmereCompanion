@@ -1,75 +1,102 @@
 import { File, Paths } from 'expo-file-system';
 
-import { parseRules, type RulesProblem } from '@/rules/file';
-import type { RulesFile } from '@/rules/types';
+import { parseRules } from '@/rules/file';
+import { published } from '@/rules/published';
+import { RULES_VERSION, type RulesFile } from '@/rules/types';
 
-// Built-in rules came inside the owner's own build of the app; see tools/rules/run-apk.ts.
-export type RulesSummary = { madeOn: string; count: number; builtIn?: true };
-export type Opened = { file: RulesFile } | { problem: RulesProblem } | { cancelled: true };
+export type RulesSummary = { madeOn: string; count: number };
+type Downloaded = RulesSummary & { id: string };
 
-// The app's own copy of the rules file. The summary has a small file of its own, so the start of the app and Settings
-// need not read all the rules.
-const rules = () => new File(Paths.document, 'rules.json');
+// The published rules, as this phone downloaded them. The summary names the file that holds them, and the start of the
+// app and Settings need no more than the summary.
 const summary = () => new File(Paths.document, 'rules-summary.json');
-// Only in the owner's own build. A file opened by hand goes before them.
+const rules = (id: string) => new File(Paths.document, `rules-${id}.json`);
+// The next summary while it is being written.
+const part = () => new File(Paths.document, 'rules.part.json');
+// Only in the owner's own build of the app, and used while no rules are published; see tools/rules/run-apk.ts.
 const builtIn = () => new File(Paths.bundle, 'rules.json');
 const builtInSummary = () => new File(Paths.bundle, 'rules-summary.json');
-// The next rules while they are being written.
-const part = () => new File(Paths.document, 'rules.part.json');
+
+// Published rules that this phone cannot read or save. They are not downloaded again until the next start of the app.
+let useless: string | undefined;
 
 export const rulesStore = {
   summary(): RulesSummary | null {
-    if (!rules().exists) {
-      if (!builtInSummary().exists) return null;
-      return { ...(JSON.parse(builtInSummary().textSync()) as RulesSummary), builtIn: true };
-    }
-    try {
-      return JSON.parse(summary().textSync()) as RulesSummary;
-    } catch {
-      // It could not be saved with the rules, which know the same.
-      const result = parseRules(rules().textSync());
-      return 'file' in result ? summaryOf(result.file) : null;
-    }
+    return downloaded() ?? readSummary<RulesSummary>(builtInSummary());
   },
 
   async load(): Promise<RulesFile> {
-    const result = parseRules(await (rules().exists ? rules() : builtIn()).text());
-    if ('problem' in result) throw new Error(`The saved rules cannot be read: ${result.problem}`);
-    return result.file;
+    const saved = downloaded();
+    const file = saved ? rules(saved.id) : builtIn();
+    const result = parseRules(await file.text());
+    if ('file' in result) return result.file;
+    // Without them the next update downloads them again.
+    if (saved) deleteIfThere(file);
+    throw new Error(`The saved rules cannot be read: ${result.problem}`);
   },
 
-  // Lets the user pick a file, and keeps a copy when it is a good one. The picked file itself is never deleted: on
-  // Android it is the user's own and not a copy.
-  async open(): Promise<Opened> {
-    try {
-      const picked = await File.pickFileAsync();
-      if (picked.canceled) return { cancelled: true };
-      const raw = await picked.result.text();
-      const result = parseRules(raw);
-      if ('problem' in result) return result;
-
-      // Written beside the old rules first, so these stay whole when the phone runs out of space.
-      await part().write(raw);
-      // From here on it would not fit the rules.
-      deleteIfThere(summary());
-      await part().move(rules(), { overwrite: true });
-      await summary()
-        .write(JSON.stringify(summaryOf(result.file)))
-        .catch(() => deleteIfThere(summary()));
-      return result;
-    } catch {
-      deleteIfThere(part());
-      return { problem: 'failed' };
+  // Brings the rules on the phone in line with the published ones, and gives the new ones. When it fails, the rules on
+  // the phone are as they were.
+  async update(): Promise<RulesFile | 'withdrawn' | 'same'> {
+    const index = await published.index();
+    const saved = downloaded();
+    if (!index) {
+      useless = undefined;
+      deleteAllBut();
+      return saved ? 'withdrawn' : 'same';
     }
-  },
+    if (index.version > RULES_VERSION || [saved?.id, useless].includes(index.id)) return 'same';
 
-  remove(): void {
-    [part(), summary(), rules()].forEach(deleteIfThere);
+    const raw = await published.text(index);
+    try {
+      return await save(index.id, raw);
+    } catch (error) {
+      useless = index.id;
+      throw error;
+    }
   },
 };
 
-function summaryOf({ madeOn, entries }: RulesFile): RulesSummary {
-  return { madeOn, count: entries.length };
+async function save(id: string, raw: string): Promise<RulesFile> {
+  const result = parseRules(raw);
+  if ('problem' in result) {
+    throw new Error(`The published rules cannot be read: ${result.problem}`);
+  }
+  const { madeOn, entries } = result.file;
+  const about: Downloaded = { id, madeOn, count: entries.length };
+  try {
+    await rules(id).write(raw);
+    // The old rules count until this summary is in its place.
+    await part().write(JSON.stringify(about));
+    await part().move(summary(), { overwrite: true });
+  } catch (error) {
+    deleteIfThere(part());
+    deleteIfThere(rules(id));
+    throw error;
+  }
+  deleteAllBut(rules(id), summary());
+  return result.file;
+}
+
+function downloaded(): Downloaded | null {
+  const saved = readSummary<Downloaded>(summary());
+  return saved && rules(saved.id).exists ? saved : null;
+}
+
+function readSummary<Summary>(file: File): Summary | null {
+  try {
+    return JSON.parse(file.textSync()) as Summary;
+  } catch {
+    return null;
+  }
+}
+
+// Also removes what a download that was stopped halfway left behind.
+function deleteAllBut(...keep: File[]): void {
+  const names = keep.map(({ name }) => name);
+  for (const item of Paths.document.list()) {
+    if (/^rules[-.].*json$/.test(item.name) && !names.includes(item.name)) item.delete();
+  }
 }
 
 function deleteIfThere(file: File): void {

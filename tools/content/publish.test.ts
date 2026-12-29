@@ -1,5 +1,6 @@
 import type { ContentFiles } from './check.ts';
-import { type Documents, publishContent, type Store } from './publish.ts';
+import { publishContent } from './publish.ts';
+import { fakeStore } from './testing.ts';
 
 const TODAY = '2026-12-25';
 const NOW = new Date('2026-12-25T14:00:00Z');
@@ -17,22 +18,6 @@ const files: ContentFiles = {
   news: [{ title: 'A post', url: 'https://example.com', date: '2026-12-01', source: 'blog' }],
   editions: { 'the-final-empire': [{ id: 'OL1M', year: 2006 }] },
 };
-
-// Keeps the documents in memory, and remembers each write.
-function fakeStore(documents: Documents = {}) {
-  const writes: Documents[] = [];
-  const store: Store = {
-    read: async (paths) =>
-      Object.fromEntries(
-        paths.flatMap((path) => (documents[path] ? [[path, documents[path]]] : [])),
-      ),
-    write: async (changed) => {
-      writes.push(changed);
-      Object.assign(documents, changed);
-    },
-  };
-  return { store, documents, writes };
-}
 
 describe('publishContent', () => {
   test('publishes everything the first time', async () => {
@@ -127,6 +112,7 @@ describe('publishContent', () => {
     const progress = { checkedOn: TODAY, projects: [{ name: 'Riftwake 3', percent: 140 }] };
 
     await expect(publishContent({ ...files, progress }, store, NOW)).rejects.toThrow(/percent/);
+    await expect(publishContent({ ...files, rules: '{}' }, store, NOW)).rejects.toThrow(/rules/);
 
     expect(documents).toEqual({});
   });

@@ -9,7 +9,7 @@ without a connection.
 
 ### Requirement: Tabs
 
-The app SHALL show four tabs, Home, News, Books and Settings, on both Android and iOS, and SHALL open on Home. While a rules file is loaded, it SHALL show a fifth tab, Rules, between Books and Settings.
+The app SHALL show four tabs, Home, News, Books and Settings, on both Android and iOS, and SHALL open on Home. While there are rules on the phone, it SHALL show a fifth tab, Rules, between Books and Settings.
 
 #### Scenario: Opening the app
 
@@ -21,14 +21,14 @@ The app SHALL show four tabs, Home, News, Books and Settings, on both Android an
 - **WHEN** the user taps Books
 - **THEN** the book list is shown and Books is the selected tab
 
-#### Scenario: Rules file loaded
+#### Scenario: Rules on the phone
 
-- **WHEN** a rules file is loaded
+- **WHEN** there are rules on the phone
 - **THEN** the Rules tab is shown, also after a restart
 
-#### Scenario: No rules file
+#### Scenario: No rules
 
-- **WHEN** no rules file is loaded
+- **WHEN** there are no rules on the phone
 - **THEN** there are four tabs and no Rules tab
 
 ### Requirement: Home summary

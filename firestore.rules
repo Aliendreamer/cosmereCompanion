@@ -10,5 +10,8 @@ service cloud.firestore {
     match /editions/{book} {
       allow get: if true;
     }
+    match /rules/{part} {
+      allow get: if true;
+    }
   }
 }

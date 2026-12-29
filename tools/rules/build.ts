@@ -29,6 +29,7 @@ export function buildRules(sources: Source[], madeOn: string): RulesFile {
   return {
     format: RULES_FORMAT,
     version: RULES_VERSION,
+    private: true,
     madeOn,
     books: sources.map(({ book: { id, title, world } }) => ({
       id,

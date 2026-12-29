@@ -1,3 +1,4 @@
+import { sampleRules } from '../../src/rules/testing.ts';
 import { type ContentFiles, checkContent } from './check.ts';
 
 const TODAY = '2026-12-25';
@@ -121,5 +122,32 @@ describe('checkContent', () => {
     expect(check({ editions: { 'the-final-empire': [{ id: 'OL1M' }, { id: 'OL1M' }] } })).toEqual([
       expect.stringMatching(/^data\/editions\/the-final-empire\.json: OL1M: .*more than once/),
     ]);
+  });
+
+  describe('rules', () => {
+    const rules = (over: object = {}) =>
+      JSON.stringify({ ...sampleRules, private: false, ...over });
+
+    test('accepts a good file', () => {
+      expect(check({ rules: rules() })).toEqual([]);
+    });
+
+    test.each([
+      ['something else', '{}', /not a rules file/],
+      ['a damaged file', rules({ entries: 'none' }), /damaged/],
+      ['a file for a newer app', rules({ version: 99 }), /newer/],
+      ['a private file', rules({ private: true }), /private/],
+      ['a file that does not say whether it is private', rules({ private: undefined }), /private/],
+      [
+        'a repeated entry',
+        rules({ entries: [sampleRules.entries[0], sampleRules.entries[0]] }),
+        /storm\.sleepy: .*more than once/,
+      ],
+    ])('refuses %s', (_, raw, message) => {
+      const mistakes = check({ rules: raw });
+
+      expect(mistakes).toEqual([expect.stringMatching(message)]);
+      expect(mistakes[0]).toMatch(/^data\/rules\.json: /);
+    });
   });
 });

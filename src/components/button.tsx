@@ -1,19 +1,14 @@
-import { Pressable, StyleSheet, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 
 import { AppText } from '@/components/app-text';
 import { brand } from '@/theme';
 
-type Props = { label: string; onPress: () => void; disabled?: boolean; style?: ViewStyle };
+type Props = { label: string; onPress: () => void };
 
 // The main thing to do on a screen.
-export function Button({ label, onPress, disabled, style }: Props) {
+export function Button({ label, onPress }: Props) {
   return (
-    <Pressable
-      accessibilityRole="button"
-      disabled={disabled}
-      onPress={onPress}
-      style={[styles.button, disabled && styles.disabled, style]}
-    >
+    <Pressable accessibilityRole="button" onPress={onPress} style={styles.button}>
       <AppText variant="strong" color={brand.onTeal}>
         {label}
       </AppText>
@@ -29,5 +24,4 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: brand.teal,
   },
-  disabled: { opacity: 0.5 },
 });

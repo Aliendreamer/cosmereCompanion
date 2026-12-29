@@ -40,11 +40,12 @@ Asked for by the owner:
 
 Agreed with the owner on 2026-12-28, as OpenSpec changes in this order:
 
-1. **Rules reference** (`rules-reference`, built): browse and search the rules offline, from a private file made from the
-   owner's own books. `pnpm rules:build` makes the file, it is opened in Settings, and the Rules tab shows only while
-   there is one. Still to be tried on the owner's phone.
-2. **Rules from Firestore** (`rules-from-firestore`, proposed): published rules reach every phone by themselves, for a
-   white label whose owner holds the rights. Nobody opens a file.
+1. **Rules reference** (`rules-reference`, done on 2026-12-29): browse and search the rules offline, from a private file made from the
+   owner's own books. `pnpm rules:apk` makes the owner's own app with that file inside. The Rules tab shows only while
+   there are rules. The owner tried it on a phone and said it works.
+2. **Rules from Firestore** (`rules-from-firestore`, done on 2026-12-29): published rules reach every phone by themselves, for a
+   white label whose owner holds the rights. Nobody opens a file. Not in use yet: for now the rules stay in the owner's
+   APK, and nothing is published. To be tried with made-up rules when a label needs it.
 3. **Ready characters** from the books, in the same private file, with links into the rules. Their PDFs are in
    `DndMcpAICsharpFun` and still have to be read into records.
 4. **Public RPG part:** a product guide, dice and notes, without book content.
@@ -81,8 +82,9 @@ and a spoiler warning before a page opens, since the text cannot be edited.
 
 - Ask Dragonsteel (`legal@dragonsteel.com`) about the app. Their policy does not mention apps; see Findings.
 - How a store version offers the RPG part. The private file and the owner's own build are for the owner only. The idea is
-  a white label: the app ships without book content, and whoever holds the rights supplies it, through Firestore. No
-  user ever has to open a file.
+  a white label: the app ships without book content, and whoever holds the rights supplies it, through Firestore. A
+  label still needs its own name, colours and Firebase project.
+- Whether published rules need Firebase App Check, so only the app can read them, and what their downloads cost.
 - Confirm the name Sanderson Hub. It can change until the first store release.
 - Whether to pay for an Apple Developer account, which iPhone alerts and proper iPhone installs need.
 - Try the app on an iPhone. The owner has no Mac, so iOS is untested, and changes are not held up for it.

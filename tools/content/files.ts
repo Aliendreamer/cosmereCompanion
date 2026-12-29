@@ -5,6 +5,7 @@ import type { ContentFiles } from './check.ts';
 
 const DATA = join(import.meta.dirname, '../../data');
 const EDITIONS = join(DATA, 'editions');
+const RULES = join(DATA, 'rules.json');
 
 function readJson(path: string): unknown {
   try {
@@ -24,6 +25,7 @@ export function readContentFiles(): ContentFiles {
         .filter((name) => name.endsWith('.json'))
         .map((name) => [name.replace(/\.json$/, ''), readJson(join(EDITIONS, name))]),
     ),
+    ...(existsSync(RULES) && { rules: readFileSync(RULES, 'utf8') }),
   };
 }
 

@@ -9,7 +9,7 @@ import { sampleRules } from '@/rules/testing';
 
 jest.mock('@/content/source', () => ({ source: { load: jest.fn(), editions: jest.fn() } }));
 jest.mock('@/rules/store', () => ({
-  rulesStore: { summary: jest.fn(), load: jest.fn(), open: jest.fn(), remove: jest.fn() },
+  rulesStore: { summary: jest.fn(), load: jest.fn(), update: jest.fn() },
 }));
 const store = jest.mocked(rulesStore);
 
@@ -18,6 +18,7 @@ beforeEach(async () => {
   jest.mocked(source.load).mockResolvedValue({ content: sampleContent, offline: false });
   store.summary.mockReset().mockReturnValue({ madeOn: '2026-12-28', count: 17 });
   store.load.mockReset().mockResolvedValue(sampleRules);
+  store.update.mockReset().mockResolvedValue('same');
 });
 
 const open = (path = '/rules') => renderRouter('./src/app', { initialUrl: path });
@@ -87,7 +88,7 @@ describe('Rules tab', () => {
 
     await open();
 
-    expect(await screen.findByText(/saved rules cannot be read/)).toBeOnTheScreen();
+    expect(await screen.findByText(/rules cannot be read/)).toBeOnTheScreen();
   });
 
   test('keeps the rules in English when the app is in Bulgarian', async () => {
@@ -201,6 +202,6 @@ describe('Entry', () => {
   test('says so when the entry is not in the file', async () => {
     await open('/rule/gone');
 
-    expect(await screen.findByText('This entry is not in the rules file.')).toBeOnTheScreen();
+    expect(await screen.findByText('This entry is not in the rules.')).toBeOnTheScreen();
   });
 });

@@ -17,6 +17,10 @@ export type Store = {
   read: (paths: string[]) => Promise<Documents>;
   // Writes all of them or none.
   write: (documents: Documents) => Promise<void>;
+  // The paths of all documents in a collection.
+  list: (collection: string) => Promise<string[]>;
+  // Removes all of them or none.
+  remove: (paths: string[]) => Promise<void>;
 };
 
 // Publishes the documents that changed, with the alerts they cause, and returns their paths. Throws when a file has

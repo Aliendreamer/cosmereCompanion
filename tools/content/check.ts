@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import type { Book, Edition, NewsItem, Progress } from '../../src/content/types.ts';
+import { parseRules, type RulesProblem } from '../../src/rules/file.ts';
 import { WORLDS } from '../../src/worlds/scene.ts';
 
 // The parsed content files, not checked yet. Editions are by book id, as each book has its own file.
@@ -9,6 +10,8 @@ export type ContentFiles = {
   progress: unknown;
   news: unknown;
   editions: Record<string, unknown>;
+  // The text of the rules file. Not every app has one.
+  rules?: string;
 };
 
 const day = z.iso.date('must be a real day, like 2028-12-01');
@@ -97,7 +100,26 @@ export function checkContent(files: ContentFiles, today: string): string[] {
         ...repeats(good).map((id) => `${path}: ${id}: is in the list more than once`),
       ];
     }),
+    ...(files.rules === undefined ? [] : checkRules(files.rules)),
   ];
+}
+
+const RULES_PROBLEMS: Record<RulesProblem, string> = {
+  notRules: 'is not a rules file',
+  damaged: 'is damaged, or has an entry of the wrong shape',
+  newer: 'needs a newer version of the app',
+};
+
+function checkRules(raw: string): string[] {
+  const path = 'data/rules.json';
+  const result = parseRules(raw);
+  if ('problem' in result) return [`${path}: ${RULES_PROBLEMS[result.problem]}`];
+  if (result.file.private !== false) {
+    return [
+      `${path}: may be private, as it does not say "private": false. Never publish text you hold no rights to`,
+    ];
+  }
+  return repeats(result.file.entries).map((id) => `${path}: ${id}: is in the file more than once`);
 }
 
 function isDate(value: string): boolean {
@@ -126,8 +148,10 @@ function mistakesIn(place: string, result: z.ZodSafeParseResult<unknown>, separa
 }
 
 function repeats(items: { id: string }[]): string[] {
-  const ids = items.map(({ id }) => id);
-  return [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
+  const seen = new Set<string>();
+  const repeated = new Set<string>();
+  for (const { id } of items) (seen.has(id) ? repeated : seen).add(id);
+  return [...repeated];
 }
 
 function sharedPlaces(books: Book[]): string[] {

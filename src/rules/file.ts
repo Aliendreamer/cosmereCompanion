@@ -1,9 +1,9 @@
-import { RULES_FORMAT, RULES_VERSION, type RulesFile } from '@/rules/types';
+import { RULES_FORMAT, RULES_VERSION, type RulesFile } from './types.ts';
 
-export type RulesProblem = 'notRules' | 'damaged' | 'newer' | 'failed';
+export type RulesProblem = 'notRules' | 'damaged' | 'newer';
 
-// Reads a rules file, or says why it cannot be one. The command that makes the file checks it in full; this is what
-// the screens rely on.
+// Reads a rules file, or says why it cannot be one. This is what the screens rely on; tools/content/check.ts checks a
+// file further before it is published.
 export function parseRules(raw: string): { file: RulesFile } | { problem: RulesProblem } {
   let data: unknown;
   try {

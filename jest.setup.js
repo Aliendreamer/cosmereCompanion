@@ -25,5 +25,10 @@ jest.mock('@/alerts/messaging', () => ({
   },
 }));
 
+// No rules are published, unless a test says so.
+jest.mock('@/rules/published', () => ({
+  published: { index: jest.fn(async () => null), text: jest.fn() },
+}));
+
 // Gesture Handler's own Jest setup (mocks its native module).
 require('react-native-gesture-handler/jestSetup');

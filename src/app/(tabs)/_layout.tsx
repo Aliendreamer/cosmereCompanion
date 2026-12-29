@@ -14,7 +14,7 @@ export default function TabsLayout() {
     { name: 'rules', label: tabs.rules, icon: 'rules' as const },
     { name: 'settings', label: tabs.settings, icon: 'settings' as const },
   ];
-  // Rules is only for those who opened a rules file.
+  // Rules shows only while there are rules on the phone.
   const bar = screens.filter(({ name }) => name !== 'rules' || summary);
 
   return (

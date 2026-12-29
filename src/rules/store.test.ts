@@ -1,13 +1,15 @@
 import { File, Paths } from 'expo-file-system';
 
+import { published } from '@/rules/published';
 import { rulesStore } from '@/rules/store';
 import { sampleRules } from '@/rules/testing';
+import type { RulesFile } from '@/rules/types';
 
-const downloaded = () => new File(Paths.cache, 'downloaded.json');
-const pick = async (text: string) => {
-  const file = downloaded();
-  await file.write(text);
-  jest.spyOn(File, 'pickFileAsync').mockResolvedValue({ canceled: false, result: file } as never);
+const { index, text } = jest.mocked(published);
+const publish = (id: string, file: RulesFile, over: object = {}) => {
+  const { madeOn, version, entries } = file;
+  index.mockResolvedValue({ id, version, madeOn, count: entries.length, parts: 1, ...over });
+  text.mockResolvedValue(JSON.stringify(file));
 };
 const other = { ...sampleRules, madeOn: '2027-01-05', entries: sampleRules.entries.slice(0, 1) };
 
@@ -20,126 +22,158 @@ const failFor = (work: 'move' | 'write', name: string) => {
   });
 };
 
-beforeEach(() => {
-  rulesStore.remove();
-  jest.restoreAllMocks();
+beforeEach(async () => {
+  index.mockReset().mockResolvedValue(null);
+  text.mockReset();
+  await rulesStore.update();
 });
+afterEach(() => jest.restoreAllMocks());
 
 describe('rulesStore', () => {
-  test('has nothing at first', () => {
+  test('has nothing while nothing is published', async () => {
+    expect(await rulesStore.update()).toBe('same');
     expect(rulesStore.summary()).toBeNull();
   });
 
-  test('keeps its own copy of the picked file', async () => {
-    await pick(JSON.stringify(sampleRules));
+  test('downloads published rules and keeps them for later', async () => {
+    publish('one', sampleRules);
 
-    expect(await rulesStore.open()).toEqual({ file: sampleRules });
-    // On Android this is the user's own file, not a copy.
-    expect(downloaded().exists).toBe(true);
-    downloaded().delete();
+    expect(await rulesStore.update()).toEqual(sampleRules);
 
-    expect(rulesStore.summary()).toEqual({
+    expect(rulesStore.summary()).toMatchObject({
       madeOn: '2026-12-28',
       count: sampleRules.entries.length,
     });
+    index.mockRejectedValue(new Error('offline'));
+    await expect(rulesStore.update()).rejects.toThrow();
     expect(await rulesStore.load()).toEqual(sampleRules);
   });
 
-  test('replaces the rules with those of a newer file', async () => {
-    await pick(JSON.stringify(sampleRules));
-    await rulesStore.open();
-    await pick(JSON.stringify(other));
+  test('downloads the same rules only once', async () => {
+    publish('one', sampleRules);
+    await rulesStore.update();
 
-    await rulesStore.open();
+    expect(await rulesStore.update()).toBe('same');
+    expect(text).toHaveBeenCalledTimes(1);
+  });
 
-    expect(rulesStore.summary()).toEqual({ madeOn: '2027-01-05', count: 1 });
+  test('replaces the rules with newer ones', async () => {
+    publish('one', sampleRules);
+    await rulesStore.update();
+    publish('two', other);
+
+    expect(await rulesStore.update()).toEqual(other);
+
+    expect(rulesStore.summary()).toMatchObject({ madeOn: '2027-01-05', count: 1 });
     expect(await rulesStore.load()).toEqual(other);
   });
 
-  test('keeps the old rules when the new file is wrong', async () => {
-    await pick(JSON.stringify(sampleRules));
-    await rulesStore.open();
-    await pick('Dear diary');
+  test('keeps the old rules when the download fails, and tries again', async () => {
+    publish('one', sampleRules);
+    await rulesStore.update();
+    publish('two', other);
+    text.mockRejectedValueOnce(new Error('connection lost'));
 
-    expect(await rulesStore.open()).toEqual({ problem: 'notRules' });
+    await expect(rulesStore.update()).rejects.toThrow('connection lost');
 
+    expect(await rulesStore.load()).toEqual(sampleRules);
+    expect(await rulesStore.update()).toEqual(other);
+  });
+
+  test('keeps the old rules when the new ones are damaged, and downloads those only once', async () => {
+    publish('one', sampleRules);
+    await rulesStore.update();
+    publish('two', other);
+    text.mockResolvedValue('{"format":"sanderson-hub-rules"');
+
+    await expect(rulesStore.update()).rejects.toThrow('damaged');
+
+    expect(await rulesStore.update()).toBe('same');
+    expect(text).toHaveBeenCalledTimes(2);
     expect(await rulesStore.load()).toEqual(sampleRules);
   });
 
-  test('changes nothing when no file is picked', async () => {
-    jest.spyOn(File, 'pickFileAsync').mockResolvedValue({ canceled: true, result: null } as never);
+  test('does not download rules that need a newer app', async () => {
+    publish('one', sampleRules);
+    await rulesStore.update();
+    publish('two', other, { version: 99 });
 
-    expect(await rulesStore.open()).toEqual({ cancelled: true });
-    expect(rulesStore.summary()).toBeNull();
-  });
+    expect(await rulesStore.update()).toBe('same');
 
-  test('says so when the phone cannot read the file', async () => {
-    jest.spyOn(File, 'pickFileAsync').mockRejectedValue(new Error('no access'));
-
-    expect(await rulesStore.open()).toEqual({ problem: 'failed' });
-  });
-
-  test('keeps the old rules and nothing else when the phone is full', async () => {
-    await pick(JSON.stringify(sampleRules));
-    await rulesStore.open();
-    await pick(JSON.stringify(other));
-    failFor('move', 'rules.part.json');
-
-    expect(await rulesStore.open()).toEqual({ problem: 'failed' });
-
-    expect(rulesStore.summary()?.madeOn).toBe('2026-12-28');
+    expect(text).toHaveBeenCalledTimes(1);
     expect(await rulesStore.load()).toEqual(sampleRules);
-    expect(namesOnPhone()).not.toContain('rules.part.json');
   });
 
-  test('knows the new rules even when their summary could not be saved', async () => {
-    await pick(JSON.stringify(sampleRules));
-    await rulesStore.open();
-    await pick(JSON.stringify(other));
-    failFor('write', 'rules-summary.json');
+  test('removes the rules when they are withdrawn', async () => {
+    publish('one', sampleRules);
+    await rulesStore.update();
+    index.mockResolvedValue(null);
 
-    expect(await rulesStore.open()).toEqual({ file: other });
-
-    expect(rulesStore.summary()).toEqual({ madeOn: '2027-01-05', count: 1 });
-  });
-
-  test('forgets the rules when they are removed', async () => {
-    await pick(JSON.stringify(sampleRules));
-    await rulesStore.open();
-
-    rulesStore.remove();
+    expect(await rulesStore.update()).toBe('withdrawn');
 
     expect(rulesStore.summary()).toBeNull();
     expect(namesOnPhone()).toEqual([]);
-    await expect(rulesStore.load()).rejects.toThrow();
   });
 
-  describe('in the owner’s own build, with the rules inside', () => {
+  test.each([
+    ['the rules', 'write', 'rules-two.json'],
+    ['their summary', 'write', 'rules.part.json'],
+    ['their summary in its place', 'move', 'rules.part.json'],
+  ] as const)('keeps the old rules when the phone has no space for %s', async (_, work, name) => {
+    publish('one', sampleRules);
+    await rulesStore.update();
+    const before = namesOnPhone();
+    publish('two', other);
+    failFor(work, name);
+
+    await expect(rulesStore.update()).rejects.toThrow('no space');
+
+    expect(rulesStore.summary()?.madeOn).toBe('2026-12-28');
+    expect(await rulesStore.load()).toEqual(sampleRules);
+    expect(namesOnPhone()).toEqual(before);
+  });
+
+  test('keeps only the newest rules', async () => {
+    publish('one', sampleRules);
+    await rulesStore.update();
+    publish('two', other);
+    await rulesStore.update();
+
+    expect(namesOnPhone().sort()).toEqual(['rules-summary.json', 'rules-two.json']);
+  });
+
+  test('removes what a stopped download left behind once nothing is published', async () => {
+    await new File(Paths.document, 'rules-half.json').write('{"form');
+
+    expect(await rulesStore.update()).toBe('same');
+
+    expect(namesOnPhone()).toEqual([]);
+  });
+
+  test('forgets rules that can no longer be read, so they are downloaded again', async () => {
+    publish('one', sampleRules);
+    await rulesStore.update();
+    await new File(Paths.document, 'rules-one.json').write('broken');
+
+    await expect(rulesStore.load()).rejects.toThrow();
+
+    expect(await rulesStore.update()).toEqual(sampleRules);
+  });
+
+  test('uses the rules inside the owner’s own build while none are published', async () => {
     const inApp = (name: string) => new File(Paths.bundle, name);
-    beforeEach(async () => {
-      await inApp('rules.json').write(JSON.stringify(sampleRules));
-      await inApp('rules-summary.json').write(JSON.stringify({ madeOn: '2026-12-28', count: 17 }));
-    });
-    afterEach(() => {
-      inApp('rules.json').delete();
-      inApp('rules-summary.json').delete();
-    });
+    await inApp('rules.json').write(JSON.stringify(sampleRules));
+    await inApp('rules-summary.json').write(JSON.stringify({ madeOn: '2026-12-28', count: 17 }));
 
-    test('has them without opening a file', async () => {
-      expect(rulesStore.summary()).toEqual({ madeOn: '2026-12-28', count: 17, builtIn: true });
-      expect(await rulesStore.load()).toEqual(sampleRules);
-    });
+    expect(await rulesStore.update()).toBe('same');
+    expect(rulesStore.summary()).toEqual({ madeOn: '2026-12-28', count: 17 });
+    expect(await rulesStore.load()).toEqual(sampleRules);
 
-    test('uses an opened file instead, until it is removed', async () => {
-      await pick(JSON.stringify(other));
-      await rulesStore.open();
-      expect(rulesStore.summary()).toEqual({ madeOn: '2027-01-05', count: 1 });
-      expect(await rulesStore.load()).toEqual(other);
+    publish('two', other);
+    await rulesStore.update();
+    expect(await rulesStore.load()).toEqual(other);
 
-      rulesStore.remove();
-
-      expect(rulesStore.summary()?.builtIn).toBe(true);
-      expect(await rulesStore.load()).toEqual(sampleRules);
-    });
+    inApp('rules.json').delete();
+    inApp('rules-summary.json').delete();
   });
 });

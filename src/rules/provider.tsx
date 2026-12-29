@@ -1,6 +1,14 @@
-import { createContext, type ReactNode, use, useCallback, useState } from 'react';
+import {
+  createContext,
+  type ReactNode,
+  use,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
+import { AppState } from 'react-native';
 
-import type { RulesProblem } from '@/rules/file';
 import { createLibrary, type Library, type WorldChoice } from '@/rules/library';
 import { rulesStore, type RulesSummary } from '@/rules/store';
 import { saveRulesWorld } from '@/storage/prefs';
@@ -12,9 +20,6 @@ type RulesState = {
   world: WorldChoice;
   setWorld: (world: WorldChoice) => void;
   load: () => Promise<void>;
-  // Lets the user pick a file, and gives what is wrong with it.
-  open: () => Promise<RulesProblem | null>;
-  remove: () => void;
 };
 
 const RulesContext = createContext<RulesState | null>(null);
@@ -22,35 +27,56 @@ const RulesContext = createContext<RulesState | null>(null);
 type Props = { initialWorld: WorldChoice; children: ReactNode };
 
 // Holds the rules for every screen. They are read when a screen first needs them, so the app starts as fast without.
+// At the start and each time the app comes back to the front, it looks for newer published ones in the background.
 export function RulesProvider({ initialWorld, children }: Props) {
   const [summary, setSummary] = useState(() => rulesStore.summary());
   const [library, setLibrary] = useState<RulesState['library']>('unread');
   const [world, setWorld] = useState(initialWorld);
+  // Counts the changes of the rules on the phone.
+  const changes = useRef(0);
 
   const load = useCallback(async () => {
-    const loaded = await rulesStore
-      .load()
-      .then(createLibrary)
-      .catch(() => 'failed' as const);
-    // A file opened in the meantime is newer.
-    setLibrary((current) => (current === 'unread' ? loaded : current));
+    let before: number;
+    let loaded: Library | 'failed';
+    do {
+      before = changes.current;
+      loaded = await rulesStore
+        .load()
+        .then(createLibrary)
+        .catch(() => 'failed' as const);
+      // Rules that changed in the meantime have to be read again.
+    } while (before !== changes.current);
+    setLibrary(loaded);
   }, []);
 
-  const open = async () => {
-    const opened = await rulesStore.open();
-    if ('problem' in opened) return opened.problem;
-    if ('file' in opened) {
-      setLibrary(createLibrary(opened.file));
-      setSummary(rulesStore.summary());
-    }
-    return null;
-  };
+  useEffect(() => {
+    let looking = false;
+    const look = async () => {
+      if (looking) return;
+      looking = true;
+      try {
+        const found = await rulesStore.update();
+        if (found === 'same') return;
+        changes.current += 1;
+        setSummary(rulesStore.summary());
+        setLibrary((current) => {
+          // Rules that no screen needed yet can wait until one does.
+          if (found === 'withdrawn' || current === 'unread') return 'unread';
+          return createLibrary(found);
+        });
+      } catch {
+        // The rules on the phone are still there, and the next look tries again.
+      } finally {
+        looking = false;
+      }
+    };
 
-  const remove = () => {
-    rulesStore.remove();
-    setSummary(rulesStore.summary());
-    setLibrary('unread');
-  };
+    void look();
+    const subscription = AppState.addEventListener('change', (next) => {
+      if (next === 'active') void look();
+    });
+    return () => subscription.remove();
+  }, []);
 
   const chooseWorld = (next: WorldChoice) => {
     setWorld(next);
@@ -58,7 +84,7 @@ export function RulesProvider({ initialWorld, children }: Props) {
   };
 
   return (
-    <RulesContext value={{ summary, library, world, setWorld: chooseWorld, load, open, remove }}>
+    <RulesContext value={{ summary, library, world, setWorld: chooseWorld, load }}>
       {children}
     </RulesContext>
   );

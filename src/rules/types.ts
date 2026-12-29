@@ -1,4 +1,5 @@
-// The rules file: made by tools/rules from the owner's own books, and opened by hand on the phone. It is never published.
+// The rules file. The content job publishes the one in data/, and every phone downloads it. The one that tools/rules
+// makes from the owner's own books is private: it is never published.
 
 export const RULES_FORMAT = 'sanderson-hub-rules';
 // Raise it when an app that knows only the old shape would show the new one wrongly.
@@ -37,7 +38,19 @@ export type RuleEntry = {
 export type RulesFile = {
   format: typeof RULES_FORMAT;
   version: number;
+  // Only a file that says false here is published, and gets past the commit hook.
+  private?: boolean;
   madeOn: string;
   books: RulesBook[];
   entries: RuleEntry[];
+};
+
+// The document rules/index. The text of the file is in the documents rules/<id>-0, rules/<id>-1 and so on.
+export type PublishedRules = {
+  // Another text has another id.
+  id: string;
+  version: number;
+  madeOn: string;
+  count: number;
+  parts: number;
 };

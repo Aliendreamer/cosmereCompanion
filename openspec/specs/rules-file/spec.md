@@ -44,35 +44,6 @@ The rules file SHALL hold only entries that are useful to look up and that spoil
 - **WHEN** the Starter Rules and the Stormlight Handbook have an entry of the same kind and name
 - **THEN** only the Handbook's is in the file
 
-### Requirement: Opening the file on the phone
-
-The user SHALL be able to open a rules file from Settings, and the app SHALL keep its own copy.
-
-#### Scenario: Opening it
-
-- **WHEN** the user picks a rules file
-- **THEN** the rules can be used at once, and Settings shows when the file was made and how many entries it has
-
-#### Scenario: Restarting offline
-
-- **WHEN** the user restarts the app without a connection
-- **THEN** the rules are still there, even if the picked file was deleted
-
-#### Scenario: Newer file
-
-- **WHEN** the user opens another rules file
-- **THEN** it replaces the one before
-
-#### Scenario: Wrong file
-
-- **WHEN** the picked file is not a rules file, is damaged or needs a newer app
-- **THEN** the app says which, and the rules loaded before stay
-
-#### Scenario: Picking nothing
-
-- **WHEN** the user closes the file picker without a choice
-- **THEN** nothing changes and no message is shown
-
 ### Requirement: The owner's own build
 
 The owner SHALL be able to make an Android app with the rules inside, with a single command, for their own phone.
@@ -87,19 +58,10 @@ The owner SHALL be able to make an Android app with the rules inside, with a sin
 - **WHEN** the command has made the app
 - **THEN** it is in a folder that Git ignores, and the normal app is unchanged
 
-#### Scenario: Opening a file in it
+#### Scenario: Published rules
 
-- **WHEN** the user opens a rules file in that app
-- **THEN** that file is used, and removing it brings the built-in rules back
-
-### Requirement: Removing the file
-
-The user SHALL be able to remove the rules from the app.
-
-#### Scenario: Removing
-
-- **WHEN** the user removes the rules and confirms
-- **THEN** the app deletes its copy and the Rules tab is gone
+- **WHEN** rules are published and that app downloads them
+- **THEN** the published rules are used
 
 ### Requirement: Book text stays private
 
@@ -109,9 +71,9 @@ Only the owner's own build MAY hold it.
 #### Scenario: Made file
 
 - **WHEN** the rules file was made inside the repo folder
-- **THEN** Git ignores it, and the project checks fail if it was added anyway
+- **THEN** Git ignores it, the project checks fail if it was added anyway, and the file is marked private
 
 #### Scenario: New installation
 
-- **WHEN** the normal app is installed and no rules file was opened
+- **WHEN** the normal app is installed and no rules are published
 - **THEN** it holds no rules and shows no Rules tab
