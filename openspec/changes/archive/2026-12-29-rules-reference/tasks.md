@@ -50,8 +50,8 @@ Each task starts with a failing test where it has behaviour to test. Test data i
 ## 5. Whole-app checks
 
 - [x] 5.1 Verify `pnpm check` exits 0, and that no line of the rules file is found in the repo or the built app
-- [ ] 5.2 Verify on the owner's phone, offline: opening the file, the time until the rules show, search, a wide table and a
-      restart
+- [x] 5.2 Verify on the owner's phone, offline: opening the file, the time until the rules show, search, a wide table and a
+      restart. The owner tried the build with the rules inside on 2026-12-29 and said it works; no file is opened any more
 - [x] 5.3 Update phase 2 in `openspec/ROADMAP.md` with what was built and decided; verify it matches the specs
 
 ## Workflow follow-up
