@@ -30,6 +30,9 @@ jest.mock('@/rules/published', () => ({
   published: { index: jest.fn(async () => null), text: jest.fn() },
 }));
 
+// The config of a built app is not there in tests. This is the label in label/.
+jest.mock('@/theme/label', () => ({ labelColors: require('./label/label.json').colors }));
+
 // A web page needs a phone. This fake is a view with the properties of the real one, and keeps the calls to go back.
 jest.mock('react-native-webview', () => {
   const { createElement, useImperativeHandle, useState } = require('react');

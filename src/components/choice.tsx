@@ -27,9 +27,9 @@ export function Chips<Value extends string>({ options, value, onChange }: Props<
             accessibilityRole="button"
             accessibilityState={{ selected }}
             onPress={() => onChange(option.value)}
-            style={[styles.chip, { backgroundColor: selected ? brand.teal : colors.card }]}
+            style={[styles.chip, { backgroundColor: selected ? brand.main : colors.card }]}
           >
-            <AppText variant="strong" color={selected ? brand.onTeal : undefined}>
+            <AppText variant="strong" color={selected ? brand.onMain : undefined}>
               {option.label}
             </AppText>
           </Pressable>

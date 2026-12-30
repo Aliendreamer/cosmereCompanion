@@ -4,7 +4,8 @@ name: Content
 on:
   push:
     branches: [main]
-    paths: ['data/**', 'tools/content/**', '.github/workflows/content.yml']
+    paths:
+      ['data/**', 'label/**', 'tools/content/**', 'tools/label/**', '.github/workflows/content.yml']
   schedule:
     # Every hour, away from the full hour, when GitHub is busiest.
     - cron: '17 * * * *'

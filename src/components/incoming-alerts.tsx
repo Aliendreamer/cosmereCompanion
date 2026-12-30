@@ -31,10 +31,10 @@ export function IncomingAlerts() {
   return (
     <View accessibilityLiveRegion="polite" style={[styles.banner, { top: top + 8 }]}>
       <Pressable accessibilityRole="button" onPress={open} style={styles.text}>
-        <AppText variant="strong" color={brand.onCoral}>
+        <AppText variant="strong" color={brand.onAccent}>
           {alert.title}
         </AppText>
-        <AppText color={brand.onCoral}>{alert.body}</AppText>
+        <AppText color={brand.onAccent}>{alert.body}</AppText>
       </Pressable>
       <Pressable
         accessibilityRole="button"
@@ -42,7 +42,7 @@ export function IncomingAlerts() {
         onPress={() => setAlert(undefined)}
         style={styles.close}
       >
-        <AppText variant="strong" color={brand.onCoral}>
+        <AppText variant="strong" color={brand.onAccent}>
           ✕
         </AppText>
       </Pressable>
@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
     right: GUTTER,
     flexDirection: 'row',
     borderRadius: 16,
-    backgroundColor: brand.coral,
+    backgroundColor: brand.accent,
     boxShadow: '0 4px 16px rgba(0, 0, 0, 0.25)',
   },
   text: { flex: 1, gap: 2, paddingVertical: 14, paddingLeft: 16 },

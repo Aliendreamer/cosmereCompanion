@@ -35,7 +35,7 @@ export function AlertSwitch({ choice, label }: Props) {
           value={isOn(choice)}
           onValueChange={change}
           disabled={busy}
-          trackColor={{ false: colors.line, true: brand.coral }}
+          trackColor={{ false: colors.line, true: brand.accent }}
           thumbColor="#ffffff"
         />
       </View>

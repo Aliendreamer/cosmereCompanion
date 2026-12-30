@@ -82,7 +82,7 @@ function Top({ book, books }: { book?: Book; books: Book[] }) {
     <View
       style={[
         styles.top,
-        { paddingTop: top + 8, backgroundColor: book ? groundColor(book.world) : brand.teal },
+        { paddingTop: top + 8, backgroundColor: book ? groundColor(book.world) : brand.main },
       ]}
     >
       {book && (
@@ -90,7 +90,7 @@ function Top({ book, books }: { book?: Book; books: Book[] }) {
           <SvgXml xml={weatherSvg(book.world)} width="100%" height="100%" />
         </View>
       )}
-      <BackButton home="/books" color={brand.onTeal} />
+      <BackButton home="/books" color={brand.onMain} />
       {book && title && (
         <View style={styles.summary}>
           <Cover
@@ -100,13 +100,13 @@ function Top({ book, books }: { book?: Book; books: Book[] }) {
             width={132}
           />
           <View style={styles.summaryText}>
-            <AppText color={brand.onTeal}>
+            <AppText color={brand.onMain}>
               {seriesTitle(book, language) ?? t.books.standalone}
             </AppText>
-            <AppText variant="title" color={brand.onTeal} style={styles.name}>
+            <AppText variant="title" color={brand.onMain} style={styles.name}>
               {title}
             </AppText>
-            {title !== book.title && <AppText color={brand.onTeal}>{book.title}</AppText>}
+            {title !== book.title && <AppText color={brand.onMain}>{book.title}</AppText>}
             <Tag label={formatRelease(book.release, language)} />
           </View>
         </View>
@@ -134,7 +134,7 @@ function Editions({ bookId }: { bookId: string }) {
   }, [bookId]);
 
   if (editions === 'loading') {
-    return <ActivityIndicator accessibilityLabel={t.content.loading} color={brand.coral} />;
+    return <ActivityIndicator accessibilityLabel={t.content.loading} color={brand.accent} />;
   }
 
   const languages =

@@ -1,31 +1,11 @@
 import { useColorScheme } from 'react-native';
 
-// The look of the app, from the approved mockup in docs/design/mockup.html.
-const light = {
-  background: '#ffffff',
-  card: '#edf4f2',
-  line: '#d5e0dd',
-  text: '#10292c',
-  soft: '#4d676a',
-  link: '#0f4c52',
-};
+import { labelColors } from './label';
 
-const dark: typeof light = {
-  background: '#0b2427',
-  card: '#12363a',
-  line: '#1f4448',
-  text: '#eaf4f1',
-  soft: '#a5c0be',
-  link: '#8fd0c9',
-};
+const { light, dark, main, onMain, accent, onAccent } = labelColors;
 
 // The same in light and dark.
-export const brand = {
-  teal: '#0f4c52',
-  onTeal: '#ffffff',
-  coral: '#ff7a59',
-  onCoral: '#3b1206',
-};
+export const brand = { main, onMain, accent, onAccent };
 
 export type Colors = typeof light;
 

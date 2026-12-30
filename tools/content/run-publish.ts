@@ -1,21 +1,18 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
-
 import { getMessaging } from 'firebase-admin/messaging';
 
 import type { Book } from '../../src/content/types.ts';
+import { label, ROOT } from '../label/current.ts';
+import { readKey } from '../label/keys.ts';
 import { readContentFiles } from './files.ts';
-import { connect, firestoreOutbox, firestoreStore } from './firebase.ts';
+import { announce, connect, firestoreOutbox, firestoreStore } from './firebase.ts';
 import { sendAlerts } from './outbox.ts';
 import { publishContent } from './publish.ts';
 import { publishRules } from './rules.ts';
 import { fetchVideos } from './youtube.ts';
 
-// A secret of the GitHub job, or a file in the encrypted config folder.
-const KEY_FILE = join(import.meta.dirname, '../../config/youtube-key.txt');
-const youtubeKey =
-  process.env.YOUTUBE_API_KEY || (existsSync(KEY_FILE) && readFileSync(KEY_FILE, 'utf8').trim());
-if (!youtubeKey) throw new Error('No YouTube key: set YOUTUBE_API_KEY or unlock config/');
+const app = connect();
+announce(app);
+const youtubeKey = readKey(ROOT, label, 'youtube-key.txt', 'YOUTUBE_API_KEY');
 
 // Without YouTube the rest is still published, but the run counts as failed.
 const videos = await fetchVideos(youtubeKey).catch((error: Error) => {
@@ -24,7 +21,6 @@ const videos = await fetchVideos(youtubeKey).catch((error: Error) => {
   return undefined;
 });
 
-const app = connect();
 const files = readContentFiles();
 const store = firestoreStore(app);
 const now = new Date();

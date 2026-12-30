@@ -16,7 +16,7 @@ skills-lock.json
 docs/design/
 
 # Published as it is, and too long to format.
-data/rules.json
+label/rules.json
 
 # Encrypted by git-crypt: not text on a computer without the key.
 config/

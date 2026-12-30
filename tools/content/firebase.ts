@@ -1,26 +1,23 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
-
 import { cert, initializeApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 
+import { label, ROOT } from '../label/current.ts';
+import { readKey } from '../label/keys.ts';
 import type { Alert } from './alerts.ts';
 import type { AlertState, Outbox } from './outbox.ts';
 import type { Documents, Store } from './publish.ts';
 
-// The admin key: a secret of the GitHub job, or a file in the encrypted config folder.
-const KEY_FILE = join(import.meta.dirname, '../../config/service-account.json');
-
+// Connects to the Firebase project of the label, with its admin key.
 export function connect() {
-  const key =
-    process.env.FIREBASE_SERVICE_ACCOUNT ||
-    (existsSync(KEY_FILE) && readFileSync(KEY_FILE, 'utf8'));
-  if (!key) {
-    throw new Error(
-      'No admin key: set FIREBASE_SERVICE_ACCOUNT or add config/service-account.json',
-    );
-  }
-  return initializeApp({ credential: cert(JSON.parse(key)) });
+  const key = readKey(ROOT, label, 'service-account.json', 'FIREBASE_SERVICE_ACCOUNT');
+  const account = JSON.parse(key);
+  return initializeApp({ credential: cert(account), projectId: account.project_id });
+}
+
+// Says what is about to be changed, before it is. The log of the GitHub job is public, so it does not name the project.
+export function announce({ options }: ReturnType<typeof connect>): void {
+  const project = process.env.CI ? '' : `, in the Firebase project ${options.projectId}`;
+  console.log(`For ${label.name}${project}.`);
 }
 
 export function firestoreStore(app: ReturnType<typeof connect>): Store {

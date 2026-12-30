@@ -1,19 +1,13 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { readJson } from '../json.ts';
+import { label, ROOT } from '../label/current.ts';
 import type { ContentFiles } from './check.ts';
 
-const DATA = join(import.meta.dirname, '../../data');
+const DATA = join(ROOT, 'data');
 const EDITIONS = join(DATA, 'editions');
-const RULES = join(DATA, 'rules.json');
-
-function readJson(path: string): unknown {
-  try {
-    return JSON.parse(readFileSync(path, 'utf8'));
-  } catch (error) {
-    throw new Error(`${path} cannot be read: ${(error as Error).message}`, { cause: error });
-  }
-}
+const RULES = join(ROOT, label.folder, 'rules.json');
 
 export function readContentFiles(): ContentFiles {
   return {

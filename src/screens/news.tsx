@@ -31,7 +31,7 @@ export function NewsScreen({ content }: { content: Content }) {
       keyExtractor={({ url }) => url}
       renderItem={({ item }) => <NewsRow item={item} />}
       refreshControl={
-        <RefreshControl refreshing={refreshing} onRefresh={refresh} colors={[brand.teal]} />
+        <RefreshControl refreshing={refreshing} onRefresh={refresh} colors={[brand.main]} />
       }
       ListHeaderComponent={
         <>

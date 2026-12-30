@@ -15,7 +15,7 @@ export function Waiting({ message, children }: { message?: string; children?: Re
       {message ? (
         <AppText style={styles.message}>{message}</AppText>
       ) : (
-        <ActivityIndicator accessibilityLabel={t.loading} color={brand.coral} size="large" />
+        <ActivityIndicator accessibilityLabel={t.loading} color={brand.accent} size="large" />
       )}
       {children}
     </View>

@@ -30,12 +30,12 @@ export function NewsRow({ item }: { item: NewsItem }) {
       onPress={() => Linking.openURL(item.url)}
       style={[styles.row, { borderColor: colors.line }]}
     >
-      <View style={[styles.picture, { backgroundColor: isVideo ? brand.teal : colors.card }]}>
+      <View style={[styles.picture, { backgroundColor: isVideo ? brand.main : colors.card }]}>
         {item.image ? (
           <Image source={{ uri: item.image }} style={StyleSheet.absoluteFill} />
         ) : (
           <SvgXml
-            xml={ICONS[item.source](isVideo ? brand.onTeal : colors.link)}
+            xml={ICONS[item.source](isVideo ? brand.onMain : colors.link)}
             width={26}
             height={26}
           />

@@ -1,4 +1,4 @@
-// The rules file. The content job publishes the one in data/, and every phone downloads it. The one that tools/rules
+// The rules file. The content job publishes the one of the label, and every phone downloads it. The one that tools/rules
 // makes from the owner's own books is private: it is never published.
 
 export const RULES_FORMAT = 'sanderson-hub-rules';

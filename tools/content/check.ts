@@ -111,7 +111,7 @@ const RULES_PROBLEMS: Record<RulesProblem, string> = {
 };
 
 function checkRules(raw: string): string[] {
-  const path = 'data/rules.json';
+  const path = 'rules.json';
   const result = parseRules(raw);
   if ('problem' in result) return [`${path}: ${RULES_PROBLEMS[result.problem]}`];
   if (result.file.private !== false) {

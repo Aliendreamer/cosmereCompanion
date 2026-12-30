@@ -6,7 +6,7 @@ import { brand } from '@/theme';
 export function Tag({ label }: { label: string }) {
   return (
     <View style={styles.tag}>
-      <AppText variant="strong" color={brand.onCoral} style={styles.label}>
+      <AppText variant="strong" color={brand.onAccent} style={styles.label}>
         {label}
       </AppText>
     </View>
@@ -19,7 +19,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 11,
     paddingVertical: 3,
     borderRadius: 20,
-    backgroundColor: brand.coral,
+    backgroundColor: brand.accent,
   },
   label: { fontSize: 14, lineHeight: 20 },
 });

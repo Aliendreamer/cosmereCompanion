@@ -1,4 +1,5 @@
 import type { Book } from '../../src/content/types.ts';
+import { label } from '../label/current.ts';
 import { previewAlerts } from './alerts.ts';
 import { checkContent } from './check.ts';
 import { readContentFiles } from './files.ts';
@@ -12,7 +13,9 @@ const now = new Date();
 const mistakes = checkContent(files, now.toISOString().slice(0, 10));
 
 if (mistakes.length > 0) {
-  console.error(`The content has ${mistakes.length} mistake(s):\n${mistakes.join('\n')}`);
+  console.error(
+    `The content of ${label.name} has ${mistakes.length} mistake(s):\n${mistakes.join('\n')}`,
+  );
   process.exit(1);
 }
 console.log('The content is fine.');
@@ -26,7 +29,9 @@ try {
       : 'Pushing this sends no alerts.',
   );
 } catch {
-  console.log('No preview of alerts: it needs the unlocked config/ folder and a connection.');
+  console.log(
+    `No preview of alerts: it needs the admin key in ${label.firebase}/ and a connection.`,
+  );
 }
 // Firestore would keep the process open.
 process.exit(0);

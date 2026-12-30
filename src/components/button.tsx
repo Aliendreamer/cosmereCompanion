@@ -9,7 +9,7 @@ type Props = { label: string; onPress: () => void };
 export function Button({ label, onPress }: Props) {
   return (
     <Pressable accessibilityRole="button" onPress={onPress} style={styles.button}>
-      <AppText variant="strong" color={brand.onTeal}>
+      <AppText variant="strong" color={brand.onMain}>
         {label}
       </AppText>
     </Pressable>
@@ -22,6 +22,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     borderRadius: 24,
     justifyContent: 'center',
-    backgroundColor: brand.teal,
+    backgroundColor: brand.main,
   },
 });

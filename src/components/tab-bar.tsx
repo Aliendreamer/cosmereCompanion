@@ -49,7 +49,7 @@ export function TabBar({ tabs, active, onSelect }: Props) {
             style={styles.tab}
           >
             <SvgXml
-              xml={icon(tab.icon, color, selected ? brand.coral : 'none')}
+              xml={icon(tab.icon, color, selected ? brand.accent : 'none')}
               width={24}
               height={24}
             />

@@ -37,5 +37,5 @@ const styles = StyleSheet.create({
   label: { flexDirection: 'row', justifyContent: 'space-between', gap: 12 },
   name: { flexShrink: 1 },
   track: { height: 10, marginTop: 5, borderRadius: 5, overflow: 'hidden' },
-  fill: { height: '100%', borderRadius: 5, backgroundColor: brand.coral },
+  fill: { height: '100%', borderRadius: 5, backgroundColor: brand.accent },
 });

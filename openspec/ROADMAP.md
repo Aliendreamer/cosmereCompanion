@@ -16,6 +16,7 @@ Status: **done**, **in progress**, **designing**, **planned**.
 | 1     | Books and news                                    | done (2026-12-28) |
 | 2     | Cosmere RPG                                       | done (2026-12-30) |
 | 3     | Cosmere wiki                                      | in progress       |
+| 4     | White label                                       | in progress       |
 
 Later phases are added here as they are agreed.
 
@@ -64,6 +65,14 @@ A Wiki tab with a search and a few places to start, and a link on the page of ea
 pages open inside the app, unchanged and with their pictures and credits, after a spoiler warning. Agreed on 2026-12-30
 instead of articles as plain text: that would be a changed copy, and the site asks programs not to collect its text.
 No ads or paid extras in the app, and nothing works offline. Settings moved from the tab bar to a gear on Home.
+
+### Phase 4: white label
+
+OpenSpec change: `white-label`.
+
+One folder holds all that makes the app someone's own: name, ID, colours, icon, Firebase project and rules. Sanderson Hub
+becomes the first one. A trial with a made-up name proves it. Built and still to
+be tried on the owner's phone. The rules from Firestore are still untried: they need a project of their own.
 
 ## Decisions
 

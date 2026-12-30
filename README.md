@@ -32,6 +32,34 @@ mistakes and shows which alerts people would get. Then commit and push.
 
 A book's `world` picks the drawing on its cover. The worlds are in `src/worlds/scene.ts`; use `plain` when none fits.
 
+## Labels: the app as someone's own
+
+A **label** is a folder with everything that makes the app someone's own. Ours, Sanderson Hub, is `label/`. A label holds:
+
+- `label.json`: the name, the ID, the link scheme (one word in small letters) and the colours. `main` and `accent` are the
+  same in light and dark; `onMain` and `onAccent` are for what stands on them.
+- `icon.png`: 1024 by 1024, without transparent parts, on the `main` colour. Android cuts off the edges, so keep the
+  drawing within the middle 600.
+- `rules.json`: the rules to publish, if any; see [Publishing rules](#publishing-rules).
+- the files of its own Firebase project: `google-services.json` (Android), `GoogleService-Info.plist` (iOS) and
+  `service-account.json` (the admin key), and a YouTube key in `youtube-key.txt`. Ours are in `config/`
+  instead, which is encrypted.
+
+To make another one, copy `label/label.json` to a new folder and change everything in it. This repo is public,
+so keep the folder in `private/labels/`, which Git ignores, or in a private copy of the repo. Then name it with `LABEL`:
+
+```bash
+LABEL=private/labels/story-hub pnpm app:apk           # its Android app, in private/
+LABEL=private/labels/story-hub pnpm content:rules     # once: lets its app read the content
+LABEL=private/labels/story-hub pnpm content:publish   # the books, news and rules, to its own Firebase project
+```
+
+`pnpm app:apk` without `LABEL` makes ours. It needs `ANDROID_HOME`, makes the `android/` folder anew and takes five to
+ten minutes. If something is missing, it stops and says what. The app is for installing by hand, not for a store.
+
+`android/` then belongs to the label that was built last. Before `pnpm android`, make it ours again with
+`pnpm exec expo prebuild --clean --platform android`.
+
 ## The wiki
 
 The Wiki tab shows the [Coppermind](https://coppermind.net)'s own pages; nothing of them is kept here. A Cosmere book leads
@@ -45,20 +73,21 @@ The Rules tab shows while there are rules on the phone. This repo and the normal
 
 Only for whoever holds the rights to the text: everyone can read what is published, also without the app.
 
-1. Work in a **private** copy of this repo with its own Firebase project. This one is public.
-2. Put the rules in `data/rules.json`. Its shape is `RulesFile` in `src/rules/types.ts`. It has to say
+1. Use a label with its own Firebase project, in a **private** copy of this repo or in `private/labels/`.
+2. Put the rules in `rules.json` in its folder. Its shape is `RulesFile` in `src/rules/types.ts`. It has to say
    `"private": false`; without that, the commit and the job refuse it.
 3. Run `pnpm content:rules` once, so the app may read them.
-4. Run `pnpm content:check`, then commit and push. The job publishes the rules, and every phone downloads them by itself.
+4. Run `pnpm content:check`, then `pnpm content:publish`, both with `LABEL`. Every phone downloads the rules by itself. In a
+   private copy with its own `label/` and secrets, a push does the same.
 
-To withdraw the rules, remove the file and push. The phones remove them too.
+To withdraw the rules, remove the file and publish again. The phones remove them too.
 
 ### Your own Android app with the rules inside
 
 `pnpm rules:apk` makes `private/SandersonHub-with-rules.apk`. Install it and the Rules tab is there. It needs:
 
 - the book records in `DndMcpAICsharpFun`, unlocked and beside this folder
-- the `android/` folder (`pnpm exec expo prebuild --platform android`) and `ANDROID_HOME`
+- `ANDROID_HOME`, the folder of the Android SDK
 
 The ready characters of the books are in it too, as the first group of the Rules tab.
 

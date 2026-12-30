@@ -147,7 +147,7 @@ describe('checkContent', () => {
       const mistakes = check({ rules: raw });
 
       expect(mistakes).toEqual([expect.stringMatching(message)]);
-      expect(mistakes[0]).toMatch(/^data\/rules\.json: /);
+      expect(mistakes[0]).toMatch(/^rules\.json: /);
     });
   });
 });

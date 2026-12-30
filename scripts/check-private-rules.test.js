@@ -20,22 +20,22 @@ beforeEach(() => {
 afterEach(() => fs.rmSync(root, { recursive: true }));
 
 test('finds a rules file that is private or does not say so, whatever its name', () => {
-  add('data/rules.json', rules({ private: true }));
+  add('label/rules.json', rules({ private: true }));
   add('old copy.json', rules({}));
   add('half.json', rules({ private: false }).slice(0, -1));
 
-  expect(privateRules(root).sort()).toEqual(['data/rules.json', 'half.json', 'old copy.json']);
+  expect(privateRules(root).sort()).toEqual(['half.json', 'label/rules.json', 'old copy.json']);
 });
 
 test('looks at what is added, not at the file as it is now', () => {
-  add('data/rules.json', rules({ private: true }));
-  fs.writeFileSync(path.join(root, 'data/rules.json'), rules({ private: false }));
+  add('label/rules.json', rules({ private: true }));
+  fs.writeFileSync(path.join(root, 'label/rules.json'), rules({ private: false }));
 
-  expect(privateRules(root)).toEqual(['data/rules.json']);
+  expect(privateRules(root)).toEqual(['label/rules.json']);
 });
 
 test('lets rules that may be published and other files through', () => {
-  add('data/rules.json', rules({ private: false }));
+  add('label/rules.json', rules({ private: false }));
   add('data/books.json', '[]');
 
   expect(privateRules(root)).toEqual([]);

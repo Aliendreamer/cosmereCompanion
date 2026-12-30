@@ -17,6 +17,7 @@
     "content:editions": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/content/run-editions.ts",
     "rules:build": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/rules/run-build.ts",
     "rules:apk": "pnpm rules:build && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/rules/run-apk.ts",
+    "app:apk": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/label/run-app.ts",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm lint:md && pnpm test && pnpm content:check && pnpm check:pins && pnpm expo:doctor",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tools",
     "lint": "expo lint . --max-warnings 0",

@@ -101,8 +101,8 @@ function NextRelease({ book, books }: { book: Book; books: Book[] }) {
       <View style={StyleSheet.absoluteFill}>
         <SvgXml xml={SHADE} width="100%" height="100%" />
       </View>
-      <AppText color={brand.onTeal}>{t.next}</AppText>
-      <AppText variant="title" color={brand.onTeal}>
+      <AppText color={brand.onMain}>{t.next}</AppText>
+      <AppText variant="title" color={brand.onMain}>
         {title}
       </AppText>
       <Tag label={release} />
