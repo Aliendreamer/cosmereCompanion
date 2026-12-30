@@ -55,6 +55,8 @@ To withdraw the rules, remove the file and push. The phones remove them too.
 - the book records in `DndMcpAICsharpFun`, unlocked and beside this folder
 - the `android/` folder (`pnpm exec expo prebuild --platform android`) and `ANDROID_HOME`
 
+The ready characters of the books are in it too, as the first group of the Rules tab.
+
 `pnpm rules:build` makes only the rules, `private/rules.json`, and names each book with its number of entries. If the
 records are elsewhere, add their folder: `pnpm rules:build <folder>`.
 

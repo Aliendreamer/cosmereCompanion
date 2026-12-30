@@ -14,10 +14,23 @@ export type RulesBook = { id: string; title: string; world?: RulesWorld };
 export type ValuePart = { text: string; to?: string };
 export type RuleValue = { label: string; parts: ValuePart[] };
 
+// A short number of a sheet, such as a skill, with its ranks as the note.
+export type SheetTile = { label: string; text: string; note?: string; to?: string };
+// Something on a sheet with a name, a text or both, such as a talent and what it costs to use.
+export type SheetNote = { name?: string; to?: string; activation?: string; text?: string };
+export type SheetSection = {
+  title?: string;
+  tiles?: SheetTile[];
+  values?: RuleValue[];
+  notes?: SheetNote[];
+};
+
 export type RuleEntry = {
   id: string;
   kind: string;
   name: string;
+  // A line that tells it from the others in a list.
+  about?: string;
   // The id of its book.
   book: string;
   // The headings it stands under, from the outside in.
@@ -30,6 +43,8 @@ export type RuleEntry = {
   text: string;
   // What its text does not say already.
   values?: RuleValue[];
+  // The sheet of a ready character, in the order it is shown.
+  sheet?: SheetSection[];
   // What sets its mood, and what the book prints beside it.
   flavour?: string;
   asides?: string[];

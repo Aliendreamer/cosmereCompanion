@@ -33,6 +33,25 @@ describe('parseRules', () => {
     ['a note that is no text', withEntry({ asides: [2] }), 'damaged'],
     ['a mood that is no text', withEntry({ flavour: {} }), 'damaged'],
     ['a heading that is no text', withEntry({ place: [2] }), 'damaged'],
+    ['a line about it that is no text', withEntry({ about: 2 }), 'damaged'],
+    ['a sheet that is no list', withEntry({ sheet: {} }), 'damaged'],
+    ['a title that is no text', withEntry({ sheet: [{ title: 2 }] }), 'damaged'],
+    [
+      'a number of a sheet without a name',
+      withEntry({ sheet: [{ tiles: [{ text: '2' }] }] }),
+      'damaged',
+    ],
+    [
+      'a row of a sheet without words',
+      withEntry({ sheet: [{ values: [{ label: 'Path' }] }] }),
+      'damaged',
+    ],
+    ['a note that is no object', withEntry({ sheet: [{ notes: ['Spoon'] }] }), 'damaged'],
+    [
+      'a note whose text is no text',
+      withEntry({ sheet: [{ notes: [{ name: 'Spoon', text: 2 }] }] }),
+      'damaged',
+    ],
     ['a newer version', raw({ version: 2, entries: 'new shape' }), 'newer'],
   ])('refuses %s', (_, text, problem) => {
     expect(parseRules(text)).toEqual({ problem });

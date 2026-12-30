@@ -66,8 +66,13 @@ function parse<Shape>(book: string, raw: string, schema: z.ZodType<Shape>): Shap
   }
   const result = schema.safeParse(json);
   if (result.success) return result.data;
-  const mistakes = result.error.issues.slice(0, 5).map(({ path, message }) => {
-    return `${path.join('.')}: ${message}`;
-  });
-  throw new Error(`${book}: the records have an unknown shape:\n${mistakes.join('\n')}`);
+  throw new Error(`${book}: the records have an unknown shape:\n${mistakesOf(result.error)}`);
+}
+
+// The first mistakes, a line each, without the words of the book.
+export function mistakesOf({ issues }: z.ZodError): string {
+  return issues
+    .slice(0, 5)
+    .map(({ path, message }) => `${path.join('.')}: ${message}`)
+    .join('\n');
 }

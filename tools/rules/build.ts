@@ -6,8 +6,10 @@ import {
   type RulesWorld,
 } from '../../src/rules/types.ts';
 import type { RulesBookSource } from './books.ts';
+import { entryFinder, type FindEntry } from './find.ts';
+import { heroOf } from './heroes.ts';
 import type { BookRecord } from './records.ts';
-import { type FindTalent, talentFinder, valuesOf } from './values.ts';
+import { valuesOf } from './values.ts';
 
 type Source = { book: RulesBookSource; records: BookRecord[]; pageOffset: number };
 
@@ -24,7 +26,7 @@ export function buildRules(sources: Source[], madeOn: string): RulesFile {
       .filter((record) => !full?.has(nameOf(record)))
       .map((record) => ({ record, book: book.id, world: book.world, pageOffset }));
   });
-  const findTalent = talentFinder(kept);
+  const find = entryFinder(kept);
 
   return {
     format: RULES_FORMAT,
@@ -36,7 +38,7 @@ export function buildRules(sources: Source[], madeOn: string): RulesFile {
       title,
       ...(world && { world }),
     })),
-    entries: kept.map((source) => toEntry(source, findTalent)),
+    entries: kept.map((source) => toEntry(source, find)),
   };
 }
 
@@ -58,10 +60,10 @@ function nameOf({ kind, name }: BookRecord): string {
 
 type Kept = { record: BookRecord; book: string; world?: RulesWorld; pageOffset: number };
 
-function toEntry({ record, book, world, pageOffset }: Kept, findTalent: FindTalent): RuleEntry {
+function toEntry({ record, book, world, pageOffset }: Kept, find: FindEntry): RuleEntry {
   const { id, kind, name, place, page, text } = record;
   const { era, tree, flavour, asides } = record.fields;
-  const values = valuesOf(record, world, findTalent);
+  const values = valuesOf(record, world, find);
   return {
     id,
     kind,
@@ -73,6 +75,7 @@ function toEntry({ record, book, world, pageOffset }: Kept, findTalent: FindTale
     ...(typeof tree === 'string' && { tree }),
     text,
     ...(values.length > 0 && { values }),
+    ...(kind === 'hero' && heroOf(record, world, find)),
     ...(typeof flavour === 'string' && { flavour }),
     ...(Array.isArray(asides) && { asides: asides.map(String) }),
   };

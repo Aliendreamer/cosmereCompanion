@@ -116,6 +116,18 @@ describe('Lists', () => {
     expect(screen.getByRole('header', { name: 'Injury' })).toBeOnTheScreen();
   });
 
+  test('list the ready characters under their books, with what each one is', async () => {
+    await open('/rules/heroes');
+
+    expect(await screen.findByRole('header', { name: 'Ready characters' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Storm Characters' })).toBeOnTheScreen();
+    expect(rows()).toEqual([
+      'Crumb, Stormlight, Level 2 · Human · Cook (Brewer)',
+      'Dough, Stormlight, Level 2 · Goose · Cook (Baker)',
+      'Aged Yeast, Stormlight, Level 5 · Human · Cook (Brewer)',
+    ]);
+  });
+
   test('list talents under their trees', async () => {
     await open('/rules/talents');
 
@@ -137,6 +149,57 @@ describe('Lists', () => {
     await open('/rules/other');
 
     expect(await screen.findByText('Riddle')).toBeOnTheScreen();
+  });
+});
+
+describe('Ready character', () => {
+  test('shows who it is, its numbers and its story', async () => {
+    await open('/rule/storm.dough');
+
+    expect(await screen.findByRole('header', { name: 'Dough' })).toBeOnTheScreen();
+    expect(
+      screen.getByText('Ready character · Stormlight · Level 2 · Goose · Cook (Baker)'),
+    ).toBeOnTheScreen();
+    // Read out as one.
+    expect(screen.getByLabelText('Health, 12')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Movement, 20 ft.')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Stealth, 1')).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Skills' })).toBeOnTheScreen();
+    expect(screen.getByText('An apron (1 action to tie)')).toBeOnTheScreen();
+    expect(screen.getByText('Born in an oven.')).toBeOnTheScreen();
+    expect(screen.getByText('Storm Characters, page 3')).toBeOnTheScreen();
+  });
+
+  test('gives a number more room when the letters are large', async () => {
+    await open('/rule/storm.dough');
+
+    // The letters of the test phone are twice as large.
+    expect(await screen.findByLabelText('Health, 12')).toHaveStyle({ minWidth: 192 });
+  });
+
+  test('has the full text of a talent and what it costs to use', async () => {
+    await open('/rule/storm.dough');
+
+    expect(await screen.findByText('2 actions')).toBeOnTheScreen();
+    expect(screen.getByText('Push the dough.')).toBeOnTheScreen();
+    expect(screen.getByText('Spend 1 action to fold it.')).toBeOnTheScreen();
+    expect(screen.getByText('You may learn more.')).toBeOnTheScreen();
+  });
+
+  test.each([
+    ['a skill', 'Spooning, 5, 2 ranks', '1d2 dent'],
+    ['a talent', 'Knead', 'Make dough.'],
+    ['its path', 'Cook', 'You feed people.'],
+    ['equipment', 'Spare spoon (1 action to draw)', '1d2 dent'],
+  ])('leads from %s to its entry, and back', async (_, name, text) => {
+    await open('/rule/storm.dough');
+
+    await press('link', name);
+    expect(await screen.findByText(text)).toBeOnTheScreen();
+    await press('button', 'Back');
+
+    expect(await screen.findByText('Born in an oven.')).toBeOnTheScreen();
+    expect(screen.queryByRole('link', { name: /Stealth/ })).toBeNull();
   });
 });
 

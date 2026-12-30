@@ -111,6 +111,48 @@ describe('buildRules', () => {
     expect(file.entries[0]).toMatchObject(fields);
   });
 
+  test('turns a character into an entry with a sheet', () => {
+    const fields = {
+      level: 1,
+      paths: 'Cook',
+      ancestry: 'Goose',
+      attributes: { speed: 3 },
+      defenses: { physical: 14 },
+      health: 12,
+      focus: 3,
+      investiture: 0,
+      deflect: 1,
+      skills: ['Baking 5'],
+      movement: '20 ft.',
+      sensesRange: '5 feet',
+      recoveryDie: '1d3',
+      liftingCapacity: '9 buns',
+      expertises: [],
+      weapons: [],
+      talents: [],
+      equipment: [],
+      purpose: 'Feed them.',
+      obstacle: 'Sleepy.',
+      goals: [],
+    };
+    const file = build([
+      long,
+      [
+        record({ id: 'baking', kind: 'skill', name: 'Baking' }),
+        record({ kind: 'hero', name: 'Dough', text: 'Born in an oven.', fields }),
+      ],
+    ]);
+    const hero = file.entries[1];
+
+    expect(hero).toMatchObject({ about: 'Level 1 · Goose · Cook', text: 'Born in an oven.' });
+    expect(hero?.sheet).toContainEqual({
+      title: 'Skills',
+      tiles: [{ label: 'Baking', text: '5', to: 'baking' }],
+    });
+    // The sheet has them.
+    expect(hero?.values).toBeUndefined();
+  });
+
   test('links a talent only to one that is in the file', () => {
     const talents = { kind: 'talent', name: 'Knead' };
     const file = build(

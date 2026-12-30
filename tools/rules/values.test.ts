@@ -1,21 +1,11 @@
+import { entryFinder } from './find.ts';
 import type { BookRecord } from './records.ts';
-import { talentFinder, valuesOf } from './values.ts';
+import { record } from './testing.ts';
+import { valuesOf } from './values.ts';
 
-// Made-up entries. Never copy a line from a book into a test: this repo is public.
-const record = (over: Partial<BookRecord>): BookRecord => ({
-  id: 'record',
-  kind: 'weapon',
-  name: 'Heavy Spoon',
-  place: [],
-  page: 1,
-  marks: [],
-  fields: {},
-  text: '',
-  ...over,
-});
 const talent = (id: string, name: string, tree: string) =>
   record({ id, kind: 'talent', name, fields: { tree } });
-const find = talentFinder([
+const find = entryFinder([
   { world: 'stormlight', record: talent('knead', 'Knead', 'Baker') },
   { world: 'stormlight', record: talent('baker.taste', 'Taste Test', 'Baker') },
   { world: 'stormlight', record: talent('brewer.taste', 'Taste Test', 'Brewer') },

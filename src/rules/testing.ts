@@ -17,6 +17,8 @@ export const sampleRules: RulesFile = {
     { id: 'storm-book', title: 'Storm Book', world: 'stormlight' },
     { id: 'mist-book', title: 'Mist Book', world: 'mistborn' },
     { id: 'magazine', title: 'Magazine' },
+    { id: 'storm-characters', title: 'Storm Characters', world: 'stormlight' },
+    { id: 'more-characters', title: 'More Characters', world: 'stormlight' },
   ],
   entries: [
     entry({
@@ -144,6 +146,67 @@ export const sampleRules: RulesFile = {
       name: 'Riddle',
       book: 'magazine',
       text: 'Why?',
+    }),
+    entry({
+      id: 'storm.dough',
+      kind: 'hero',
+      name: 'Dough',
+      about: 'Level 2 · Goose · Cook (Baker)',
+      book: 'storm-characters',
+      page: 3,
+      text: 'Backstory\nBorn in an oven.',
+      sheet: [
+        {
+          tiles: [
+            { label: 'Health', text: '12' },
+            { label: 'Physical defense', text: '14' },
+          ],
+          values: [
+            { label: 'Path', parts: [{ text: 'Cook', to: 'storm.cook' }, { text: ' (Baker)' }] },
+            { label: 'Movement', parts: [{ text: '20 ft.' }] },
+          ],
+        },
+        {
+          title: 'Skills',
+          tiles: [
+            { label: 'Spooning', text: '5', note: '2 ranks', to: 'storm.spoon' },
+            { label: 'Stealth', text: '1' },
+          ],
+        },
+        {
+          title: 'Talents',
+          notes: [
+            {
+              name: 'Knead',
+              to: 'storm.knead',
+              activation: '[2 actions]',
+              text: 'Push the dough.\nSpend [1 action] to fold it.',
+            },
+            { text: 'You may learn more.' },
+          ],
+        },
+        {
+          title: 'Equipment',
+          notes: [
+            { name: 'An apron ([1 action] to tie)' },
+            { name: 'Spare spoon ([1 action] to draw)', to: 'storm.spoon' },
+          ],
+        },
+      ],
+    }),
+    entry({
+      id: 'storm.crumb',
+      kind: 'hero',
+      name: 'Crumb',
+      about: 'Level 2 · Human · Cook (Brewer)',
+      book: 'storm-characters',
+    }),
+    entry({
+      id: 'storm.yeast',
+      kind: 'hero',
+      name: 'Aged Yeast',
+      about: 'Level 5 · Human · Cook (Brewer)',
+      book: 'more-characters',
     }),
   ],
 };

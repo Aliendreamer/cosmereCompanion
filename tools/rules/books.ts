@@ -28,4 +28,7 @@ export const RULES_BOOKS: RulesBookSource[] = [
     world: 'stormlight',
     hiddenPages: [18, 21],
   },
+  // The ready characters that come with two adventures, without the adventures.
+  { id: 'bridge-nine-heroes', title: 'Bridge Nine Characters', world: 'stormlight' },
+  { id: 'speak-the-words-heroes', title: 'Speak the Words Characters', world: 'stormlight' },
 ];

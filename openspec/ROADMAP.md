@@ -46,8 +46,9 @@ Agreed with the owner on 2026-12-28, as OpenSpec changes in this order:
 2. **Rules from Firestore** (`rules-from-firestore`, done on 2026-12-29): published rules reach every phone by themselves, for a
    white label whose owner holds the rights. Nobody opens a file. Not in use yet: for now the rules stay in the owner's
    APK, and nothing is published. To be tried with made-up rules when a label needs it.
-3. **Ready characters** from the books, in the same private file, with links into the rules. Their PDFs are in
-   `DndMcpAICsharpFun` and still have to be read into records.
+3. **Ready characters** (`ready-characters`, done on 2026-12-30): the twelve of the books, all for Stormlight, in the same private file.
+   Each has a page like a character sheet, with links into the rules. Reading only. The owner tried it on a phone
+   and said it works.
 4. **Public RPG part:** a product guide, dice and notes, without book content.
 
 Book text and art are never in the repo, in our Firebase or in an app that others can get. The owner's own build has the

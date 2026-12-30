@@ -1,7 +1,7 @@
-import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet } from 'react-native';
 
 import { AppText } from '@/components/app-text';
+import { useOpenRule } from '@/components/rule-text';
 import { type Strings, useT } from '@/i18n';
 import type { RuleItem } from '@/rules/library';
 import { labelOf } from '@/rules/words';
@@ -16,17 +16,17 @@ type Props = {
 
 // One entry in a list, with what tells it apart from others of the same name.
 export function RuleRow({ item, lead, showWorld }: Props) {
-  const router = useRouter();
+  const open = useOpenRule();
   const t = useT();
   const { line } = useColors();
-  const details = [lead, showWorld && worldOf(t, item), eraOf(t, item)].filter(Boolean);
+  const details = [lead, showWorld && worldOf(t, item), eraOf(t, item), item.about].filter(Boolean);
 
   return (
     <Pressable
       testID="rule-row"
       accessibilityRole="button"
       accessibilityLabel={[item.name, ...details].join(', ')}
-      onPress={() => router.push({ pathname: '/rule/[id]', params: { id: item.id } })}
+      onPress={() => open(item.id)}
       style={[styles.row, { borderColor: line }]}
     >
       <AppText variant="item">{item.name}</AppText>

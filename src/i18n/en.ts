@@ -85,6 +85,7 @@ export const en = {
     worlds: { all: 'All', stormlight: 'Stormlight', mistborn: 'Mistborn' },
     era: (era: string) => `Era ${era}`,
     groups: {
+      heroes: 'Ready characters',
       conditions: 'Conditions',
       actions: 'Actions',
       skills: 'Skills',
@@ -101,6 +102,7 @@ export const en = {
     },
     // One entry of each kind.
     kinds: {
+      hero: 'Ready character',
       condition: 'Condition',
       injury: 'Injury',
       'damage-type': 'Damage type',

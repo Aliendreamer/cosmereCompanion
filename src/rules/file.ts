@@ -28,15 +28,39 @@ function isRulesFile(data: Record<string, unknown>): data is RulesFile {
 }
 
 function isEntry(entry: Record<string, unknown>): boolean {
-  const { id, kind, name, text, page, place, era, tree, flavour, values, asides } = entry;
+  const { id, kind, name, about, text, page, place, era, tree, flavour } = entry;
+  const { values, asides, sheet } = entry;
   return (
     [id, kind, name, text].every(isText) &&
     typeof page === 'number' &&
-    [era, tree, flavour].every((value) => value === undefined || isText(value)) &&
+    [about, era, tree, flavour].every(isTextOrNone) &&
     isList(place, isText) &&
-    (asides === undefined || isList(asides, isText)) &&
-    (values === undefined || isList(values, isValue))
+    isListOrNone(asides, isText) &&
+    isListOrNone(values, isValue) &&
+    isListOrNone(sheet, isSection)
   );
+}
+
+function isSection(section: unknown): boolean {
+  return (
+    isObject(section) &&
+    isTextOrNone(section.title) &&
+    isListOrNone(section.tiles, isTile) &&
+    isListOrNone(section.values, isValue) &&
+    isListOrNone(section.notes, isNote)
+  );
+}
+
+function isTile(tile: unknown): boolean {
+  return (
+    isObject(tile) &&
+    [tile.label, tile.text].every(isText) &&
+    [tile.note, tile.to].every(isTextOrNone)
+  );
+}
+
+function isNote(note: unknown): boolean {
+  return isObject(note) && [note.name, note.to, note.activation, note.text].every(isTextOrNone);
 }
 
 function isValue(value: unknown): boolean {
@@ -51,10 +75,18 @@ function isList(value: unknown, isGood: (item: unknown) => boolean): boolean {
   return Array.isArray(value) && value.every(isGood);
 }
 
+function isListOrNone(value: unknown, isGood: (item: unknown) => boolean): boolean {
+  return value === undefined || isList(value, isGood);
+}
+
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 function isText(value: unknown): value is string {
   return typeof value === 'string';
+}
+
+function isTextOrNone(value: unknown): boolean {
+  return value === undefined || isText(value);
 }

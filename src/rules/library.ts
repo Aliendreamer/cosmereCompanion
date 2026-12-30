@@ -10,7 +10,7 @@ export type RuleItem = RuleEntry & {
   world?: RulesWorld;
   group: GroupId;
   plainName: string;
-  // Everything in it that can be found, the name included.
+  // Everything it can be found by, the name included.
   plainText: string;
 };
 
@@ -53,9 +53,10 @@ export function booksIn({ books, items }: Library, world: WorldChoice): RulesBoo
   return books.filter(({ id }) => present.has(id));
 }
 
-// The entries of a group in sections: talents by tree, the rules of a book by chapter, the rest by kind.
+// The entries of a group in sections: talents by tree, the rules of a book by chapter, characters by book, the rest by
+// kind.
 export function listGroup(
-  { items }: Library,
+  { books, items }: Library,
   group: GroupId,
   world: WorldChoice,
   book?: string,
@@ -69,6 +70,11 @@ export function listGroup(
   const byName = listed.sort((a, b) => compare(a.plainName, b.plainName));
   if (group === 'talents') {
     return sectionsBy(byName, ({ tree }) => tree ?? '').sort((a, b) => compare(a.title, b.title));
+  }
+  if (group === 'heroes') {
+    return books
+      .map(({ id, title }) => ({ title, items: byName.filter((item) => item.book === id) }))
+      .filter((section) => section.items.length > 0);
   }
   const kinds = [...groupBy(byName, ({ kind }) => kind)].sort(
     ([a], [b]) => kindOrder(a) - kindOrder(b),
@@ -110,9 +116,12 @@ function isIn(item: RuleItem, world: WorldChoice): boolean {
   return world === 'all' || !item.world || item.world === world;
 }
 
-function wordsIn({ name, text, values = [], flavour = '', asides = [] }: RuleEntry): string[] {
+function wordsIn(entry: RuleEntry): string[] {
+  const { kind, name, about = '', text, values = [], flavour = '', asides = [] } = entry;
+  // Every character has every skill, so a sheet would only be in the way.
+  if (kind === 'hero') return [name, about];
   const shown = values.flatMap(({ parts }) => parts.map((part) => part.text));
-  return [name, text, ...shown, flavour, ...asides];
+  return [name, about, text, ...shown, flavour, ...asides];
 }
 
 // Sorting thousands of names by the rules of a language is slow on a phone, and these are all English.

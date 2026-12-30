@@ -1,15 +1,9 @@
 import { z } from 'zod';
 
 import type { RulesWorld, RuleValue, ValuePart } from '../../src/rules/types.ts';
-import { labelOf, plain } from '../../src/rules/words.ts';
+import { labelOf } from '../../src/rules/words.ts';
+import type { FindEntry } from './find.ts';
 import type { BookRecord } from './records.ts';
-
-// The id of the talent that a record means by a name, if that is clear.
-export type FindTalent = (
-  from: BookRecord,
-  world: RulesWorld | undefined,
-  name: string,
-) => string | undefined;
 
 // Shown apart from the values.
 const APART = ['era', 'flavour', 'asides'];
@@ -57,17 +51,20 @@ const prerequisitesSchema = z.object({
 export function valuesOf(
   record: BookRecord,
   world: RulesWorld | undefined,
-  findTalent: FindTalent,
+  find: FindEntry,
 ): RuleValue[] {
   const { id, kind, fields } = record;
-  // Every value of a starting kit is a line of its text.
-  if (kind === 'starting-kit') return [];
+  // Every value of a starting kit is a line of its text, and those of a character are on its sheet.
+  if (kind === 'starting-kit' || kind === 'hero') return [];
   const left = [...APART, ...(IN_TEXT[kind] ?? [])];
+  // The trees the record speaks of.
+  const { tree = record.name, specialties } = fields;
+  const trees = [tree, ...(Array.isArray(specialties) ? specialties : [])];
 
   const linked = (names: string[], between: string) =>
     join(
       names.map((name) => {
-        const to = findTalent(record, world, name);
+        const to = find({ world, kinds: ['talent'], name, trees });
         return [{ text: name, ...(to && { to }) }];
       }),
       between,
@@ -96,31 +93,6 @@ export function valuesOf(
     .filter(([key, value]) => !left.includes(key) && !(key === 'keyTalent' && value === 'no'))
     .map(([key, value]) => ({ label: labelOf(key), parts: partsOf(key, value) }))
     .filter(({ parts }) => parts.some(({ text }) => text !== ''));
-}
-
-export function talentFinder(records: { world?: RulesWorld; record: BookRecord }[]): FindTalent {
-  const keyOf = (world: RulesWorld | undefined, name: string) => `${world ?? ''} ${plain(name)}`;
-  // By full name, and by the name without a note such as "(Agent Key)", which others leave out.
-  const byName = new Map<string, BookRecord[]>();
-  const byShortName = new Map<string, BookRecord[]>();
-  const add = (talents: typeof byName, key: string, record: BookRecord) =>
-    talents.set(key, [...(talents.get(key) ?? []), record]);
-  for (const { world, record } of records) {
-    if (record.kind !== 'talent') continue;
-    add(byName, keyOf(world, record.name), record);
-    add(byShortName, keyOf(world, record.name.replace(/ \([^)]*\)$/, '')), record);
-  }
-
-  return (from, world, name) => {
-    const key = keyOf(world, name);
-    const named = byName.get(key) ?? byShortName.get(key) ?? [];
-    // Several trees may have a talent of one name: the one meant is in a tree the record speaks of.
-    const { tree = from.name, specialties } = from.fields;
-    const trees = [tree, ...(Array.isArray(specialties) ? specialties : [])];
-    const meant =
-      named.length > 1 ? named.filter(({ fields }) => trees.includes(fields.tree)) : named;
-    return meant.length === 1 ? meant[0]?.id : undefined;
-  };
 }
 
 function join(lists: ValuePart[][], between: string): ValuePart[] {

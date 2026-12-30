@@ -80,6 +80,7 @@ export const bg: Strings = {
     worlds: { all: 'Всички', stormlight: 'Stormlight', mistborn: 'Mistborn' },
     era: (era) => `Ера ${era}`,
     groups: {
+      heroes: 'Готови герои',
       conditions: 'Състояния',
       actions: 'Действия',
       skills: 'Умения',
@@ -95,6 +96,7 @@ export const bg: Strings = {
       other: 'Други',
     },
     kinds: {
+      hero: 'Готов герой',
       condition: 'Състояние',
       injury: 'Нараняване',
       'damage-type': 'Вид щети',

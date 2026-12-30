@@ -10,6 +10,7 @@ const sections = (
 
 describe('groups', () => {
   test.each([
+    ['heroes', ['hero']],
     ['conditions', ['condition', 'injury', 'damage-type']],
     ['actions', ['action']],
     ['skills', ['attribute', 'skill', 'expertise']],
@@ -32,6 +33,7 @@ describe('groups', () => {
 
   test('groups without entries in the chosen world are left out', () => {
     expect(groupsIn(library, 'mistborn')).toEqual(['conditions', 'talents', 'rules', 'other']);
+    expect(groupsIn(library, 'all')[0]).toBe('heroes');
     expect(GROUPS).toEqual(expect.arrayContaining(groupsIn(library, 'all')));
   });
 });
@@ -59,6 +61,13 @@ describe('listGroup', () => {
     expect(sections('rules', 'all', 'storm-book')).toEqual([
       ['Introduction', ['storm.intro']],
       ['Chapter 2', ['storm.rest', 'storm.deja']],
+    ]);
+  });
+
+  test('lists characters under their books', () => {
+    expect(sections('heroes', 'all')).toEqual([
+      ['Storm Characters', ['storm.crumb', 'storm.dough']],
+      ['More Characters', ['storm.yeast']],
     ]);
   });
 
@@ -98,6 +107,12 @@ describe('searchRules', () => {
 
   test('looks in the values too', () => {
     expect(search('dent')).toEqual(['storm.spoon']);
+  });
+
+  test('finds a character by what tells it from others, not by all it can do', () => {
+    expect(search('dough')).toEqual(['storm.dough', 'storm.knead']);
+    expect(search('goose cook')).toEqual(['storm.dough']);
+    expect(search('stealth')).toEqual([]);
   });
 
   test('takes no notice of upper case, accents and the shape of a quote', () => {

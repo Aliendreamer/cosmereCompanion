@@ -1,5 +1,7 @@
-// The groups of the Rules tab, what is looked up most during a game first, and the kinds of entries in each.
+// The groups of the Rules tab, and the kinds of entries in each: who is played, then what is looked up most during a
+// game.
 const KINDS = {
+  heroes: ['hero'],
   conditions: ['condition', 'injury', 'damage-type'],
   actions: ['action'],
   skills: ['attribute', 'skill', 'expertise'],
