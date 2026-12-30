@@ -113,6 +113,20 @@ describe('A page of the wiki', () => {
     expect(openURL).toHaveBeenCalledWith('https://example.org/');
   });
 
+  test.each([
+    'intent://scan/#Intent;scheme=zxing;end',
+    'market://details?id=x',
+    'tel:123',
+    'file:///x',
+  ])('does not let a page open %s', async (url) => {
+    await openRoshar();
+
+    // Without this the web view opens such links by itself and does not ask.
+    expect(web().props.originWhitelist).toEqual(['*']);
+    expect(follow(url)).toBe(false);
+    expect(openURL).not.toHaveBeenCalled();
+  });
+
   test('leaves the parts of a page alone', async () => {
     await openRoshar();
 

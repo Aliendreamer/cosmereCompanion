@@ -96,13 +96,18 @@ export function WikiPageScreen({ words }: { words: string }) {
           allowsBackForwardNavigationGestures
           // A link that asks for a new window opens in this one.
           setSupportMultipleWindows={false}
+          // Without this the web view opens links such as intent: and tel: by itself and does not ask below.
+          originWhitelist={['*']}
           onShouldStartLoadWithRequest={(request) => {
             // Frames inside a page belong to it. Only iOS tells about them.
             const isPart = request.isTopFrame === false || request.url.startsWith('about:');
             if (isPart || isWiki(request.url)) {
               return true;
             }
-            Linking.openURL(request.url).catch(() => {});
+            // Only the browser: a page must not be able to open other apps.
+            if (/^https?:/i.test(request.url)) {
+              Linking.openURL(request.url).catch(() => {});
+            }
             return false;
           }}
           onNavigationStateChange={(page) => {
