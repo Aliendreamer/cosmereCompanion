@@ -14,7 +14,7 @@ Status: **done**, **in progress**, **designing**, **planned**.
 | ----- | ------------------------------------------------- | ----------------- |
 | 0     | Repo setup: skills, OpenSpec, hooks, this roadmap | done (2026-12-25) |
 | 1     | Books and news                                    | done (2026-12-28) |
-| 2     | Cosmere RPG                                       | in progress       |
+| 2     | Cosmere RPG                                       | done (2026-12-30) |
 | 3     | Cosmere wiki                                      | planned           |
 
 Later phases are added here as they are agreed.
@@ -49,7 +49,9 @@ Agreed with the owner on 2026-12-28, as OpenSpec changes in this order:
 3. **Ready characters** (`ready-characters`, done on 2026-12-30): the twelve of the books, all for Stormlight, in the same private file.
    Each has a page like a character sheet, with links into the rules. Reading only. The owner tried it on a phone
    and said it works.
-4. **Public RPG part:** a product guide, dice and notes, without book content.
+
+The phase is the rules and the ready characters, nothing more. The owner does not want a product guide, a dice roller,
+notes or campaign tools (2026-12-30).
 
 Book text and art are never in the repo, in our Firebase or in an app that others can get. The owner's own build has the
 rules inside; in a label's app they come from whoever holds the rights.
