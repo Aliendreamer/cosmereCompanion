@@ -7,7 +7,9 @@ import { AppText } from '@/components/app-text';
 import { ExternalLink } from '@/components/external-link';
 import { NewsRow } from '@/components/news-row';
 import { ProgressBars } from '@/components/progress-bars';
+import { SettingsButton } from '@/components/settings-button';
 import { Tag } from '@/components/tag';
+import { TextLink } from '@/components/text-link';
 import { useLightStatusBar } from '@/components/use-light-status-bar';
 import { OfflineNote } from '@/components/with-content';
 import { bookTitle, seriesFullness, newestFirst } from '@/content/catalog';
@@ -35,6 +37,7 @@ export function HomeScreen({ content }: { content: Content }) {
 
   return (
     <ScrollView style={{ backgroundColor: colors.background }}>
+      <SettingsButton />
       {next ? <NextRelease book={next} books={content.books} /> : <TopSpace />}
       <OfflineNote />
       <View style={styles.section}>
@@ -54,15 +57,7 @@ export function HomeScreen({ content }: { content: Content }) {
           <AppText variant="heading" style={styles.headingText}>
             {t.latest}
           </AppText>
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => router.navigate('/news')}
-            style={styles.all}
-          >
-            <AppText variant="strong" color={colors.link} style={styles.underline}>
-              {t.all}
-            </AppText>
-          </Pressable>
+          <TextLink label={t.all} onPress={() => router.navigate('/news')} />
         </View>
         <View>
           {newestFirst(content.news)
@@ -76,8 +71,9 @@ export function HomeScreen({ content }: { content: Content }) {
   );
 }
 
+// Keeps the first section clear of the settings button.
 function TopSpace() {
-  return <View style={{ height: useSafeAreaInsets().top }} />;
+  return <View style={{ height: useSafeAreaInsets().top + 56 }} />;
 }
 
 function NextRelease({ book, books }: { book: Book; books: Book[] }) {
@@ -119,6 +115,4 @@ const styles = StyleSheet.create({
   section: { gap: 12, paddingHorizontal: GUTTER, paddingVertical: 20 },
   heading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   headingText: { flexShrink: 1 },
-  all: { minHeight: 44, justifyContent: 'center' },
-  underline: { textDecorationLine: 'underline' },
 });

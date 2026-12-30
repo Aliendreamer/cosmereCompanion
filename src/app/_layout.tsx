@@ -19,6 +19,7 @@ import { chooseLanguage, type Language } from '@/i18n/language';
 import type { WorldChoice } from '@/rules/library';
 import { RulesProvider } from '@/rules/provider';
 import { getAlertChoices, getRulesWorld, getSavedLanguage } from '@/storage/prefs';
+import { WikiProvider } from '@/wiki/provider';
 
 type Saved = { language: Language; alerts: AlertChoices; rulesWorld: WorldChoice };
 
@@ -63,7 +64,9 @@ export default function RootLayout() {
         <ContentProvider>
           <RulesProvider initialWorld={saved.rulesWorld}>
             <StatusBar barStyle={scheme === 'dark' ? 'light-content' : 'dark-content'} />
-            <Stack screenOptions={{ headerShown: false }} />
+            <WikiProvider>
+              <Stack screenOptions={{ headerShown: false }} />
+            </WikiProvider>
             <IncomingAlerts />
           </RulesProvider>
         </ContentProvider>

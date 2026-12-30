@@ -55,8 +55,8 @@ describe('Published rules', () => {
       'Home',
       'News',
       'Books',
+      'Wiki',
       'Rules',
-      'Settings',
     ]);
   });
 

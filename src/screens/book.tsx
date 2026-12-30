@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,6 +11,7 @@ import { Chips } from '@/components/choice';
 import { Cover } from '@/components/cover';
 import { ExternalLink } from '@/components/external-link';
 import { Tag } from '@/components/tag';
+import { TextLink } from '@/components/text-link';
 import { useLightStatusBar } from '@/components/use-light-status-bar';
 import { bookTitle, seriesFullness, seriesTitle } from '@/content/catalog';
 import { formatRelease, isOut, today } from '@/content/release';
@@ -17,6 +19,7 @@ import { source, type Content } from '@/content/source';
 import type { Book, Edition } from '@/content/types';
 import { type Strings, useLanguage, useT } from '@/i18n';
 import { brand, GUTTER, useColors } from '@/theme';
+import { wordsFor } from '@/wiki/pages';
 import { groundColor, weatherSvg } from '@/worlds/scene';
 
 type Props = { id: string; content: Content };
@@ -42,12 +45,29 @@ export function BookScreen({ id, content: { books } }: Props) {
               <ExternalLink label={t.source} url={book.release.source} />
             </View>
           )}
+          <WikiLink book={book} />
           <Editions key={book.id} bookId={book.id} />
         </>
       ) : (
         <AppText style={styles.inset}>{t.missing}</AppText>
       )}
     </ScrollView>
+  );
+}
+
+function WikiLink({ book }: { book: Book }) {
+  const router = useRouter();
+  const { book: t } = useT();
+  const words = wordsFor(book);
+
+  if (!words) return null;
+  return (
+    <View style={styles.inset}>
+      <TextLink
+        label={t.wiki}
+        onPress={() => router.push({ pathname: '/wiki/[words]', params: { words } })}
+      />
+    </View>
   );
 }
 

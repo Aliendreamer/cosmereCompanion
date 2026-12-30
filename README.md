@@ -32,6 +32,11 @@ mistakes and shows which alerts people would get. Then commit and push.
 
 A book's `world` picks the drawing on its cover. The worlds are in `src/worlds/scene.ts`; use `plain` when none fits.
 
+## The wiki
+
+The Wiki tab shows the [Coppermind](https://coppermind.net)'s own pages; nothing of them is kept here. A Cosmere book leads
+to the article of the same name. If the wiki calls it something else, add that name to `NAMES` in `src/wiki/pages.ts`.
+
 ## The RPG rules
 
 The Rules tab shows while there are rules on the phone. This repo and the normal app have none.

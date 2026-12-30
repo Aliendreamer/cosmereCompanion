@@ -3,6 +3,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AlertSwitch } from '@/components/alert-switch';
 import { AppText } from '@/components/app-text';
+import { BackButton } from '@/components/back-button';
 import { Segments } from '@/components/choice';
 import { ExternalLink } from '@/components/external-link';
 import { RulesAbout } from '@/components/rules-about';
@@ -19,8 +20,11 @@ export function SettingsScreen() {
   return (
     <ScrollView
       style={{ backgroundColor: colors.background }}
-      contentContainerStyle={[styles.screen, { paddingTop: top + 24 }]}
+      contentContainerStyle={[styles.screen, { paddingTop: top + 8 }]}
     >
+      <View style={styles.inset}>
+        <BackButton home="/" color={colors.link} />
+      </View>
       <AppText variant="title" style={styles.inset}>
         {t.tabs.settings}
       </AppText>

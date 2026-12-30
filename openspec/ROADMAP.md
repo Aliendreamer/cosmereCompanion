@@ -15,7 +15,7 @@ Status: **done**, **in progress**, **designing**, **planned**.
 | 0     | Repo setup: skills, OpenSpec, hooks, this roadmap | done (2026-12-25) |
 | 1     | Books and news                                    | done (2026-12-28) |
 | 2     | Cosmere RPG                                       | done (2026-12-30) |
-| 3     | Cosmere wiki                                      | planned           |
+| 3     | Cosmere wiki                                      | in progress       |
 
 Later phases are added here as they are agreed.
 
@@ -58,9 +58,12 @@ rules inside; in a label's app they come from whoever holds the rights.
 
 ### Phase 3: Cosmere wiki
 
-The owner wants to show the Coppermind's content in the app, unchanged. Its licence allows that for text in a free
-app, with credit and a link to the article. Agreed limits: no ads or paid extras in the app, text only (no images),
-and a spoiler warning before a page opens, since the text cannot be edited.
+OpenSpec change: `coppermind-wiki`, built and still to be tried on the owner's phone.
+
+A Wiki tab with a search and a few places to start, and a link on the page of each Cosmere book. The Coppermind's own
+pages open inside the app, unchanged and with their pictures and credits, after a spoiler warning. Agreed on 2026-12-30
+instead of articles as plain text: that would be a changed copy, and the site asks programs not to collect its text.
+No ads or paid extras in the app, and nothing works offline. Settings moved from the tab bar to a gear on Home.
 
 ## Decisions
 

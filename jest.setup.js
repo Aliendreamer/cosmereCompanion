@@ -30,5 +30,17 @@ jest.mock('@/rules/published', () => ({
   published: { index: jest.fn(async () => null), text: jest.fn() },
 }));
 
+// A web page needs a phone. This fake is a view with the properties of the real one, and keeps the calls to go back.
+jest.mock('react-native-webview', () => {
+  const { createElement, useImperativeHandle, useState } = require('react');
+  const { View } = require('react-native');
+  function WebView({ ref, ...props }) {
+    const [goBack] = useState(() => jest.fn());
+    useImperativeHandle(ref, () => ({ goBack }));
+    return createElement(View, { ...props, goBack, testID: 'web' });
+  }
+  return { WebView };
+});
+
 // Gesture Handler's own Jest setup (mocks its native module).
 require('react-native-gesture-handler/jestSetup');

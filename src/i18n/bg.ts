@@ -1,7 +1,14 @@
 import type { Strings } from './en.ts';
 
 export const bg: Strings = {
-  tabs: { home: 'Начало', news: 'Новини', books: 'Книги', rules: 'Правила', settings: 'Настройки' },
+  tabs: {
+    home: 'Начало',
+    news: 'Новини',
+    books: 'Книги',
+    wiki: 'Уики',
+    rules: 'Правила',
+    settings: 'Настройки',
+  },
   back: 'Назад',
   close: 'Затвори',
   release: {
@@ -57,6 +64,7 @@ export const bg: Strings = {
   book: {
     missing: 'Тази книга я няма в списъка.',
     source: 'Откъде е тази дата',
+    wiki: 'Тази книга в Coppermind',
     editions: 'Издания',
     edition: 'Издание',
     noEditions: 'Още няма добавени издания.',
@@ -68,6 +76,24 @@ export const bg: Strings = {
       ebook: 'Електронна книга',
       audiobook: 'Аудиокнига',
     },
+  },
+  wiki: {
+    search: 'Търсене в Coppermind',
+    start: 'Започнете от',
+    starts: {
+      roshar: 'Roshar',
+      scadrial: 'Scadrial',
+      nalthis: 'Nalthis',
+      sel: 'Sel',
+      characters: 'Герои',
+      magic: 'Магия',
+    },
+    credit:
+      'Страниците са от Coppermind, уикито на феновете на Брандън Сандерсън. Те са на английски.',
+    spoilers: 'Спойлери',
+    warning: 'Coppermind разказва всичко, което се случва в книгите, включително как завършват.',
+    open: 'Отвори страницата',
+    failed: 'Страницата не се отвори. Проверете връзката и опитайте отново.',
   },
   settings: {
     language: 'Език',

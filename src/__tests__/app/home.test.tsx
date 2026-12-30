@@ -66,6 +66,26 @@ describe('Home', () => {
     expect(screen.getByText('40%')).toBeOnTheScreen();
   });
 
+  test('opens Settings, and going back leads home', async () => {
+    await open();
+
+    await fireEvent.press(await screen.findByRole('button', { name: 'Settings' }));
+    expect(screen).toHavePathname('/settings');
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Back' }));
+    expect(screen).toHavePathname('/');
+  });
+
+  test('opens Settings also when there is nothing to show yet', async () => {
+    load.mockRejectedValue(new Error('offline'));
+    await open();
+    await screen.findByText(/needs a connection/);
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Settings' }));
+
+    expect(screen).toHavePathname('/settings');
+  });
+
   test('explains a first opening without a connection and recovers on retry', async () => {
     load.mockRejectedValueOnce(new Error('offline'));
     await open();

@@ -111,7 +111,7 @@ describe('An alert that arrives', () => {
       body: 'This book is out now.',
     };
     await open('/settings');
-    await screen.findAllByRole('tab');
+    await screen.findByRole('header', { name: 'Settings' });
 
     await act(async () => service.onReceived.mock.calls[0]?.[0](alert));
     await fireEvent.press(screen.getByRole('button', { name: 'Close' }));

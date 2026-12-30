@@ -11,8 +11,8 @@ export default function TabsLayout() {
     { name: 'index', label: tabs.home, icon: 'home' as const },
     { name: 'news', label: tabs.news, icon: 'news' as const },
     { name: 'books', label: tabs.books, icon: 'books' as const },
+    { name: 'wiki', label: tabs.wiki, icon: 'wiki' as const },
     { name: 'rules', label: tabs.rules, icon: 'rules' as const },
-    { name: 'settings', label: tabs.settings, icon: 'settings' as const },
   ];
   // Rules shows only while there are rules on the phone.
   const bar = screens.filter(({ name }) => name !== 'rules' || summary);

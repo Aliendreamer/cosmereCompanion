@@ -26,7 +26,7 @@ describe('Settings', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Български' }));
 
     expect(screen.getByRole('header', { name: 'Настройки' })).toBeOnTheScreen();
-    expect(screen.getByRole('tab', { name: 'Книги' })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Назад' })).toBeOnTheScreen();
     expect(await AsyncStorage.getItem('language')).toBe('bg');
   });
 

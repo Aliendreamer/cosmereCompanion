@@ -3,7 +3,14 @@ import type { Kind } from '../rules/groups.ts';
 // Every text of the app in English: the source the other languages are typed against, so a missing text fails
 // `pnpm typecheck`. Texts with values are functions. The content tools read these files too, so they use relative imports.
 export const en = {
-  tabs: { home: 'Home', news: 'News', books: 'Books', rules: 'Rules', settings: 'Settings' },
+  tabs: {
+    home: 'Home',
+    news: 'News',
+    books: 'Books',
+    wiki: 'Wiki',
+    rules: 'Rules',
+    settings: 'Settings',
+  },
   back: 'Back',
   close: 'Close',
   release: {
@@ -60,6 +67,7 @@ export const en = {
   book: {
     missing: 'This book is not in the list.',
     source: 'Where this date comes from',
+    wiki: 'This book in the Coppermind',
     editions: 'Editions',
     edition: 'Edition',
     noEditions: 'No editions listed yet.',
@@ -72,6 +80,24 @@ export const en = {
       ebook: 'Ebook',
       audiobook: 'Audiobook',
     },
+  },
+  wiki: {
+    search: 'Search the Coppermind',
+    start: 'Start with',
+    starts: {
+      roshar: 'Roshar',
+      scadrial: 'Scadrial',
+      nalthis: 'Nalthis',
+      sel: 'Sel',
+      characters: 'Characters',
+      magic: 'Magic',
+    },
+    credit:
+      'The pages come from the Coppermind, the wiki written by the fans of Brandon Sanderson’s books.',
+    spoilers: 'Spoilers',
+    warning: 'The Coppermind tells everything that happens in the books, also how they end.',
+    open: 'Open the page',
+    failed: 'This page could not be opened. Check your connection and try again.',
   },
   settings: {
     language: 'Language',
